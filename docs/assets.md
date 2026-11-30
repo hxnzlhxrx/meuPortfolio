@@ -20,6 +20,7 @@ Retiradas en ADR-0004: Bagel Fat One, Permanent Marker, Fredoka.
 | `src/assets/img/perfil-2.webp`                                                               | `legacy/img/Perfil2.png` (foto propia), recorte 720×720, WebP q78                               | © Autor             | ✅ 25 KB (antes 837 KB)               | —                                           |
 | `src/assets/img/perfil-3.webp`                                                               | `legacy/img/Perfil3.png` (foto propia), recorte 720×720, WebP q78                               | © Autor             | ✅ 40 KB (antes 2.8 MB)               | —                                           |
 | `public/favicon.png` (48 px), `favicon-32.png`, `apple-touch-icon.png` (180 px, fondo tinta) | `legacy/img/shortcut.png` (avatar propio), recortado al círculo y reducido con Pillow (LANCZOS) | © Autor             | ✅ 5 KB / 3 KB / 45 KB (antes 1.4 MB) | —                                           |
+| `public/og-image.jpg` (1200×630)                                                             | Captura del Hero del propio sitio (vista ES, foto propia), recorte 1.9:1 y JPEG q85 con Pillow  | © Autor             | ✅ 161 KB                             | —                                           |
 | `legacy/img/bg*.jpg`                                                                         | Fondo legacy                                                                                    | ❓ confirmar origen | No se usa                             | Descartado (5–12 MB; sustituido por FX CSS) |
 | `legacy/img/refresh*.png`                                                                    | Ícono legacy                                                                                    | ❓ confirmar origen | No se usa                             | Sustituido por ícono SVG propio             |
 
@@ -27,12 +28,11 @@ Retiradas en ADR-0004: Bagel Fat One, Permanent Marker, Fredoka.
 
 ## 3. Ilustraciones / SVG (por crear)
 
-| Asset                                                                 | Descripción                                   | Origen previsto          | Fase  |
-| --------------------------------------------------------------------- | --------------------------------------------- | ------------------------ | ----- |
-| `tag-signature.svg`                                                   | Firma "gishikoDev" en trazo de spray          | Propio                   | F2    |
-| `deco-star.svg`, `deco-arrow.svg`, `deco-crown.svg`, `deco-wheel.svg` | Decoración de stickers y timeline             | Propio                   | F2–F3 |
-| `spray-underline.svg`                                                 | Subrayado irregular para nav activa           | Propio                   | F2    |
-| `og-image.png` (1200×630)                                             | Tarjeta social con nombre en letras corpóreas | Propio (export del Hero) | F5    |
+| Asset                                                                 | Descripción                          | Origen previsto | Fase  |
+| --------------------------------------------------------------------- | ------------------------------------ | --------------- | ----- |
+| `tag-signature.svg`                                                   | Firma "gishikoDev" en trazo de spray | Propio          | F2    |
+| `deco-star.svg`, `deco-arrow.svg`, `deco-crown.svg`, `deco-wheel.svg` | Decoración de stickers y timeline    | Propio          | F2–F3 |
+| `spray-underline.svg`                                                 | Subrayado irregular para nav activa  | Propio          | F2    |
 
 Halftone, cintas, diagonales y bordes de papel rasgado son **CSS puro** (sin archivo). Las manchas del tablero son `src/assets/textures/stain.svg` (ruido `feTurbulence` de baja frecuencia en tono cuero, semilla fija, propio, < 1 KB, en mosaico sobre el degradado diagonal). Las manchas del papel sucio son `src/assets/textures/stain-paper.svg` (fibras horizontales + motas de pulpa con `feTurbulence`, semillas fijas, propio, < 1 KB). El grano de impresión es `src/assets/textures/grain.svg` (ruido `feTurbulence` estático con semilla fija, propio, < 1 KB), usado solo como imagen de fondo en mosaico. Splats y goteos son trazados SVG propios generados por algoritmo con semillas fijas, generados en `components/fx/Splat/splatShape.js` y `components/fx/Drip/dripShape.js` (© Autor).
 

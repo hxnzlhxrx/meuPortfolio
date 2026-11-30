@@ -68,5 +68,5 @@ Un portfolio personal que, en menos de 10 segundos, comunique **quién es Hansel
 - Las métricas de Ponto y Recompensas (−40 %, 98 %, +70 %, 100 %) provienen del legacy; **el autor debe confirmar que son reales y verificables** antes de publicar.
 - CheckFlow: "5★ Avaliação" sustituida por "2 temas (claro/oscuro)" (sin publicación en Play Store). Los 4 idiomas vienen de Behance; el repo solo tiene `values/strings.xml`: confirmar.
 - Fogo & Fritas: confirmar que el prototipo se hizo en Figma (stack mostrado).
-- URL final: https://hxnzlhxrx.github.io/meuPortfolio/ (GitHub Pages) — ✅ `og:url`, `canonical`, JSON-LD y sitemap. Pendiente: `og:image`.
+- URL final: https://hxnzlhxrx.github.io/meuPortfolio/ (GitHub Pages) — ✅ `og:url`, `canonical`, JSON-LD y sitemap. ✅ `og:image` (1200×630).
 - Traducciones EN/ES/FR del contenido largo (bio, proyectos, formación) deben ser revisadas por el autor (hablante de los 4 idiomas).
