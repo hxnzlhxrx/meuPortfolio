@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap: se añade en F5, cuando haya URL definitiva (docs/requirements.md §5)
+Sitemap: https://hxnzlhxrx.github.io/meuPortfolio/sitemap.xml

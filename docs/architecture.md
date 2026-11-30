@@ -122,7 +122,8 @@ Scripts npm: `dev`, `build`, `preview`, `lint`, `format`, `test`, `test:watch`.
 ## 8. Deploy
 
 - `npm run build` → `dist/`. `base` de Vite configurable con `VITE_BASE` (p. ej. `/meuPortfolio/` para GitHub Pages en el repo actual).
-- CI (F5): GitHub Actions `lint → test → build` en cada push/PR; deploy a Pages desde `main`.
+- CI/CD: `.github/workflows/deploy.yml` (GitHub Actions). En cada push a `main`: `npm ci → lint → test → build` con `VITE_BASE` tomado de `actions/configure-pages` y deploy con `actions/deploy-pages`. Los PR solo validan y construyen.
+- URL: https://hxnzlhxrx.github.io/meuPortfolio/ (Pages con fuente "GitHub Actions"). `index.html` lleva `canonical`, `og:url` y `url` en el JSON-LD; `public/sitemap.xml` y `robots.txt` apuntan a esa URL. Si se cambia a dominio propio, actualizar esos cuatro sitios.
 
 ## 9. Seguridad y privacidad
 

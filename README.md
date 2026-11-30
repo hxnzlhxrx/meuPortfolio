@@ -33,7 +33,7 @@ npm run build      # build de producción en dist/
 npm run preview    # sirve dist/ localmente
 ```
 
-GitHub Pages en este repo: `VITE_BASE=/meuPortfolio/ npm run build`.
+**En línea:** https://hxnzlhxrx.github.io/meuPortfolio/ — cada push a `main` se valida y se publica en GitHub Pages con GitHub Actions (`.github/workflows/deploy.yml`). Build manual para Pages: `VITE_BASE=/meuPortfolio/ npm run build`.
 
 Idioma forzado por URL: `?lng=en`, `?lng=es`, `?lng=fr`, `?lng=pt`.
 
