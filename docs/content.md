@@ -8,6 +8,7 @@
 ```
 meta.title / meta.description                                   ✅
 a11y.skipLink / mainNav / languageSwitcher / home / opensInNewTab  ✅
+language.choose (título de la tarjeta de idioma)  ✅
 nav.{about,skills,projects,education,contact}                    ✅
 language.{pt,en,es,fr}                                          ✅
 hero.greeting / tagline / ctaProjects / ctaContact               ✅

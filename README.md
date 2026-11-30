@@ -15,7 +15,7 @@ Dirección de arte **pop-art monocromo** con energía street-art inspirada en _J
   - Fogo & Fritas — prototipo UX/UI de alta fidelidad ([Behance](https://www.behance.net/gallery/227411343/Prototipo-Hamburgueria-Fogo-Fritas))
   - Registro de ponto con biometría facial y Recompensas educativas
 - **Contacto** con copia del email al portapapeles y enlaces a LinkedIn, GitHub y Behance.
-- **4 idiomas** (PT-BR por defecto, EN, ES, FR), con cambio inmediato y persistente.
+- **4 idiomas** (PT-BR, EN, ES, FR): arranca en el idioma del navegador y se cambia desde el botón del globo; la elección se recuerda.
 - **Accesibilidad**: skip link, navegación por teclado, foco visible, decoración `aria-hidden`, contraste verificado por tests y respeto a `prefers-reduced-motion`.
 
 ## Stack
@@ -79,3 +79,4 @@ Diseño y desarrollo: **`</gishikoDev>` — Hansel Hernandez** · [LinkedIn](htt
 
 - Fuentes: Bungee (David Jonathan Ross), Bricolage Grotesque (Mathieu Triay) y Rubik Burned (NaN, Hubert & Fischer), SIL Open Font License 1.1, auto-alojadas vía Fontsource.
 - `src/components/ui/CardSwap` está adaptado de React Bits (licencia MIT); ver [docs/assets.md](docs/assets.md).
+- Íconos: [Tabler Icons](https://tabler.io/icons) v3.51.0, licencia MIT © Paweł Kuna.

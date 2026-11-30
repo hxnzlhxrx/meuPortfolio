@@ -1,7 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import i18n from '@/i18n';
+import i18n, { CHOICE_KEY } from '@/i18n';
 import { Header } from './Header.jsx';
 import { SECTION_IDS } from './navItems.js';
 
@@ -123,17 +123,18 @@ describe('Header — navegación F3', () => {
       expect(document.documentElement.style.overflow).toBe('');
     });
 
-    it('el foco queda atrapado entre el botón y el panel', async () => {
+    it('el foco queda atrapado entre los botones del header y el panel', async () => {
       const user = userEvent.setup();
       renderWithSections();
       const toggle = screen.getByRole('button', { name: 'Menu' });
+      const globe = screen.getByRole('button', { name: /Idioma/ });
       await user.click(toggle);
 
-      // Último elemento del panel: el botón FR del selector de idioma
-      const lastInPanel = screen.getByRole('button', { name: /^FR\b/ });
+      // Último elemento del panel: el enlace Contato → vuelve al primer botón (idioma)
+      const lastInPanel = screen.getByRole('link', { name: 'Contato' });
       lastInPanel.focus();
       await user.tab();
-      expect(toggle).toHaveFocus();
+      expect(globe).toHaveFocus();
 
       await user.tab({ shift: true });
       expect(lastInPanel).toHaveFocus();
@@ -146,6 +147,81 @@ describe('Header — navegación F3', () => {
       await user.click(toggle);
       await user.click(screen.getByRole('link', { name: 'Contato' }));
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
+  describe('botón de idioma (globo + tarjeta)', () => {
+    afterEach(() => {
+      window.localStorage.removeItem(CHOICE_KEY);
+    });
+
+    it('muestra el código del idioma activo y la tarjeta está cerrada', () => {
+      renderWithSections();
+      const globe = screen.getByRole('button', { name: 'PT — Idioma: Português' });
+      expect(globe).toHaveTextContent('PT');
+      expect(globe).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByRole('group', { name: 'Idioma' })).toBeNull();
+    });
+
+    it('abre la tarjeta con el selector y enfoca el idioma activo', async () => {
+      const user = userEvent.setup();
+      renderWithSections();
+      const globe = screen.getByRole('button', { name: /Idioma/ });
+      await user.click(globe);
+
+      expect(globe).toHaveAttribute('aria-expanded', 'true');
+      const card = screen.getByRole('dialog', { name: 'Escolha o idioma' });
+      expect(globe).toHaveAttribute('aria-controls', card.id);
+      const pt = within(card).getByRole('button', { name: /^PT\b/ });
+      expect(pt).toHaveAttribute('aria-pressed', 'true');
+      expect(pt).toHaveFocus();
+    });
+
+    it('elegir un idioma lo aplica, lo recuerda, cierra la tarjeta y devuelve el foco', async () => {
+      const user = userEvent.setup();
+      renderWithSections();
+      await user.click(screen.getByRole('button', { name: /Idioma/ }));
+      await user.click(screen.getByRole('button', { name: /^ES\b/ }));
+
+      expect(i18n.resolvedLanguage).toBe('es');
+      expect(window.localStorage.getItem(CHOICE_KEY)).toBe('es');
+      expect(screen.queryByRole('dialog')).toBeNull();
+      const globe = screen.getByRole('button', { name: 'ES — Idioma: Español' });
+      expect(globe).toHaveFocus();
+    });
+
+    it('Esc cierra la tarjeta y devuelve el foco al globo', async () => {
+      const user = userEvent.setup();
+      renderWithSections();
+      const globe = screen.getByRole('button', { name: /Idioma/ });
+      await user.click(globe);
+      await user.keyboard('{Escape}');
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(globe).toHaveFocus();
+    });
+
+    it('pulsar fuera cierra la tarjeta', async () => {
+      const user = userEvent.setup();
+      renderWithSections();
+      await user.click(screen.getByRole('button', { name: /Idioma/ }));
+      await user.click(document.getElementById('projetos'));
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('abrir el menú cierra la tarjeta de idioma, y abrir el idioma cierra el menú', async () => {
+      const user = userEvent.setup();
+      renderWithSections();
+      const globe = screen.getByRole('button', { name: /Idioma/ });
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+
+      await user.click(globe);
+      await user.click(toggle);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+      await user.click(globe);
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 });

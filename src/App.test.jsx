@@ -1,7 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import i18n from '@/i18n';
+import i18n, { CHOICE_KEY } from '@/i18n';
 import App from './App.jsx';
 
 // Render completo de la página (4 pilas CardSwap y 14 capturas): en máquinas lentas pasa de
@@ -35,6 +35,8 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     expect(screen.getByText('Olá, eu sou')).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt-BR');
 
+    // El selector vive en la tarjeta que abre el botón del globo
+    await user.click(screen.getByRole('button', { name: /Idioma/ }));
     const switcher = screen.getByRole('group', { name: 'Idioma' });
     const en = within(switcher).getByRole('button', { name: /^EN\b/ });
     await user.click(en);
@@ -42,12 +44,16 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     expect(screen.getByText("Hi, I'm")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Hansel Hernandez — Product Engineer');
+
+    const globe = screen.getByRole('button', { name: 'EN — Language: English' });
+    await user.click(globe);
     expect(
       within(screen.getByRole('group', { name: 'Language' })).getByRole('button', {
         name: /^EN\b/,
       }),
     ).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: /^PT\b/ })).toHaveAttribute('aria-pressed', 'false');
+    window.localStorage.removeItem(CHOICE_KEY);
   });
 
   it('CA-1.8: la decoración del Hero está oculta a tecnologías de asistencia', () => {

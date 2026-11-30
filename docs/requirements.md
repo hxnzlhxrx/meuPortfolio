@@ -15,7 +15,7 @@ Un portfolio personal que, en menos de 10 segundos, comunique **quién es Hansel
 | ----- | ---------------------------------------------------------------------------------------------------------- | ---- | -------------------------- |
 | RF-01 | Hero con nombre (h1), tagline, foto y CTAs "Ver projetos" y "Entrar em contato" que llevan a sus secciones | M    | F1                         |
 | RF-02 | Cabecera fija con enlaces a Sobre, Habilidades, Projetos, Formação y Contato; indica la sección activa     | M    | F1 (enlaces) / F2 (activa) |
-| RF-03 | Selector de idioma PT/EN/ES/FR; el cambio es inmediato, persiste entre visitas y actualiza `<html lang>`   | M    | F1                         |
+| RF-03 | Idioma inicial = el del navegador; botón globo + tarjeta con selector PT/EN/ES/FR; la elección persiste    | M    | F1                         |
 | RF-04 | Sección Sobre mí con bio y carrusel de 3 fotos con botón y aviso (toast) accesible                         | M    | F3                         |
 | RF-05 | Sección Habilidades con 3 grupos y sus tecnologías                                                         | M    | F2                         |
 | RF-06 | Sección Proyectos con 6 proyectos: tipo, título, descripción, stack, 2 métricas y capturas (CardSwap)      | M    | F2                         |
@@ -23,7 +23,7 @@ Un portfolio personal que, en menos de 10 segundos, comunique **quién es Hansel
 | RF-08 | Sección Contacto con teléfono (`tel:`), email (`mailto:`), LinkedIn, GitHub, Behance                       | M    | F3                         |
 | RF-09 | Footer con copyright, firma y cita                                                                         | M    | F3                         |
 | RF-10 | Skip link al contenido principal                                                                           | M    | F1                         |
-| RF-11 | Menú en panel (< 1024 px) con nav + selector de idioma, foco atrapado y cierre con Esc                     | S    | F3                         |
+| RF-11 | Menú en panel (< 1024 px) con la nav, foco atrapado y cierre con Esc; el idioma queda fuera, en el globo   | S    | F3                         |
 | RF-12 | Botón "volver arriba"                                                                                      | C    | F4                         |
 | RF-13 | Enlaces a demo / GitHub / Behance por proyecto (✅ Dovela, Concierge, CheckFlow, Fogo & Fritas)            | S    | F2 (si existen URLs)       |
 | RF-14 | Descarga de CV en PDF por idioma                                                                           | C    | F4                         |

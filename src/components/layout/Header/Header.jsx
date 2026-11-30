@@ -11,26 +11,42 @@ const COMPACT_QUERY = '(max-width: 63.9375em)';
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
 /**
- * Cabecera fija tipo HUD: firma, navegación principal y selector de idioma.
+ * Cabecera fija tipo HUD: firma, navegación principal y botón de idioma.
  * - El enlace de la sección visible lleva `aria-current="location"`.
- * - < 1024 px la nav y el selector de idioma pasan a un panel desplegable: botón con
- *   `aria-expanded`, foco atrapado entre el botón y el panel, cierre con Esc, con el
- *   fondo o al elegir un enlace. En escritorio el panel es `display: contents`.
+ * - < 1024 px la nav pasa a un panel desplegable: botón con `aria-expanded`, foco atrapado
+ *   entre los botones del header y el panel, cierre con Esc, con el fondo o al elegir un
+ *   enlace. En escritorio el panel es `display: contents`.
+ * - Idioma: botón con globo + código del idioma activo (visible en todos los tamaños) que
+ *   abre una tarjeta de cristal con el selector. Se cierra con Esc, al pulsar fuera, al
+ *   sacar el foco o al elegir un idioma. La tarjeta va fuera del <header>: dentro, su
+ *   `backdrop-filter` no vería la página (el del header la aísla).
  */
 export function Header() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
+  const langButtonRef = useRef(null);
+  const langCardRef = useRef(null);
   const panelId = useId();
+  const langCardId = useId();
+  const langTitleId = useId();
+
+  const lang = i18n.resolvedLanguage ?? 'pt';
 
   const close = useCallback(({ restoreFocus = false } = {}) => {
     setOpen(false);
     if (restoreFocus) toggleRef.current?.focus();
   }, []);
 
-  // Al abrir: foco al primer enlace, scroll del documento bloqueado, Esc y Tab gestionados
+  const closeLang = useCallback(({ restoreFocus = false } = {}) => {
+    setLangOpen(false);
+    if (restoreFocus) langButtonRef.current?.focus();
+  }, []);
+
+  // Menú abierto: foco al primer enlace, scroll del documento bloqueado, Esc y Tab gestionados
   useEffect(() => {
     if (!open) return undefined;
     const panelFocusables = () => [...(panelRef.current?.querySelectorAll(FOCUSABLE) ?? [])];
@@ -47,7 +63,9 @@ export function Header() {
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusables = [toggleRef.current, ...panelFocusables()].filter(Boolean);
+      const focusables = [langButtonRef.current, toggleRef.current, ...panelFocusables()].filter(
+        Boolean,
+      );
       const index = focusables.indexOf(document.activeElement);
       const lastIndex = focusables.length - 1;
       if (event.shiftKey && index <= 0) {
@@ -77,6 +95,38 @@ export function Header() {
     return () => media.removeEventListener?.('change', onChange);
   }, [open, close]);
 
+  // Tarjeta de idioma abierta: foco al idioma activo; cierre con Esc, clic fuera o foco fuera
+  useEffect(() => {
+    if (!langOpen) return undefined;
+    const card = langCardRef.current;
+    (card?.querySelector('[aria-pressed="true"]') ?? card?.querySelector('button'))?.focus();
+
+    const inside = (node) =>
+      node instanceof Node &&
+      (card?.contains(node) || langButtonRef.current?.contains(node) || false);
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLang({ restoreFocus: true });
+      }
+    };
+    const onPointerDown = (event) => {
+      if (!inside(event.target)) closeLang();
+    };
+    const onFocusIn = (event) => {
+      if (!inside(event.target)) closeLang();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('focusin', onFocusIn);
+    };
+  }, [langOpen, closeLang]);
+
   return (
     <>
       <header className={styles.header} data-menu={open ? 'open' : 'closed'}>
@@ -102,9 +152,24 @@ export function Header() {
                 ))}
               </ul>
             </nav>
-
-            <LanguageSwitcher />
           </div>
+
+          <button
+            ref={langButtonRef}
+            type="button"
+            className={styles.langButton}
+            aria-expanded={langOpen}
+            aria-controls={langOpen ? langCardId : undefined}
+            aria-label={`${lang.toUpperCase()} — ${t('a11y.languageSwitcher')}: ${t(`language.${lang}`)}`}
+            onClick={() => {
+              if (open) close();
+              setLangOpen((value) => !value);
+            }}
+          >
+            <Icon name="globe" size={22} />
+            <span className={styles.langCode}>{lang.toUpperCase()}</span>
+            <Icon name="chevronDown" size={16} className={styles.chevron} />
+          </button>
 
           <button
             ref={toggleRef}
@@ -112,13 +177,33 @@ export function Header() {
             className={styles.toggle}
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              closeLang();
+              setOpen((value) => !value);
+            }}
           >
             <Icon name={open ? 'close' : 'menu'} size={22} />
             <span className={styles.toggleLabel}>{t('nav.menu')}</span>
           </button>
         </div>
       </header>
+
+      {langOpen && (
+        <div
+          ref={langCardRef}
+          id={langCardId}
+          className={styles.langCard}
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby={langTitleId}
+        >
+          <p id={langTitleId} className={styles.langTitle}>
+            <Icon name="globe" size={18} />
+            {t('language.choose')}
+          </p>
+          <LanguageSwitcher onSelect={() => closeLang({ restoreFocus: true })} />
+        </div>
+      )}
 
       {open && <div className={styles.backdrop} aria-hidden="true" onClick={() => close()} />}
     </>

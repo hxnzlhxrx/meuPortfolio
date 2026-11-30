@@ -10,6 +10,8 @@ import pt from './locales/pt.json';
 /** Idiomas soportados, en el orden en que aparecen en el selector. */
 export const SUPPORTED_LANGUAGES = ['pt', 'en', 'es', 'fr'];
 export const DEFAULT_LANGUAGE = 'pt';
+/** Clave de localStorage con el idioma elegido a mano por el visitante. */
+export const CHOICE_KEY = 'hh-lang';
 
 export const resources = {
   pt: { translation: pt },
@@ -43,14 +45,36 @@ i18n
     supportedLngs: SUPPORTED_LANGUAGES,
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
+    // 1) ?lng= en la URL · 2) idioma elegido a mano antes · 3) idiomas del navegador
+    // (navigator.languages, en orden de preferencia: es-AR → es) · 4) PT.
+    // Solo se guarda una elección explícita (chooseLanguage): lo detectado no se
+    // persiste, así un visitante que cambie el idioma del navegador lo verá reflejado.
+    // Clave nueva (CHOICE_KEY): ignora el `i18nextLng` que la versión anterior guardaba
+    // también para idiomas detectados.
     detection: {
       order: ['querystring', 'localStorage', 'navigator'],
       lookupQuerystring: 'lng',
-      caches: ['localStorage'],
+      lookupLocalStorage: CHOICE_KEY,
+      caches: [],
     },
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   })
   .then(syncDocument);
+
+/**
+ * Cambia el idioma por elección del visitante y la recuerda en este navegador.
+ * Sin almacenamiento (modo privado, bloqueado) el cambio se aplica igual.
+ *
+ * @param {string} lng Uno de SUPPORTED_LANGUAGES.
+ */
+export function chooseLanguage(lng) {
+  try {
+    window.localStorage.setItem(CHOICE_KEY, lng);
+  } catch {
+    // Sin persistencia: el idioma vale solo para esta visita
+  }
+  return i18n.changeLanguage(lng);
+}
 
 export default i18n;

@@ -23,7 +23,8 @@
     "pt": "Portugués",
     "en": "Inglés",
     "es": "Español",
-    "fr": "Francés"
+    "fr": "Francés",
+    "choose": "Elige el idioma"
   },
   "hero": {
     "greeting": "Hola, soy",

@@ -1,12 +1,16 @@
 import { useTranslation } from 'react-i18next';
-import { SUPPORTED_LANGUAGES } from '@/i18n';
+import { chooseLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
 import styles from './LanguageSwitcher.module.css';
 
 /**
  * Selector de idioma PT · EN · ES · FR. Botones conmutables (`aria-pressed`);
  * el nombre accesible incluye la etiqueta visible ("PT Português") — WCAG 2.5.3.
+ * Elegir un idioma lo recuerda en el navegador (`chooseLanguage`).
+ *
+ * @param {object} props
+ * @param {(lng: string) => void} [props.onSelect] Tras pulsar un idioma (incluso el actual).
  */
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ onSelect }) {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage;
 
@@ -22,7 +26,8 @@ export function LanguageSwitcher() {
             aria-pressed={active}
             lang={lng}
             onClick={() => {
-              if (!active) i18n.changeLanguage(lng);
+              if (!active) chooseLanguage(lng);
+              onSelect?.(lng);
             }}
           >
             <span aria-hidden="true">{lng.toUpperCase()}</span>

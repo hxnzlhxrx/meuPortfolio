@@ -67,7 +67,7 @@ index.html ─► src/main.jsx
                 └─ createRoot(#root).render(<StrictMode><App/></StrictMode>)
 App
  ├─ <SkipLink/>
- ├─ <Header/>  ─ nav (anclas) + <LanguageSwitcher/>
+ ├─ <Header/>  ─ nav (anclas) + botón globo → tarjeta con <LanguageSwitcher/>
  ├─ <main id="conteudo">
  │    <Hero/> <About/> <Skills/> <Projects/> <Education/> <Contact/>
  └─ <Footer/>
