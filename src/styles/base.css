@@ -15,6 +15,11 @@ html {
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Sin esto, el overflow-x del body se propaga a la ventana, y en móvil la ventana no
+     impide el pinch/desplazamiento lateral: la página crece y el header se descoloca.
+     Con overflow en html, el clip del body recorta al propio body (sin crear contenedor
+     de scroll, así que el header sticky sigue funcionando). */
+  overflow-x: clip;
 }
 
 /* El halo se redeclara en cada tono: en :root su var(--surface) quedaría resuelto a tinta

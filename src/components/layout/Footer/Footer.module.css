@@ -1,3 +1,18 @@
+/* Recorte lateral de la cinta caution (110 % de ancho, inclinada). clip no crea contenedor de
+   scroll y deja ver las puntas inclinadas por arriba y por abajo. */
+.tapeClip {
+  overflow-x: clip;
+}
+
+/* Navegadores sin overflow: clip (Safari < 16): hidden + holgura vertical para la inclinación */
+@supports not (overflow: clip) {
+  .tapeClip {
+    overflow: hidden;
+    padding-block: var(--space-7);
+    margin-block: calc(-1 * var(--space-7));
+  }
+}
+
 .footer {
   padding-block: var(--space-7) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
   color: var(--color-muted-on-ink);

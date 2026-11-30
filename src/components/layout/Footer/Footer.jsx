@@ -10,7 +10,11 @@ export function Footer() {
 
   return (
     <>
-      <CautionTape items={marqueeStack} />
+      {/* La cinta mide 110 % e inclinada: su propio recorte evita que la página se
+          ensanche en móvil (el pinch dejaba ver los bordes y descolocaba el header) */}
+      <div className={styles.tapeClip}>
+        <CautionTape items={marqueeStack} />
+      </div>
       <footer className={styles.footer}>
         <div className={`container ${styles.inner}`}>
           <p>
