@@ -1,0 +1,20 @@
+.skip {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-on-orange);
+  background: var(--grad-orange);
+  border: var(--stroke-m) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-m);
+  translate: 0 -200%;
+}
+
+.skip:focus-visible,
+.skip:focus {
+  translate: 0 0;
+}

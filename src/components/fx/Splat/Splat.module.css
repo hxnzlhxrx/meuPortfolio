@@ -1,0 +1,76 @@
+.splat {
+  --splat: var(--pop);
+  --splat-light: var(--pop-light);
+  --splat-deep: var(--pop-deep);
+  --splat-shine: var(--color-paper);
+
+  position: absolute;
+  z-index: var(--z-base);
+  width: var(--size, 220px);
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  animation: splat-in var(--motion-slow) var(--ease-pop) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 400ms);
+}
+
+.paint {
+  fill: var(--splat);
+}
+
+.stopLight {
+  stop-color: var(--splat-light);
+}
+
+.stopBase {
+  stop-color: var(--splat);
+}
+
+.stopDeep {
+  stop-color: var(--splat-deep);
+}
+
+/* Brillo húmedo: la pintura todavía está fresca */
+.shine {
+  fill: none;
+  stroke: var(--splat-shine);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.shineDots {
+  fill: var(--splat-shine);
+  opacity: 0.45;
+}
+
+.splat[data-color='ink'] {
+  --splat: var(--color-ink);
+  --splat-light: var(--color-ink-raised);
+  --splat-deep: var(--color-ink);
+}
+
+.splat[data-color='paper'] {
+  --splat: var(--color-paper);
+  --splat-light: var(--color-paper);
+  --splat-deep: var(--color-paper-shade);
+  --splat-shine: var(--color-ink);
+}
+
+/* El impacto: aparece pequeño, se expande con rebote como líquido que se aplasta */
+@keyframes splat-in {
+  0% {
+    scale: 0.15 0.25;
+  }
+
+  60% {
+    scale: 1.06 0.96;
+  }
+}
+
+@media (forced-colors: active) {
+  .splat {
+    display: none;
+  }
+}

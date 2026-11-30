@@ -1,0 +1,21 @@
+.footer {
+  padding-block: var(--space-7) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
+  color: var(--color-muted-on-ink);
+  background: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-lime);
+}

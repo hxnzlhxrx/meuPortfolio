@@ -1,0 +1,49 @@
+/* Fila del título de grupo: sticker con el ícono de categoría + título corpóreo */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Títulos de grupo: tope algo menor que el general de m para que HERRAMIENTAS (8.5 em)
+   quepa junto al sticker en una tarjeta de 4 columnas; si no cabe, el título pasa debajo
+   del sticker (flex-wrap) en lugar de cortar la palabra. */
+.group .groupTitle[data-size] {
+  font-size: min(var(--text-display-m), 7.8cqi);
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: var(--stroke-m) solid currentColor;
+  border-radius: var(--radius-sticker);
+  rotate: -4deg;
+}
+
+/* Sobre tinta el ícono toma el color protagonista de la viñeta; sobre papel, tinta
+   (lima/naranja nunca sobre papel, ADR-0006). Se usa data-surface (no data-tone,
+   que tiene estilos globales en base.css). */
+.badge[data-surface='ink'] {
+  color: var(--pop);
+}
+
+.badge:not([data-surface='ink']) {
+  color: var(--color-ink);
+}
+
+/* Sobre la viñeta púrpura la tinta queda en 2.9:1: papel */
+.badge[data-surface='purple'] {
+  color: var(--color-paper);
+}
+
+/* Viñeta del título "Habilidades": título centrado en ambos ejes. El último hijo de la
+   celda es su cuerpo (.body de BentoCell); la decoración va antes y es absoluta. */
+.titleCell > :last-child {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}

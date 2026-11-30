@@ -1,0 +1,42 @@
+.halftone {
+  --fade-at: 100% 0%;
+
+  position: absolute;
+  z-index: var(--z-deco);
+  width: 70%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at var(--fade-at), #000 0 18%, transparent 70%);
+}
+
+.halftone[data-accent] {
+  --fx-color: var(--pop);
+}
+
+.halftone[data-corner='top-right'] {
+  --fade-at: 100% 0%;
+
+  top: 0;
+  right: 0;
+}
+
+.halftone[data-corner='top-left'] {
+  --fade-at: 0% 0%;
+
+  top: 0;
+  left: 0;
+}
+
+.halftone[data-corner='bottom-left'] {
+  --fade-at: 0% 100%;
+
+  bottom: 0;
+  left: 0;
+}
+
+.halftone[data-corner='bottom-right'] {
+  --fade-at: 100% 100%;
+
+  bottom: 0;
+  right: 0;
+}

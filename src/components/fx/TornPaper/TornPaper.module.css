@@ -1,0 +1,77 @@
+/* Papel rasgado — geometría en tear.js (STRIP/FRAY = --torn-strip/--torn-fray) */
+.wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  /* La sombra dura sigue el borde rasgado, la franja blanca y los capilares */
+  filter: drop-shadow(var(--torn-shadow, 5px 5px 0 var(--color-ink)));
+}
+
+.paper {
+  mask-repeat: no-repeat;
+}
+
+.edge {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.edge[data-side='bottom'] {
+  left: 0;
+  bottom: calc(-1 * var(--torn-fray));
+  width: 100%;
+  height: calc(var(--torn-strip) + var(--torn-fray));
+}
+
+.edge[data-side='left'],
+.edge[data-side='right'] {
+  top: 0;
+  width: calc(var(--torn-strip) + var(--torn-fray));
+  height: 100%;
+}
+
+.edge[data-side='left'] {
+  left: calc(-1 * var(--torn-fray));
+}
+
+.edge[data-side='right'] {
+  right: calc(-1 * var(--torn-fray));
+}
+
+/* Franja blanca: el alma del papel que queda al desgarrar */
+.band {
+  fill: var(--color-fiber);
+}
+
+/* Capilares: grosor constante aunque el SVG se estire (preserveAspectRatio none) */
+.fibers,
+.fibersFaint {
+  fill: none;
+  stroke: var(--color-fiber);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fibers {
+  stroke-width: 0.9;
+}
+
+.fibersFaint {
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+
+@media (forced-colors: active) {
+  .wrap {
+    filter: none;
+  }
+
+  .paper {
+    mask: none !important;
+  }
+
+  .edge {
+    display: none;
+  }
+}

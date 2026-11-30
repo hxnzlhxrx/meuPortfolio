@@ -1,0 +1,41 @@
+.switcher {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-paper);
+  background: var(--color-ink-raised);
+  border: var(--stroke-s) solid var(--color-paper);
+  border-radius: var(--radius-none);
+  transition: translate var(--motion-fast) var(--ease-out);
+}
+
+.option:hover {
+  translate: 0 -2px;
+}
+
+.option[aria-pressed='true'] {
+  color: var(--color-on-lime);
+  background: var(--grad-lime);
+  border-color: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-paper);
+  rotate: -3deg;
+}
+
+/* El foco del header se apoya en papel (la superficie global es papel) */
+.option:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+@media (max-width: 37.4375em) {
+  .option {
+    min-width: 40px;
+    padding: 0 var(--space-1);
+  }
+}

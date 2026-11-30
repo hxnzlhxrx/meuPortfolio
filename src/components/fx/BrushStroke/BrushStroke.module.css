@@ -1,0 +1,31 @@
+.brush {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.path {
+  stroke: var(--pop);
+}
+
+.brush[data-animate] {
+  animation: fx-brush-in var(--motion-slow) var(--ease-out) 120ms both;
+}
+
+@media (forced-colors: active) {
+  .brush {
+    display: none;
+  }
+}
+
+/* Keyframes locales: CSS Modules renombra los nombres de animación usados en un
+   .module.css, así que un @keyframes global (fx.css) nunca coincidiría. */
+@keyframes fx-brush-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

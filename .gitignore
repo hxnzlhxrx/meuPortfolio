@@ -1,0 +1,32 @@
+# Dependencias y builds
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+.eslintcache
+.vite
+
+# Entorno y secretos
+*.local
+.env
+.env.*
+!.env.example
+
+# Logs y volcados
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.stackdump
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores (se versiona solo .vscode/settings.json del proyecto)
+.idea
+.vscode/*
+!.vscode/settings.json

@@ -1,0 +1,173 @@
+/* Letras corpóreas pop-art — receta en docs/design_system.md §3.3 */
+
+.title {
+  --title-fill: var(--color-paper);
+  --title-extrude: var(--pop);
+  --title-drop: var(--fg);
+  --title-dot: var(--color-ink);
+  --title-stroke: 0.08em;
+
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--title-fill);
+  -webkit-text-stroke: var(--title-stroke) var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: var(--title-shadow);
+  rotate: var(--title-tilt, -2deg);
+  transform: skewX(-6deg);
+  transform-origin: left bottom;
+  /* Espacio para la extrusión, que sale por abajo a la derecha */
+  padding-block-end: 0.2em;
+  padding-inline-end: 0.2em;
+  /* Nunca se parte dentro de una palabra salvo como último recurso; el tamaño ya está
+     acotado por el ancho de la viñeta (ver Tamaños). break-word no reduce el min-content,
+     así un título en flex puede pasar a la línea siguiente en lugar de cortarse. */
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.line {
+  position: relative;
+  display: block;
+}
+
+/* Puntillismo: copia del texto rellena de puntos Ben-Day en la mitad inferior */
+.title[data-dots] .line::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background-image: radial-gradient(circle, var(--title-dot) 0 30%, transparent 33%);
+  background-size: 0.11em 0.11em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  clip-path: inset(52% 0 0 0);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Relleno con degradado radial en los títulos de color: copia del texto sin contorno
+   ni extrusión, pintada encima del relleno plano (el contorno y la extrusión siguen debajo) */
+.title[data-fill='accent'] {
+  --title-grad: var(--pop-grad);
+}
+
+.title[data-fill='lime'] {
+  --title-grad: var(--grad-lime);
+}
+
+.title[data-fill='orange'] {
+  --title-grad: var(--grad-orange);
+}
+
+.title[data-fill='purple'] {
+  --title-grad: var(--grad-purple);
+}
+
+.title[data-fill='accent'] .line::before,
+.title[data-fill='lime'] .line::before,
+.title[data-fill='orange'] .line::before,
+.title[data-fill='purple'] .line::before {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background: var(--title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+/* Tamaños. Cada token se acota con el ancho de la viñeta (cqi: cada BentoCell es un
+   contenedor) para que la palabra más larga quepa entera. Medido con Bungee:
+   xl ¿HABLAMOS? 7.2 em · l HABILIDADES 7.6 em · m MULTIPLATAFORMA 10.7 em · s LANGUAGES 6.4 em,
+   + ~0.6 em de inclinación, contorno y extrusión → tope = 100 / (ancho + 0.6) cqi. */
+.title[data-size='xl'] {
+  font-size: min(var(--text-display-xl), 12.5cqi);
+}
+
+.title[data-size='l'] {
+  font-size: min(var(--text-display-l), 12cqi);
+}
+
+.title[data-size='m'] {
+  font-size: min(var(--text-display-m), 8.8cqi);
+  --title-stroke: 0.07em;
+}
+
+.title[data-size='s'] {
+  font-size: min(var(--text-display-s), 14cqi);
+  --title-stroke: 0.06em;
+}
+
+/* Rellenos */
+.title[data-fill='ink'] {
+  --title-fill: var(--color-ink);
+  --title-dot: var(--color-paper);
+}
+
+.title[data-fill='accent'] {
+  --title-fill: var(--pop);
+  --title-extrude: var(--pop-shade);
+}
+
+/* Lima y naranja: solo sobre tinta (ADR-0006); extrusión roja + glow púrpura sutil */
+.title[data-fill='lime'] {
+  --title-fill: var(--color-lime);
+
+  filter: var(--glow-purple-drop);
+}
+
+.title[data-fill='orange'] {
+  --title-fill: var(--color-orange);
+
+  filter: var(--glow-purple-drop);
+}
+
+/* Púrpura: solo sobre papel (5.5:1), extrusión púrpura profunda */
+.title[data-fill='purple'] {
+  --title-fill: var(--color-purple);
+  --title-extrude: var(--color-purple-shade);
+}
+
+@media (forced-colors: active) {
+  .title {
+    color: CanvasText;
+    transform: none;
+  }
+
+  .title[data-dots] .line::after {
+    display: none;
+  }
+}
+
+/* Sobre una celda roja la extrusión roja desaparecería: pasa a tinta */
+/* La extrusión sigue al protagonista de la viñeta (--pop, ADR-0006) */
+
+/* Sobre lima/naranja el relleno crema no contrasta: los títulos pasan a tinta con extrusión roja */
+[data-tone='lime'] .title[data-fill='paper'],
+[data-tone='orange'] .title[data-fill='paper'] {
+  --title-fill: var(--color-ink);
+  --title-extrude: var(--pop);
+  --title-dot: var(--color-paper);
+}
+
+/* Sobre púrpura el relleno crema sí contrasta; la extrusión púrpura se perdería: tinta */
+[data-tone='purple'] .title[data-fill='paper'] {
+  --title-extrude: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .title .line::before {
+    content: none;
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Hansel Hernandez — Ingeniero de Producto",
+    "description": "Portafolio de Hansel Hernandez, Ingeniero de Producto: desarrollador full stack y mobile multiplataforma (Android/iOS) con React Native y Flutter/Rust, diseñador UX/UI y analista de datos."
+  },
+  "a11y": {
+    "skipLink": "Saltar al contenido",
+    "mainNav": "Navegación principal",
+    "languageSwitcher": "Idioma",
+    "home": "Inicio — Hansel Hernandez",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "backToTop": "Volver arriba"
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "education": "Formación",
+    "contact": "Contacto",
+    "menu": "Menú"
+  },
+  "language": {
+    "pt": "Portugués",
+    "en": "Inglés",
+    "es": "Español",
+    "fr": "Francés"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "tagline": "Ingeniero de Producto · Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS) · Diseñador UX/UI · Analista de Datos",
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Contáctame",
+    "photoAlt": "Foto de perfil de Hansel Hernandez ({{current}} de {{total}})",
+    "changePhoto": "Cambiar foto",
+    "photoChanged": "¡Foto de perfil actualizada!"
+  },
+  "sections": {
+    "about": "¿Quién es Hansel?",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "education": "Formación",
+    "contact": "¿Hablamos?"
+  },
+  "about": {
+    "p1": "<strong>Ingeniero de Producto</strong>: desarrollador <strong>full stack</strong> y <strong>mobile multiplataforma (Android/iOS)</strong> con <strong>React Native</strong> y <strong>Flutter/Rust</strong>, además de <strong>Android nativo (Kotlin, Jetpack Compose)</strong>. Uno desarrollo, <strong>diseño UX/UI</strong> y <strong>análisis de datos</strong> para llevar un producto de principio a fin: desde la definición de la experiencia hasta la implementación, la integración con APIs y servicios en la nube y la medición de resultados.",
+    "p2": "Combino desarrollo y <strong>UX/UI</strong> para entregar apps con alta usabilidad y rendimiento. Con un perfil multilingüe <strong>(ES, PT, EN, FR)</strong>, me desenvuelvo con facilidad en equipos globales y multiculturales — con liderazgo técnico, comunicación clara, empatía y foco en el usuario.",
+    "languagesTitle": "Idiomas",
+    "levels": {
+      "native": "Nativo",
+      "advanced": "Avanzado",
+      "intermediate": "Intermedio"
+    }
+  },
+  "skills": {
+    "groups": {
+      "mobile": "Mobile multiplataforma",
+      "web": "Web Full Stack",
+      "ux": "Diseño UX/UI",
+      "tools": "Herramientas"
+    },
+    "items": {
+      "restApis": "APIs REST",
+      "mobileFirst": "Mobile First",
+      "prototyping": "Prototipado y validación de flujos",
+      "accessibility": "Accesibilidad (a11y)"
+    }
+  },
+  "projects": {
+    "featured": "Destacado",
+    "stack": "Tecnologías",
+    "metrics": "Resultados",
+    "highlights": "Destacados",
+    "links": {
+      "label": "Enlaces del proyecto {{title}}",
+      "demo": "Ver en vivo",
+      "repo": "GitHub",
+      "behance": "Behance"
+    },
+    "shotsLabel": "Capturas de {{title}} (usa las flechas para pasar)",
+    "items": {
+      "dovela": {
+        "kind": "Web Platform",
+        "title": "Dovela Seguros",
+        "description": "Portal de autogestión de una aseguradora ficticia con back-office interno: reclamos de reembolso por pasos con carga de documentos, comprobante en PDF con código QR para seguir el estado, red médica con exportación a PDF y Excel, y gestión interna con SLA, roles de acceso y políticas RLS en Supabase. En 4 idiomas, con modo claro/oscuro.",
+        "metric1": "Portales (público + interno)",
+        "metric2": "Roles de acceso",
+        "shots": {
+          "1": "Portal Dovela Seguros: página de inicio azul marino con el titular “What matters most, carefully protected.”",
+          "2": "Portal Dovela Seguros: servicios en línea — presentar un reclamo, red médica y consulta de estado.",
+          "3": "Back-office Dovela: pantalla de inicio de sesión del equipo interno.",
+          "4": "Back-office Dovela: bandeja de reclamos con filtros, alerta de SLA y tabla de solicitudes.",
+          "5": "Back-office Dovela: detalle de un reclamo con estado, montos pagados y asignación a un analista."
+        },
+        "highlights": {
+          "1": {
+            "title": "Reclamos por pasos",
+            "text": "Asistente que valida cada paso y pide solo los documentos de cada perfil y línea de producto."
+          },
+          "2": {
+            "title": "PDF con código QR",
+            "text": "Comprobante generado en el navegador; el QR abre la consulta de estado en el celular."
+          },
+          "3": {
+            "title": "Pre-autorizaciones",
+            "text": "Solicitudes médicas con prioridad urgente y certificación emitida en PDF."
+          },
+          "4": {
+            "title": "SLA configurable",
+            "text": "Plazos en días hábiles o calendario, feriados, periodos de freeze y semáforo por solicitud."
+          },
+          "5": {
+            "title": "8 roles con RLS",
+            "text": "Permisos validados en la base de datos (Supabase RLS y triggers) e historial que no se puede editar."
+          },
+          "6": {
+            "title": "Importación y reportes",
+            "text": "Carga masiva de CSV/Excel con vista previa y validación, tablero con gráficas y exportación."
+          }
+        }
+      },
+      "concierge": {
+        "kind": "Web App",
+        "title": "Digital Concierge",
+        "description": "Concepto (no oficial) de conserjería digital para huéspedes de un hotel de lujo en Copacabana: bienvenida personalizada, gastronomía y bar de jazz, recorridos musicales con curaduría y mapa para explorar el barrio. Interfaz bilingüe (EN/PT) con pruebas automatizadas.",
+        "metric1": "Idiomas",
+        "metric2": "Recorridos musicales",
+        "shots": {
+          "1": "Digital Concierge: tarjeta de bienvenida al huésped de la suite 802, con el clima y mayordomo 24/7.",
+          "2": "Digital Concierge: gastronomía, con tarjetas de un restaurante y de un bar de jazz.",
+          "3": "Digital Concierge: recorridos musicales con pistas, portadas y enlaces para escuchar."
+        }
+      },
+      "checkflow": {
+        "kind": "Mobile App",
+        "title": "CheckFlow",
+        "description": "App Android de gestión de tareas en Kotlin: lista con RecyclerView, persistencia local con Room (SQLite), ViewModel y LiveData, y Material Design. Disponible en 4 idiomas (PT, ES, EN, FR), con modo claro/oscuro y diseños propios para horizontal.",
+        "metric1": "Idiomas",
+        "metric2": "Temas (claro/oscuro)",
+        "shots": {
+          "1": "Portada de CheckFlow: un celular con la pantalla de inicio de la app y el texto “Task manager”.",
+          "2": "CheckFlow: lista de tareas en el celular y el texto “Gestor de tareas Android minimalista y multilingüe”.",
+          "3": "CheckFlow en horizontal, con la descripción de la app y sus características.",
+          "4": "Diseño UI de CheckFlow: pantallas de inicio, nueva tarea y lista, en vertical y horizontal."
+        }
+      },
+      "fogo": {
+        "kind": "Prototipo UX/UI",
+        "title": "Fogo & Fritas",
+        "description": "Prototipo de alta fidelidad del sitio de una hamburguesería artesanal: inicio con pedido por WhatsApp, menú con carrito, página “Quiénes somos”, registro e inicio de sesión, y seguimiento del pedido en el mapa.",
+        "metric1": "Pantallas",
+        "metric2": "Fidelidad",
+        "shots": {
+          "1": "Portada del prototipo Fogo & Fritas: pantallas del sitio con hamburguesas sobre fondo rojo y el título “Prototipo de alta fidelidad”.",
+          "2": "Fogo & Fritas en portátiles: inicio, “Quiénes somos”, menú, inicio de sesión y seguimiento del pedido en el mapa."
+        }
+      },
+      "ponto": {
+        "kind": "Web App",
+        "title": "Control horario con biometría facial",
+        "description": "Aplicación web mobile first con autenticación por biometría facial, lógica de negocio para el control de asistencia y el cálculo de horas, e integración de APIs REST con un backend en Node.js.",
+        "metric1": "Tiempo de fichaje",
+        "metric2": "Precisión"
+      },
+      "rewards": {
+        "kind": "Web Platform",
+        "title": "Recompensas educativas",
+        "description": "Plataforma gamificada que motiva el aprendizaje infantil con misiones, logros y puntos. Interfaz lúdica y accesible, pensada para niños.",
+        "metric1": "Participación",
+        "metric2": "Accesible"
+      }
+    }
+  },
+  "education": {
+    "items": {
+      "dataAnalysis": "Análisis de Datos",
+      "frontendToti": "Desarrollador Web Front-End",
+      "reactNative": "Desarrollador Mobile Multiplataforma (React Native)",
+      "frontendSenai": "Desarrollador Web Front-End",
+      "uxui": "Product Designer / Diseñador UX/UI",
+      "android": "Desarrollador Android (Kotlin)",
+      "fullstack": "Desarrollador Web Full Stack",
+      "electronicsAndroid": "Técnico en Electrónica Aplicada a Dispositivos Móviles (Android multimarca)",
+      "electronicsIos": "Técnico en Electrónica Aplicada a Dispositivos Móviles (Apple iOS)",
+      "electronicsComputers": "Técnico en Electrónica Aplicada a Portátiles y Equipos de Escritorio",
+      "engineering": "Ingeniería en Informática"
+    }
+  },
+  "contact": {
+    "intro": "¿Tienes una idea? ¡Llevémosla a tu bolsillo! Convirtamos tu visión en realidad digital.",
+    "channels": {
+      "phone": "Teléfono",
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "behance": "Behance"
+    },
+    "ctaEmail": "Escríbeme",
+    "ctaProjects": "Ver mis proyectos en GitHub",
+    "channelsTitle": "Dónde encontrarme",
+    "copyEmail": "Copiar email",
+    "copied": "¡Email copiado!",
+    "copyFailed": "No se pudo copiar: {{email}}"
+  },
+  "footer": {
+    "rights": "© 2026 Hansel Hernandez — por",
+    "quote": "El futuro se programa hoy.",
+    "quoteHint": "cambiar color"
+  },
+  "motion": {
+    "enable": "Activar efecto 3D"
+  },
+  "error": {
+    "title": "Algo salió mal",
+    "body": "Un error impidió cargar la página. Recárgala para intentarlo de nuevo.",
+    "reload": "Recargar página",
+    "contact": "Escribir un email"
+  }
+}

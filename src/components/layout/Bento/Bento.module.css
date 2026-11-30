@@ -1,0 +1,162 @@
+/* Bento de cómic — docs/design.md §4 y docs/design_system.md §4.1 */
+
+/* ---------- Tablero ---------- */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bento-gap);
+  /* Abajo, un hueco a propósito: deja ver el </gishikoDev_> del fondo (ShapeWaves) antes del
+     footer. Es una sola línea ajustada al ancho, así que ~50 % del alto basta para verla. */
+  padding-block: var(--space-6) clamp(14rem, 50svh, 34rem);
+}
+
+/* ---------- Sección: rectángulo con subgrid ---------- */
+.section {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bento-gap);
+  min-width: 0;
+}
+
+/* ---------- Celda ---------- */
+.cell {
+  /* Contenedor: los títulos (GraffitiTitle) se acotan al ancho de su viñeta */
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: var(--cell-pad);
+  color: var(--fg);
+  background: var(--surface);
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate var(--motion-base) var(--ease-out),
+    translate var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+  /* backwards: el estado inicial aplica durante el retraso, pero al terminar
+     la animación no pisa el rotate/translate del hover */
+  animation: bento-stick var(--motion-slow) var(--ease-pop) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Viñetas de papel: blanco sucio con manchas y degradado diagonal */
+.cell[data-tone='paper'] {
+  background: var(--paper-bg);
+}
+
+/* Viñetas de tinta: filete crema (el glow púrpura solo aparece con hover/foco) */
+.cell[data-tone='ink'] {
+  box-shadow: inset 0 0 0 var(--stroke-m) var(--color-paper);
+}
+
+/* Hover/foco: sombra dura de color + glow púrpura */
+.cell:hover,
+.cell:focus-within {
+  z-index: var(--z-content);
+  rotate: 0deg;
+  translate: 0 -4px;
+  box-shadow:
+    8px 8px 0 var(--pop),
+    var(--glow-purple-m);
+}
+
+.cell[data-tone='ink']:hover,
+.cell[data-tone='ink']:focus-within {
+  box-shadow:
+    inset 0 0 0 var(--stroke-m) var(--color-paper),
+    8px 8px 0 var(--pop),
+    var(--glow-purple-m);
+}
+
+.cell[data-tone='accent']:hover,
+.cell[data-tone='accent']:focus-within,
+.cell[data-tone='lime']:hover,
+.cell[data-tone='lime']:focus-within,
+.cell[data-tone='orange']:hover,
+.cell[data-tone='orange']:focus-within,
+.cell[data-tone='purple']:hover,
+.cell[data-tone='purple']:focus-within {
+  box-shadow:
+    8px 8px 0 var(--pop),
+    var(--glow-purple-m);
+}
+
+.body {
+  position: relative;
+  z-index: var(--z-content);
+  height: 100%;
+}
+
+/* La cascada y los FX esperan a que la sección entre en el viewport */
+.section[data-inview='false'] .cell,
+.section[data-inview='false'] [data-fx] {
+  animation-play-state: paused;
+}
+
+@keyframes bento-stick {
+  from {
+    scale: 0.92;
+    rotate: calc(var(--tilt, 0deg) - 4deg);
+  }
+  to {
+    scale: 1;
+    rotate: var(--tilt, 0deg);
+  }
+}
+
+/* ---------- Tablet: 2 columnas ---------- */
+@media (min-width: 37.5em) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .cell {
+    grid-column: span var(--span-md, 2);
+  }
+}
+
+/* ---------- Escritorio: 12 columnas ---------- */
+@media (min-width: 64em) {
+  .board {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .section {
+    grid-column: span var(--span-lg, 12);
+    /* Fallback sin subgrid: mismas columnas que ocupa la sección */
+    grid-template-columns: repeat(var(--span-lg, 12), minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .cell {
+    grid-column: span var(--span-lg, 12);
+    grid-row: span var(--rows-lg, 1);
+  }
+}
+
+/* ---------- Escritorio amplio (≥ 1280 px): reparto opcional --span-xl ---------- */
+@media (min-width: 80em) {
+  .section {
+    grid-column: span var(--span-xl, 12);
+    grid-template-columns: repeat(var(--span-xl, 12), minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .cell {
+    grid-column: span var(--span-xl, 12);
+  }
+}
+
+/* ---------- Móvil: sin inclinaciones ---------- */
+@media (max-width: 37.4375em) {
+  .cell {
+    --tilt: 0deg;
+  }
+}

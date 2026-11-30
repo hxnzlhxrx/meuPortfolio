@@ -1,0 +1,178 @@
+/* ---------- Celda principal ---------- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Recorte rasgado por los lados (TornPaper): relleno lateral ≥ la franja del desgarro */
+.greetingWrap {
+  --torn-shadow: 3px 3px 0 var(--pop);
+
+  rotate: -4deg;
+  margin-block-end: calc(-1 * var(--space-3));
+}
+
+.greeting {
+  padding: var(--space-1) calc(var(--torn-strip) + var(--space-1));
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+/* El trazo de pincel vive detrás del nombre */
+.stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.brush {
+  position: absolute;
+  z-index: -1;
+  left: -4%;
+  top: 18%;
+  width: 108%;
+  height: 72%;
+}
+
+/* Cartel pegado (wheatpaste): borde inferior rasgado, sombra roja que sigue el corte */
+.taglineWrap {
+  --torn-shadow: 6px 6px 0 var(--pop);
+
+  rotate: 1deg;
+}
+
+.tagline {
+  max-width: var(--measure);
+  padding: var(--space-2) var(--space-4) calc(var(--torn-strip) + var(--space-2));
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+  background: var(--paper-bg);
+  border: var(--stroke-m) solid var(--color-ink);
+  border-block-end: 0;
+}
+
+.ctas {
+  --cluster-gap: var(--space-4);
+
+  margin-block-start: var(--space-2);
+}
+
+/* ---------- Celda de la foto ---------- */
+.photoCell {
+  display: grid;
+}
+
+.photoCell > div {
+  display: grid;
+  place-items: center;
+}
+
+/* Botón de permiso del sensor (solo iOS); vacío en el resto */
+.motion {
+  display: flex;
+  justify-content: center;
+}
+
+.motion:empty {
+  display: none;
+}
+
+.visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  width: 100%;
+}
+
+/* Foto como recorte pegado: borde inferior rasgado + sombra dura de tinta */
+.photoWrap {
+  --torn-shadow: 10px 10px 0 var(--color-ink);
+
+  width: min(82%, 360px);
+  rotate: 4deg;
+}
+
+.photoSticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink);
+  border: 6px solid var(--color-paper);
+  /* El desgarro come el margen blanco inferior, no la foto */
+  border-block-end-width: calc(var(--torn-strip) + 8px);
+}
+
+/* Foto a color (la viñeta es la monocroma); un punto más de contraste, como impresión pop */
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(1.05);
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: var(--paper-bg);
+  border: var(--stroke-m) solid var(--color-ink);
+  border-radius: var(--radius-sticker);
+  box-shadow: var(--shadow-hard-s);
+  rotate: -2deg;
+  transition: translate var(--motion-fast) var(--ease-out);
+}
+
+.swap:hover {
+  translate: 0 -2px;
+}
+
+.swap:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.swapIcon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+
+/* .visual delante: gana a la posición relativa del contenedor de TornPaper */
+.visual .signatureWrap {
+  --torn-shadow: 3px 3px 0 var(--color-ink);
+
+  position: absolute;
+  right: 6%;
+  top: 4%;
+  rotate: -8deg;
+}
+
+.signature {
+  display: block;
+  padding: var(--space-1) calc(var(--torn-strip) + var(--space-1));
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  color: var(--color-paper);
+  background: var(--color-ink);
+}

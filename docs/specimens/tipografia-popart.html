@@ -1,0 +1,382 @@
+<title>Pop Art Type Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bangers&family=Black+Ops+One&family=Bungee&family=Chakra+Petch:wght@400;600;700&family=Dela+Gothic+One&display=swap">
+<style>
+/* Layout: una tira de paneles pop-art a sangre, uno por opción tipográfica; cada panel es monocromático (un solo tono + sus puntos Ben-Day) con tinta negra y un acento de pincel. */
+:root {
+  /* Diseño de un solo mundo visual (pop-art impreso): colores fijos, sin tema oscuro */
+  --ink: #0a0a0a;
+  --paper: #fffdf5;
+  --page: #f2efe6;
+  --muted: #55524a;
+
+  --red: #e3120b;      --red-dot: #a50d08;     --red-hi: #ff5a4f;
+  --yellow: #ffd400;   --yellow-dot: #d9a300;  --yellow-hi: #fff07a;
+  --cyan: #00b4e6;     --cyan-dot: #0079a8;    --cyan-hi: #6ae0ff;
+  --magenta: #ff1f8e;  --magenta-dot: #c10063; --magenta-hi: #ff8cc6;
+
+  --ui: "Archivo", "Arial Narrow", Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.intro {
+  padding-block: 40px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.intro h1 {
+  font-family: "Dela Gothic One", "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.intro p { max-width: 65ch; margin: 0 0 8px; color: var(--muted); }
+.intro strong { color: var(--ink); }
+
+/* ---------- Panel monocromático ---------- */
+.panel {
+  --bg: var(--red); --dot: var(--red-dot); --hi: var(--red-hi);
+  --brush: var(--yellow);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+  border-block: 6px solid var(--ink);
+}
+.panel + .panel { border-top: 0; }
+
+/* Puntos Ben-Day del mismo tono, creciendo hacia una esquina */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(circle, var(--dot) 0 34%, transparent 36%);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0 20%, transparent 70%);
+          mask-image: radial-gradient(circle at 100% 0%, #000 0 20%, transparent 70%);
+}
+/* Líneas halftone gruesas (trama de líneas) en la esquina opuesta */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 55%;
+  height: 70%;
+  z-index: -2;
+  background: repeating-linear-gradient(-35deg, var(--ink) 0 7px, transparent 7px 20px);
+  -webkit-mask-image: linear-gradient(35deg, #000 0, transparent 75%);
+          mask-image: linear-gradient(35deg, #000 0, transparent 75%);
+  opacity: .9;
+}
+
+.panel-inner {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-block: 40px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.label {
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 12px;
+  font-family: var(--ui);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+.label b { color: var(--hi); font-size: 18px; }
+
+/* ---------- Nombre corpóreo ---------- */
+.stage { position: relative; margin-top: 18px; }
+.brush {
+  position: absolute;
+  left: -4%;
+  top: 22%;
+  width: 108%;
+  height: 70%;
+  z-index: -1;
+  overflow: visible;
+}
+.brush path { stroke: var(--brush); }
+
+.greeting {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: .04em;
+  color: var(--paper);
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ink);
+  display: inline-block;
+  transform: rotate(-4deg);
+  margin: 0;
+}
+
+.name {
+  margin: 4px 0 0;
+  font-weight: 400;
+  line-height: .95;
+  text-transform: uppercase;
+  color: var(--paper);
+  -webkit-text-stroke: .07em var(--ink);
+  paint-order: stroke fill;
+  /* Extrusión dura en diagonal + sombra negra: letras con cuerpo */
+  text-shadow:
+    1px 1px 0 var(--dot), 2px 2px 0 var(--dot), 3px 3px 0 var(--dot), 4px 4px 0 var(--dot),
+    5px 5px 0 var(--dot), 6px 6px 0 var(--dot), 7px 7px 0 var(--dot), 8px 8px 0 var(--dot),
+    9px 9px 0 var(--ink), 10px 10px 0 var(--ink), 11px 11px 0 var(--ink);
+  transform: rotate(-3deg) skewX(-6deg);
+  transform-origin: left bottom;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  padding: 0 12px 12px 0;
+}
+.name span { display: block; }
+
+.tagline {
+  display: inline-block;
+  margin-top: 22px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 8px 14px;
+  font-weight: 700;
+  transform: rotate(1deg);
+  max-width: 100%;
+}
+
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.btn {
+  font-family: var(--ui);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: 15px;
+  padding: 12px 20px;
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  background: var(--brush);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 92% 100%, 0 100%);
+}
+.btn.alt { background: var(--paper); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.btn:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- Ficha lateral ---------- */
+.card {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 20px;
+  transform: rotate(1.5deg);
+  min-width: 0;
+}
+.card h3 {
+  margin: 0 0 10px;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.card p { margin: 0 0 12px; font-size: 15px; }
+.chars {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: .02em;
+  border-top: 3px solid var(--ink);
+  padding-top: 10px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 13px; color: var(--muted); border-top: 2px dashed var(--ink); padding-top: 8px; margin-top: 12px; }
+.meta b { color: var(--ink); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tag {
+  font-family: var(--ui);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  background: var(--hi);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Opciones ---------- */
+.opt-a { --bg: var(--red); --dot: var(--red-dot); --hi: var(--red-hi); --brush: var(--yellow); }
+.opt-a .name, .opt-a .card h3, .opt-a .chars { font-family: "Dela Gothic One", "Arial Black", sans-serif; }
+.opt-a .name { font-size: clamp(44px, 8.4vw, 104px); }
+.opt-a .card p, .opt-a .tagline { font-family: "Chakra Petch", "Arial Narrow", sans-serif; }
+
+.opt-b { --bg: var(--yellow); --dot: var(--yellow-dot); --hi: var(--yellow-hi); --brush: var(--magenta); }
+.opt-b .name, .opt-b .card h3, .opt-b .chars { font-family: "Bungee", "Arial Black", sans-serif; }
+.opt-b .name { font-size: clamp(40px, 7.4vw, 92px); }
+.opt-b .card p, .opt-b .tagline { font-family: "Archivo", Arial, sans-serif; }
+
+.opt-c { --bg: var(--cyan); --dot: var(--cyan-dot); --hi: var(--cyan-hi); --brush: var(--red); }
+.opt-c .name, .opt-c .card h3, .opt-c .chars { font-family: "Black Ops One", "Arial Black", sans-serif; }
+.opt-c .name { font-size: clamp(44px, 8.6vw, 108px); }
+.opt-c .card p, .opt-c .tagline { font-family: "Chakra Petch", "Arial Narrow", sans-serif; }
+
+.opt-d { --bg: var(--magenta); --dot: var(--magenta-dot); --hi: var(--magenta-hi); --brush: var(--yellow); }
+.opt-d .name, .opt-d .card h3, .opt-d .chars { font-family: "Bangers", "Impact", sans-serif; letter-spacing: .03em; }
+.opt-d .name { font-size: clamp(52px, 10vw, 128px); }
+.opt-d .card p, .opt-d .tagline { font-family: "Archivo", Arial, sans-serif; }
+
+.foot {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .panel-inner { grid-template-columns: minmax(0, 1fr); }
+  .card { transform: none; }
+  .panel::after { width: 80%; height: 45%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover { transform: none; }
+}
+</style>
+
+<!-- Filtro de pincel: deforma el borde de un trazo grueso para que parezca brocha seca -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="brush-edge" x="-10%" y="-40%" width="120%" height="180%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.55" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="intro">
+  <h1>Elige la letra del portfolio</h1>
+  <p>Cuatro tipografías <strong>cuadradas o angulosas y con peso</strong>, cada una sobre un fondo <strong>monocromático</strong> con puntos Ben-Day del mismo tono, trama de líneas halftone y un trazo de pincel de color contrastado. Todas son gratuitas (Google Fonts) y cubren portugués, español y francés.</p>
+  <p>Mira sobre todo el nombre grande y si el texto de la ficha se lee bien. Los colores de cada panel se pueden combinar con cualquier tipografía.</p>
+</header>
+
+<main>
+  <section class="panel opt-a" aria-labelledby="a-name">
+    <div class="panel-inner">
+      <div>
+        <span class="label"><b>A</b> Dela Gothic One + Chakra Petch</span>
+        <div class="stage">
+          <svg class="brush" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 74 C140 40, 330 98, 586 50" stroke-width="64" fill="none" stroke-linecap="round" filter="url(#brush-edge)"/></svg>
+          <p class="greeting">Olá, eu sou</p>
+          <h2 class="name" id="a-name"><span>Hansel</span> <span>Hernandez</span></h2>
+        </div>
+        <p class="tagline">Desenvolvedor Mobile &amp; Web · UX/UI Designer · Poliglota</p>
+        <div class="ctas"><button class="btn" type="button">Ver projetos</button><button class="btn alt" type="button">Entrar em contato</button></div>
+      </div>
+      <aside class="card" aria-label="Ficha de la opción A">
+        <h3>Projetos em destaque</h3>
+        <p>Bloques muy pesados, esquinas cortadas en diagonal y remates en punta. Recuerda a los carteles de Tokio de los 2000. Con extrusión parece un objeto sólido.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Kotlin</span><span class="tag">Node.js</span></div>
+        <div class="chars">ÁÃÇÉÑŒ «Ç'est» 0123 ★ −40%</div>
+        <p class="meta"><b>Carácter:</b> cuadrada · puntiaguda · muy pesada. <b>Riesgo:</b> nombres largos ocupan mucho ancho.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel opt-b" aria-labelledby="b-name">
+    <div class="panel-inner">
+      <div>
+        <span class="label"><b>B</b> Bungee + Archivo</span>
+        <div class="stage">
+          <svg class="brush" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M10 60 C180 92, 380 30, 590 70" stroke-width="64" fill="none" stroke-linecap="round" filter="url(#brush-edge)"/></svg>
+          <p class="greeting">Olá, eu sou</p>
+          <h2 class="name" id="b-name"><span>Hansel</span> <span>Hernandez</span></h2>
+        </div>
+        <p class="tagline">Desenvolvedor Mobile &amp; Web · UX/UI Designer · Poliglota</p>
+        <div class="ctas"><button class="btn" type="button">Ver projetos</button><button class="btn alt" type="button">Entrar em contato</button></div>
+      </div>
+      <aside class="card" aria-label="Ficha de la opción B">
+        <h3>Projetos em destaque</h3>
+        <p>Letra de rótulo urbano: cuadrada, geométrica y muy uniforme. Es la más legible de las cuatro a tamaños medianos, pero la menos agresiva.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Kotlin</span><span class="tag">Node.js</span></div>
+        <div class="chars">ÁÃÇÉÑŒ «Ç'est» 0123 ★ −40%</div>
+        <p class="meta"><b>Carácter:</b> cuadrada · rotulación · pesada. <b>Riesgo:</b> poco puntiaguda.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel opt-c" aria-labelledby="c-name">
+    <div class="panel-inner">
+      <div>
+        <span class="label"><b>C</b> Black Ops One + Chakra Petch</span>
+        <div class="stage">
+          <svg class="brush" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M16 80 C160 30, 360 100, 588 44" stroke-width="64" fill="none" stroke-linecap="round" filter="url(#brush-edge)"/></svg>
+          <p class="greeting">Olá, eu sou</p>
+          <h2 class="name" id="c-name"><span>Hansel</span> <span>Hernandez</span></h2>
+        </div>
+        <p class="tagline">Desenvolvedor Mobile &amp; Web · UX/UI Designer · Poliglota</p>
+        <div class="ctas"><button class="btn" type="button">Ver projetos</button><button class="btn alt" type="button">Entrar em contato</button></div>
+      </div>
+      <aside class="card" aria-label="Ficha de la opción C">
+        <h3>Projetos em destaque</h3>
+        <p>Plantilla de esténcil con esquinas biseladas: muy de spray y de pared. Las aberturas del esténcil se ven bien con el contorno negro.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Kotlin</span><span class="tag">Node.js</span></div>
+        <div class="chars">ÁÃÇÉÑŒ «Ç'est» 0123 ★ −40%</div>
+        <p class="meta"><b>Carácter:</b> esténcil · angulosa · pesada. <b>Riesgo:</b> estética algo militar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel opt-d" aria-labelledby="d-name">
+    <div class="panel-inner">
+      <div>
+        <span class="label"><b>D</b> Bangers + Archivo</span>
+        <div class="stage">
+          <svg class="brush" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M12 66 C170 34, 350 96, 590 58" stroke-width="64" fill="none" stroke-linecap="round" filter="url(#brush-edge)"/></svg>
+          <p class="greeting">Olá, eu sou</p>
+          <h2 class="name" id="d-name"><span>Hansel</span> <span>Hernandez</span></h2>
+        </div>
+        <p class="tagline">Desenvolvedor Mobile &amp; Web · UX/UI Designer · Poliglota</p>
+        <div class="ctas"><button class="btn" type="button">Ver projetos</button><button class="btn alt" type="button">Entrar em contato</button></div>
+      </div>
+      <aside class="card" aria-label="Ficha de la opción D">
+        <h3>Projetos em destaque</h3>
+        <p>Rotulación de cómic pop-art, estilo Lichtenstein: condensada, inclinada y con puntas. Es la más "pop", pero la menos cuadrada.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Kotlin</span><span class="tag">Node.js</span></div>
+        <div class="chars">ÁÃÇÉÑŒ «Ç'est» 0123 ★ −40%</div>
+        <p class="meta"><b>Carácter:</b> cómic · puntiaguda · condensada. <b>Riesgo:</b> no es cuadrada.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<p class="foot">El texto de apoyo de los mensajes cortos (saludo "Olá, eu sou") usa Bangers en todas las opciones, como acento de cómic. Se puede quitar si eliges otra combinación.</p>

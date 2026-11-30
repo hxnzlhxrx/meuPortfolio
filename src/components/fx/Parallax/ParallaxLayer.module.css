@@ -1,0 +1,61 @@
+/* Plano de profundidad del tamaño de la viñeta (que recorta con overflow), para que
+   tramas y splats mantengan su posición en reposo. El desplazamiento por scroll es 0
+   con la viñeta centrada y máximo cuando entra o sale: el borde que deja al
+   descubierto queda entonces fuera del viewport. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-deco);
+  pointer-events: none;
+
+  /* Puntero (escritorio): --px / --py (−1…1) los escribe la viñeta.
+     Inclinación (solo móvil): --gx / --gy (−1…1) los escribe src/lib/deviceTilt.js en <html>.
+     Los planos lejanos van en contra del gesto y los cercanos a favor. */
+  transform: translate(
+    calc(
+      var(--depth, 1) * -1 *
+        (var(--px, 0) * var(--parallax-pointer) + var(--gx, 0) * var(--parallax-tilt))
+    ),
+    calc(
+      var(--depth, 1) * -1 *
+        (var(--py, 0) * var(--parallax-pointer) + var(--gy, 0) * var(--parallax-tilt))
+    )
+  );
+  transition: transform var(--motion-slow) var(--ease-out);
+}
+
+/* Scroll: el plano recorre de −range a +range mientras la viñeta cruza el viewport.
+   Solo donde hay scroll-driven animations (Chromium, Safari 26+); en el resto queda
+   estático. Nunca con movimiento reducido. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layer {
+      animation: parallax-scroll linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes parallax-scroll {
+  from {
+    translate: 0 calc(-1 * var(--depth, 1) * var(--parallax-scroll));
+  }
+  to {
+    translate: 0 calc(var(--depth, 1) * var(--parallax-scroll));
+  }
+}
+
+/* Con el sensor llegan ~60 lecturas por segundo: transición corta para seguir la mano */
+@media (hover: none) and (pointer: coarse) {
+  .layer {
+    transition-duration: var(--motion-fast);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transform: none;
+    transition: none;
+  }
+}

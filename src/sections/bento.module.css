@@ -1,0 +1,50 @@
+/* Piezas compartidas por las celdas del bento (design_system.md §6) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Espacio para el goteo que cuelga del borde superior */
+.belowDrip {
+  padding-block-start: var(--space-7);
+}
+
+.lead {
+  max-width: var(--measure);
+  color: var(--fg-muted);
+  /* Halo del color de la viñeta: separa las letras de las tramas de puntos del fondo */
+  text-shadow: var(--text-halo);
+}
+
+.lead strong {
+  color: var(--fg);
+  font-weight: 800;
+  background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--pop) 70%, transparent) 0 38%,
+      transparent 38%
+    )
+    no-repeat;
+  padding-inline: 0.1em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kind {
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-shadow: var(--text-halo);
+}

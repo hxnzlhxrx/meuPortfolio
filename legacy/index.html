@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hansel Hernandez - Desenvolvedor Mobile e Web Full Stack especializado em React, React Native, Kotlin e Node.js. Portfólio com projetos de apps Android/iOS e sistemas web.">
+    <meta name="keywords" content="desenvolvedor, mobile, web, react native, kotlin, nodejs, ux ui designer, portfolio">
+    <meta name="author" content="Hansel Hernandez">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hansel Hernandez - Desenvolvedor Mobile & Web">
+    <meta property="og:description" content="Portfólio de desenvolvedor full stack com especialização em mobile e UX/UI">
+    <meta property="og:url" content="https://tudominio.com">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hansel Hernandez - Desenvolvedor Mobile & Web">
+    
+    <title>Hansel Hernandez - Desenvolvedor Mobile & Web</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./img/shortcut.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER/HERO -->
+    <header class="hero">
+        <div class="hero__content">
+            <span class="hero__greeting">Olá, eu sou</span>
+            <h1 class="hero__name">Hansel Hernandez - gishikoDev</h1>
+            <p class="hero__tagline">Desenvolvedor Mobile & Web | UX/UI Designer | Poliglota</p>
+            <div class="hero__cta">
+                <a href="#projetos" class="btn btn--primary">Ver Projetos</a>
+                <a href="#contato" class="btn btn--outline">Entrar em Contato</a>
+            </div>
+        </div>
+        
+        <nav class="nav" role="navigation" aria-label="Navegação principal">
+            <a href="#sobre" class="nav__link">Sobre</a>
+            <a href="#habilidades" class="nav__link">Habilidades</a>
+            <!-- <a href="#projetos" class="nav__link">Projetos</a> -->
+            <a href="#formacao" class="nav__link">Formação</a>
+            <!-- <a href="#contato" class="nav__link">Contato</a> -->
+        </nav>
+    </header>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        Foto de perfil atualizada!
+    </div>
+
+    <main>
+        <!-- SOBRE MIM -->
+        <section id="sobre" class="section">
+            <h2 class="section__title">Quem é Hansel?</h2>
+            <div class="about">
+                <div class="about__photo-wrapper">
+                    <img 
+                        src="./img/Perfil1.png" 
+                        alt="Foto de Perfil de Hansel Hernandez" 
+                        class="about__photo" 
+                        id="fotoPerfil"
+                        width="250"
+                        height="250"
+                        loading="eager"
+                    >
+                    <button 
+                        id="refresh__btn" class="about__refresh"
+                    >
+                        <img src="./img/refresh.png" alt="" class="about__refresh-icon">
+                    </button>
+                </div>
+        
+                <div class="about__text">
+                    <p>
+                        Sou desenvolvedor mobile e web com alma de designer e mente de engenheiro.
+                        Formado em Engenharia Informática, já construí apps nativos e multiplataforma 
+                        <strong>(Kotlin + Jetpack Compose, React Native)</strong> e sistemas web 
+                        <strong>(React, Node, Next.js)</strong> do zero ao deploy — sempre com foco em 
+                        escalabilidade e experiência do usuário (UX/UI).
+                    </p>
+                    <p>
+                        Mas código não é tudo: lidero equipes, facilito workshops e comunico em 
+                        <strong>4 idiomas</strong> (pt, en, es, fr). Se você busca alguém que transforma 
+                        ideias em produtos digitais de verdade — e ainda traduz necessidades de negócio 
+                        em interfaces que funcionam, entre em contato!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section id="habilidades" class="section">
+            <h2 class="section__title">Habilidades Técnicas</h2>
+            <div class="skills">
+                <div class="skill-card">
+                    <div class="skill-card__icon">📱</div>
+                    <h3 class="skill-card__title">Mobile Android/iOS</h3>
+                    <div class="skill-card__tags">
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">React Native</span>
+                        <span class="tag">Jetpack Compose</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">MVVM</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card__icon">💻</div>
+                    <h3 class="skill-card__title">Web Full Stack</h3>
+                    <div class="skill-card__tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card__icon">🎨</div>
+                    <h3 class="skill-card__title">UX/UI Design</h3>
+                    <div class="skill-card__tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">Prototipagem</span>
+                        <span class="tag">Design System</span>
+                        <span class="tag">Acessibilidade</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projetos" class="section">
+            <h2 class="section__title">Projetos em Destaque</h2>
+            <div class="projects">
+                
+                <article class="project-card">
+                    <div class="project-card__header">
+                        <span class="project-card__tag">Web App</span>
+                        <h3 class="project-card__title">Sistema de Registro de Ponto com Biometria Facial</h3>
+                    </div>
+                    <p class="project-card__description">
+                        Sistema completo de controle de ponto com reconhecimento facial, gestão de usuários 
+                        e geração de relatórios em tempo real. Implementação de autenticação segura e 
+                        dashboard administrativo.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">SQLite</span>
+                        <span class="tech-badge">FaceAPI.js</span>
+                    </div>
+                    <div class="project-card__metrics">
+                        <div class="metric">
+                            <span class="metric__value">-40%</span>
+                            <span class="metric__label">Tempo de Registro</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric__value">98%</span>
+                            <span class="metric__label">Precisão</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-card__header">
+                        <span class="project-card__tag project-card__tag--mobile">Mobile App</span>
+                        <h3 class="project-card__title">CheckFlow - App Multilingue para Gestão de Tarefas</h3>
+                    </div>
+                    <p class="project-card__description">
+                        Aplicativo Android nativo desenvolvido em Kotlin com Jetpack Compose, oferecendo 
+                        interface moderna e responsiva. Suporte completo para 4 idiomas (pt, en, es, fr) 
+                        com sincronização em tempo real via Firebase.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="tech-badge">Kotlin</span>
+                        <span class="tech-badge">Jetpack Compose</span>
+                        <span class="tech-badge">Firebase</span>
+                        <span class="tech-badge">MVVM</span>
+                    </div>
+                    <div class="project-card__metrics">
+                        <div class="metric">
+                            <span class="metric__value">4</span>
+                            <span class="metric__label">Idiomas</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric__value">5★</span>
+                            <span class="metric__label">Avaliação</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-card__header">
+                        <span class="project-card__tag project-card__tag--web">Web Platform</span>
+                        <h3 class="project-card__title">Plataforma de Recompensas Educativas</h3>
+                    </div>
+                    <p class="project-card__description">
+                        Plataforma gamificada para incentivar o aprendizado infantil através de missões, 
+                        conquistas e sistema de pontos. Interface lúdica e intuitiva com foco em 
+                        acessibilidade e usabilidade para crianças.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">LocalStorage</span>
+                    </div>
+                    <div class="project-card__metrics">
+                        <div class="metric">
+                            <span class="metric__value">+70%</span>
+                            <span class="metric__label">Engajamento</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric__value">100%</span>
+                            <span class="metric__label">Acessível</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- FORMAÇÃO -->
+        <section id="formacao" class="section section--collapsible">
+            <button class="section__toggle" aria-expanded="false" aria-controls="formacao-content">
+                <h2 class="section__title">Formação Acadêmica</h2>
+                <span class="section__toggle-icon" aria-hidden="true">▼</span>
+            </button>
+            
+            <div id="formacao-content" class="collapsible-content">
+                <div class="timeline">
+                    
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2025</span>
+                            <h4 class="timeline__title">Desenvolvedor Web Front-End</h4>
+                            <p class="timeline__institution">TOTI & SENAI</p>
+                            <p class="timeline__description">
+                                Especialização em desenvolvimento web moderno com React, JavaScript avançado, 
+                                arquitetura de componentes e boas práticas de código.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2025</span>
+                            <h4 class="timeline__title">Desenvolvedor Android / iOS (React Native)</h4>
+                            <p class="timeline__institution">SENAI</p>
+                            <p class="timeline__description">
+                                Desenvolvimento de aplicativos multiplataforma com React Native, 
+                                integração com APIs REST e publicação em stores.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2025</span>
+                            <h4 class="timeline__title">Product Designer / UX/UI Designer</h4>
+                            <p class="timeline__institution">TOTI</p>
+                            <p class="timeline__description">
+                                Design centrado no usuário, prototipagem, testes de usabilidade, 
+                                design systems e acessibilidade digital.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2024</span>
+                            <h4 class="timeline__title">Desenvolvedor Android (Kotlin)</h4>
+                            <p class="timeline__institution">TOTI</p>
+                            <p class="timeline__description">
+                                Desenvolvimento nativo Android com Kotlin, Jetpack Compose, 
+                                arquitetura MVVM e integração Firebase.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2024</span>
+                            <h4 class="timeline__title">Desenvolvedor Web Full-Stack</h4>
+                            <p class="timeline__institution">TOTI</p>
+                            <p class="timeline__description">
+                                Stack completo: HTML5, CSS3, JavaScript, Node.js, Express, 
+                                bancos de dados SQL/NoSQL e deploy de aplicações.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2017</span>
+                            <h4 class="timeline__title">Técnico em Eletrônica Aplicada</h4>
+                            <p class="timeline__institution">CENDITEC & ServiCell</p>
+                            <p class="timeline__description">
+                                Especialização em manutenção e reparo de dispositivos Apple iOS 
+                                e Android multimarcas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__year">2013</span>
+                            <h4 class="timeline__title">PNF Engenharia Informática</h4>
+                            <p class="timeline__institution">IUTM - Venezuela</p>
+                            <p class="timeline__description">
+                                Formação em engenharia de software, estruturas de dados, 
+                                algoritmos e desenvolvimento de sistemas.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="section section--contact">
+            <h2 class="section__title">Vamos Conversar?</h2>
+            <p class="contact__intro">
+                💡 Criador de apps mobile & web — ideia na cabeça? App no bolso!<br>
+                📬 Entre em contato e vamos transformar sua visão em realidade digital.
+            </p>
+            
+            <div class="contact__cards">
+                <a href="tel:+5521965615710" class="contact-card" aria-label="Ligar para Hansel Hernandez">
+                    <div class="contact-card__icon">📞</div>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Telefone</span>
+                        <span class="contact-card__value">+55 21 96561-5710</span>
+                    </div>
+                </a>
+
+                <a href="mailto:hanzlhero@gmail.com" class="contact-card" aria-label="Enviar email para Hansel Hernandez">
+                    <div class="contact-card__icon">📧</div>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Email</span>
+                        <span class="contact-card__value">hanzlhero@gmail.com</span>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/hansel-hernandez-34046a84/" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Visitar perfil do LinkedIn de Hansel Hernandez">
+                    <div class="contact-card__icon">💼</div>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">LinkedIn</span>
+                        <span class="contact-card__value">Hansel Hernandez</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/hxnzlhxrx" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Visitar perfil do GitHub de Hansel Hernandez">
+                    <div class="contact-card__icon">💻</div>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">GitHub</span>
+                        <span class="contact-card__value">hxnzlhxrx</span>
+                    </div>
+                </a>
+
+                <a href="https://www.behance.net/hanselhernandez5" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Visitar perfil do Behance de Hansel Hernandez">
+                    <div class="contact-card__icon">🎨</div>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Behance</span>
+                        <span class="contact-card__value">Hansel Hernandez</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">
+            © 2026 Hansel Hernandez — by <em class="signature">gishikoDev</em>
+        </p>
+        <p class="footer__quote">"O futuro se programa hoje."</p>
+    </footer>
+
+    <script src="mudarImagemPerfil.js"></script>
+    <script src="colapsarCards.js"></script>
+    <script src="animations.js"></script>
+</body>
+</html>

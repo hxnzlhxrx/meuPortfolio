@@ -1,0 +1,236 @@
+/* Reset, tonos de superficie, tipografía base, foco y preferencias del usuario */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* El halo se redeclara en cada tono: en :root su var(--surface) quedaría resuelto a tinta
+   y se heredaría así a las viñetas de papel. */
+[data-tone] {
+  --text-halo: 0 0 2px var(--surface), 0 0 6px var(--surface), 0 0 12px var(--surface);
+}
+
+/* Tonos monocromáticos: cualquier contenedor puede invertir papel/tinta */
+[data-tone='paper'] {
+  --surface: var(--color-paper);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-muted-on-paper);
+  --dot: var(--color-ink);
+}
+
+[data-tone='ink'] {
+  --surface: var(--color-ink);
+  --fg: var(--color-paper);
+  --fg-muted: var(--color-muted-on-ink);
+  --dot: var(--color-paper);
+}
+
+/* Celda roja: texto papel; las tramas van en tinta */
+[data-tone='accent'] {
+  --surface: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --fg-muted: var(--color-on-accent);
+  --dot: var(--color-ink);
+}
+
+/* Color protagonista (ADR-0006): cada viñeta elige el suyo con data-pop y lo heredan
+   goteos, splats, tramas, sombras de hover, extrusión de títulos, etiquetas y botones.
+   Contraste: sobre crema solo red/purple/ink; lima/naranja solo sobre tinta o rojo;
+   purple sobre tinta pasa a neón automáticamente. */
+:root,
+[data-pop='red'] {
+  --pop: var(--color-accent);
+  --pop-shade: var(--color-accent-shade);
+  --pop-light: var(--color-accent-light);
+  --pop-deep: var(--color-accent-deep);
+  --pop-grad: var(--grad-accent);
+  --on-pop: var(--color-on-accent);
+}
+
+[data-pop='lime'] {
+  --pop: var(--color-lime);
+  --pop-shade: var(--color-lime-shade);
+  --pop-light: var(--color-lime-light);
+  --pop-deep: var(--color-lime-deep);
+  --pop-grad: var(--grad-lime);
+  --on-pop: var(--color-on-lime);
+}
+
+[data-pop='orange'] {
+  --pop: var(--color-orange);
+  --pop-shade: var(--color-orange-shade);
+  --pop-light: var(--color-orange-light);
+  --pop-deep: var(--color-orange-deep);
+  --pop-grad: var(--grad-orange);
+  --on-pop: var(--color-on-orange);
+}
+
+[data-pop='purple'] {
+  --pop: var(--color-purple);
+  --pop-shade: var(--color-purple-shade);
+  --pop-light: var(--color-purple-light);
+  --pop-deep: var(--color-purple-deep);
+  --pop-grad: var(--grad-purple);
+  --on-pop: var(--color-on-purple);
+}
+
+/* Púrpura sobre tinta (2.9:1) no llega a AA: en viñetas de tinta pasa a neón con texto de
+   tinta. Cubre data-pop y data-tone en el mismo elemento (BentoCell) o anidados. */
+[data-tone='ink'][data-pop='purple'],
+[data-tone='ink'] [data-pop='purple'] {
+  --pop: var(--color-purple-neon);
+  --pop-light: var(--color-purple-neon-light);
+  --pop-deep: var(--color-purple-neon-deep);
+  --pop-grad: var(--grad-purple-neon);
+  --on-pop: var(--color-on-purple-neon);
+}
+
+[data-pop='ink'] {
+  --pop: var(--color-ink);
+  --pop-shade: var(--color-muted-on-paper);
+  --pop-light: var(--color-ink-raised);
+  --pop-deep: var(--color-ink);
+  --pop-grad: var(--grad-ink);
+  --on-pop: var(--color-paper);
+}
+
+/* Viñetas lima y naranjas (ADR-0006): siempre texto de tinta; el muted gris oscuro
+   (≥ 7:1). La lima/naranja nunca van como texto sobre crema. */
+[data-tone='lime'] {
+  --surface: var(--color-lime);
+  --fg: var(--color-on-lime);
+  --fg-muted: var(--color-muted-on-paper);
+  --dot: var(--color-ink);
+}
+
+[data-tone='orange'] {
+  --surface: var(--color-orange);
+  --fg: var(--color-on-orange);
+  --fg-muted: var(--color-muted-on-paper);
+  --dot: var(--color-ink);
+}
+
+/* Viñeta púrpura: texto de papel (5.5:1); muted en papel sombra (≥ 4.5:1); tramas de papel */
+[data-tone='purple'] {
+  --surface: var(--color-purple);
+  --fg: var(--color-on-purple);
+  --fg-muted: var(--color-paper-shade);
+  --dot: var(--color-paper);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--fg);
+  /* Tablero: manchas tierra en mosaico sobre degradado diagonal gris/marrón */
+  background-color: var(--surface);
+  background-image: var(--texture-stain), var(--board-gradient);
+  background-size:
+    640px 640px,
+    100% 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--pop);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.2em;
+}
+
+strong {
+  font-weight: 800;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-on-lime);
+}
+
+/* Foco: rojo con halo del color contrario a la superficie, visible en papel y en tinta */
+:focus-visible {
+  outline: var(--stroke-m) solid var(--color-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 calc(3px + var(--stroke-m)) var(--surface);
+}
+
+/* Sobre el papel sucio el rojo no llega a 3:1: el foco pasa a tinta */
+[data-tone='paper'] :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Movimiento reducido: global. Única excepción, por decisión del autor: la cinta de
+   tecnologías del pie ([data-marquee-track]), que sigue desplazándose. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *:not([data-marquee-track]),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Modo de alto contraste de Windows: quitar efectos que dependen de color */
+@media (forced-colors: active) {
+  * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+  }
+}

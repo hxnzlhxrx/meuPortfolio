@@ -1,0 +1,36 @@
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-4) var(--space-5);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  /* La trama de puntos usa el mismo color que el texto: halo de la viñeta */
+  text-shadow: var(--text-halo);
+  gap: var(--space-1);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 5px solid var(--fg);
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  color: var(--pop);
+}
+
+.title {
+  font-weight: 800;
+  line-height: var(--leading-snug);
+}
+
+.place {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-muted);
+}

@@ -1,0 +1,79 @@
+/* Botón flotante en todos los tamaños: cristal de tinta translúcido con desenfoque */
+.button {
+  position: fixed;
+  right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--color-paper);
+  background: var(--glass-ink);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--stroke-s) solid var(--glass-edge);
+  border-radius: var(--radius-sticker);
+  box-shadow: var(--shadow-header);
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-base) var(--ease-out),
+    translate var(--motion-base) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
+}
+
+/* Escritorio: algo más grande y más separado del borde */
+@media (min-width: 64em) {
+  .button {
+    right: var(--space-6);
+    bottom: var(--space-6);
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.button[data-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.button:hover,
+.button:focus-visible {
+  color: var(--color-lime);
+}
+
+.button[data-visible='true']:hover {
+  translate: 0 -3px;
+}
+
+.button:active {
+  translate: 0 2px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.75;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* Sin backdrop-filter: tinta opaca para no perder contraste */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .button {
+    background: var(--color-ink);
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
+}

@@ -1,0 +1,94 @@
+# content.md — Inventario de contenido e i18n
+
+> Fuente original: `legacy/index.html` (PT-BR). Locales: `src/i18n/locales/{pt,en,es,fr}.json`. Datos invariantes: `src/data/*.js`.
+> Estado de traducción: ✅ hecho · 🟡 borrador (revisar el autor) · ⬜ pendiente.
+
+## 1. Estructura de claves
+
+```
+meta.title / meta.description                                   ✅
+a11y.skipLink / mainNav / languageSwitcher / home / opensInNewTab  ✅
+nav.{about,skills,projects,education,contact}                    ✅
+language.{pt,en,es,fr}                                          ✅
+hero.greeting / tagline / ctaProjects / ctaContact               ✅
+hero.photoAlt ({{current}}, {{total}}) / changePhoto / photoChanged  ✅ (EN/ES/FR 🟡)
+sections.{about,skills,projects,education,contact}              ✅ (EN/ES/FR 🟡)
+about.p1 / about.p2 (con <strong>, se renderizan con <Trans>)   ✅ (EN/ES/FR 🟡)
+skills.groups.{mobile,web,ux}                                   ✅
+projects.featured / stack / metrics                             ✅ (EN/ES/FR 🟡)
+projects.items.{dovela,concierge,checkflow,fogo,ponto,rewards}.{kind,title,description,metric1,metric2}  ✅ (EN/ES/FR 🟡)
+projects.items.<id>.shots.<n> (alt de cada captura) · projects.items.dovela.highlights.<n>.{title,text}  ✅ (EN/ES/FR 🟡)
+projects.{links.*,shotsLabel,highlights}  ✅ (EN/ES/FR 🟡)
+education.items.{frontend,reactNative,uxui,android,fullstack,electronics,engineering}  ✅ (EN/ES/FR 🟡)
+contact.intro / contact.channels.{phone,email,linkedin,github,behance}  ✅ (EN/ES/FR 🟡)
+footer.rights / footer.quote                                    ✅ (EN/ES/FR 🟡)
+```
+
+El nombre "Hansel Hernandez" no se traduce: se pasa directamente al `GraffitiTitle` del Hero.
+
+Los valores no traducibles (nombres de tecnologías, URLs, años, instituciones, números de métricas) viven en `src/data/`.
+
+## 2. Inventario (fuente PT-BR) y estado
+
+| Clave                      | PT-BR (fuente)                                                                                                                                                                                                                                                                                                                          | EN  | ES  | FR  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- | --- |
+| `hero.greeting`            | Olá, eu sou                                                                                                                                                                                                                                                                                                                             | ✅  | ✅  | ✅  |
+| `hero.tagline`             | Engenheiro de Produto · Desenvolvedor Full Stack & Mobile Multiplataforma (Android/iOS) · UX/UI Designer · Analista de Dados                                                                                                                                                                                                            | ✅  | ✅  | ✅  |
+| `hero.ctaProjects`         | Ver projetos                                                                                                                                                                                                                                                                                                                            | ✅  | ✅  | ✅  |
+| `hero.ctaContact`          | Entrar em contato                                                                                                                                                                                                                                                                                                                       | ✅  | ✅  | ✅  |
+| `nav.*`                    | Sobre · Habilidades · Projetos · Formação · Contato                                                                                                                                                                                                                                                                                     | ✅  | ✅  | ✅  |
+| `meta.*`                   | Hansel Hernandez — Engenheiro de Produto                                                                                                                                                                                                                                                                                                | ✅  | ✅  | ✅  |
+| `a11y.*`, `language.*`     | Pular para o conteúdo · Idioma · …                                                                                                                                                                                                                                                                                                      | ✅  | ✅  | ✅  |
+| `sections.*` (títulos)     | Quem é Hansel? · Habilidades técnicas · Projetos em destaque · Formação acadêmica · Vamos conversar?                                                                                                                                                                                                                                    | 🟡  | 🟡  | 🟡  |
+| `about.title`              | (se reutiliza `sections.about`)                                                                                                                                                                                                                                                                                                         | —   | —   | —   |
+| `about.p1`                 | Sou desenvolvedor mobile e web com alma de designer e mente de engenheiro. Formado em Engenharia Informática, já construí apps nativos e multiplataforma **(Kotlin + Jetpack Compose, React Native)** e sistemas web **(React, Node, Next.js)** do zero ao deploy — sempre com foco em escalabilidade e experiência do usuário (UX/UI). | ⬜  | ⬜  | ⬜  |
+| `about.p2`                 | Mas código não é tudo: lidero equipes, facilito workshops e comunico em **4 idiomas** (pt, en, es, fr). Se você busca alguém que transforma ideias em produtos digitais de verdade — e ainda traduz necessidades de negócio em interfaces que funcionam, entre em contato!                                                              | ⬜  | ⬜  | ⬜  |
+| `about.toast`              | Foto de perfil atualizada!                                                                                                                                                                                                                                                                                                              | ⬜  | ⬜  | ⬜  |
+| `skills.title`             | Habilidades Técnicas                                                                                                                                                                                                                                                                                                                    | ⬜  | ⬜  | ⬜  |
+| `skills.groups.*.title`    | Mobile Android/iOS · Web Full Stack · UX/UI Design                                                                                                                                                                                                                                                                                      | ⬜  | ⬜  | ⬜  |
+| `projects.title`           | Projetos em Destaque                                                                                                                                                                                                                                                                                                                    | ⬜  | ⬜  | ⬜  |
+| `projects.items.ponto`     | **Web App** — Sistema de Registro de Ponto com Biometria Facial. Sistema completo de controle de ponto com reconhecimento facial, gestão de usuários e geração de relatórios em tempo real. Implementação de autenticação segura e dashboard administrativo. Métricas: −40 % Tempo de Registro · 98 % Precisão                          | ⬜  | ⬜  | ⬜  |
+| `projects.items.checkflow` | **Mobile App** — CheckFlow: App Multilíngue para Gestão de Tarefas. Aplicativo Android nativo desenvolvido em Kotlin com Jetpack Compose, oferecendo interface moderna e responsiva. Suporte completo para 4 idiomas (pt, en, es, fr) com sincronização em tempo real via Firebase. Métricas: 4 Idiomas · 5★ Avaliação                  | ⬜  | ⬜  | ⬜  |
+| `projects.items.rewards`   | **Web Platform** — Plataforma de Recompensas Educativas. Plataforma gamificada para incentivar o aprendizado infantil através de missões, conquistas e sistema de pontos. Interface lúdica e intuitiva com foco em acessibilidade e usabilidade para crianças. Métricas: +70 % Engajamento · 100 % Acessível                            | ⬜  | ⬜  | ⬜  |
+| `education.title`          | Formação Acadêmica                                                                                                                                                                                                                                                                                                                      | ⬜  | ⬜  | ⬜  |
+| `education.items.*`        | 7 hitos (ver `src/data/education.js` y legacy)                                                                                                                                                                                                                                                                                          | ⬜  | ⬜  | ⬜  |
+| `contact.title`            | Vamos conversar?                                                                                                                                                                                                                                                                                                                        | ⬜  | ⬜  | ⬜  |
+| `contact.intro`            | Criador de apps mobile & web — ideia na cabeça? App no bolso! Entre em contato e vamos transformar sua visão em realidade digital.                                                                                                                                                                                                      | ⬜  | ⬜  | ⬜  |
+| `footer.quote`             | "O futuro se programa hoje."                                                                                                                                                                                                                                                                                                            | ⬜  | ⬜  | ⬜  |
+
+## 3. Guía de voz y tono (UX writing)
+
+- **Voz:** cercana, enérgica, segura; segunda persona ("você" / "you" / "tú" / "vous").
+- **Verbos primero** en CTAs: "Ver projetos", "Entrar em contato", "Trocar foto".
+- **Titulares de grafiti** cortos (≤ 3 palabras cuando sea posible) para que la tipografía display respire; la explicación va en el cuerpo.
+- **Jerga callejera con moderación**: se permite en etiquetas decorativas ("Skill Wall", "Tag Wall", "Start Line"), nunca en información esencial.
+- **Métricas:** solo afirmaciones verificables (ver requirements.md §5).
+- Mayúsculas: titulares display pueden ir en mayúsculas vía CSS (`text-transform`), el texto fuente se escribe en _sentence case_.
+
+## 4. Cambios respecto al legacy
+
+- Se restauran en la nav los enlaces a **Projetos** y **Contato** (estaban comentados).
+- Emojis de íconos (📱💻🎨📞📧💼) se sustituyen por SVG propios (assets.md).
+- Corregido "Multilingue" → "Multilíngue".
+- Firma "gishikoDev" se mantiene como marca personal en header y footer.
+
+## Actualización 2026-11-25 — CV del autor + certificado
+
+Fuente: CV en PT pegado por el autor y certificado de TOTI "Análise de Dados" (25/06–23/10/2026, 184 h).
+
+- **Hero:** se probó el título del CV y el autor prefirió volver al anterior ("Desenvolvedor Mobile & Web · UX/UI Designer · Poliglota").
+- **Sobre:** p1/p2 reescritos desde "Perfil Profissional" + soft skills; nuevo bloque de idiomas (`src/data/languages.js`: ES nativo, PT y EN avanzado, FR intermedio). Se quitó Next.js (no figura en el CV).
+- **Habilidades:** 4 grupos (Mobile multiplataforma, Web Full Stack, UX/UI, Ferramentas) con los ítems del CV; los ítems no técnicos se traducen (`skills.items.*`).
+- **Formación:** 11 hitos (antes 7): Análise de Dados 2026, Front-End TOTI 2026, React Native y Front-End SENAI RJ 2025, UX/UI 2025, Android y Full Stack 2024, tres técnicos en electrónica 2017 (CENDITEC, ServiCell, Logros), Engenharia Informática IUTM 2009–2013.
+- **Proyectos:** descripciones y stack de CheckFlow y Ponto según el CV. "Recompensas educativas" no figura en el CV: se mantiene hasta que el autor confirme. Métricas sin confirmar (ver requirements.md §5). Links a repos/demos: pendientes del autor.
+- **Proyectos (2026-11-30):** se añaden Dovela Seguros (destacado), Digital Concierge y Fogo & Fritas con enlaces a demo, GitHub y Behance enviados por el autor. Textos a partir de los README, los sitios publicados y las capturas. CheckFlow: stack corregido según su repo (Room, ViewModel/LiveData, RecyclerView, Material; sin Compose ni Firebase). Digital Concierge se presenta como concepto no oficial (usa la marca de un hotel real).
+- **Contacto:** sin cambios. El CV lista un segundo email (`hxnzlhxrx@gmail.com`) que no se añadió.
+- Traducciones EN/ES/FR: generadas; pendiente la revisión nativa del autor.
+
+## Actualización 2026-11-25 — Posicionamiento: Ingeniero de Producto
+
+Indicado por el autor: "Desarrollador Full Stack, Mobile Multiplataforma (Android/iOS) React Native/Flutter-Rust, UX/UI Designer, Analista de datos — en conjunto, Ingeniero de Producto". Reemplaza al título anterior ("Desenvolvedor Mobile & Web · UX/UI Designer · Poliglota").
+
+- `hero.tagline`, `about.p1` y `meta.title`/`meta.description` en los 4 idiomas; `index.html` (title, description, og/twitter, JSON-LD `jobTitle` y `knowsAbout`).
+- Habilidades → Mobile: se añaden Flutter y Rust.
+- Hero: se probó dejar solo "Ingeniero de Producto"; el autor prefirió el título con los roles ("Ingeniero de Producto · Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS) · Diseñador UX/UI · Analista de Datos").

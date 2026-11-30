@@ -1,0 +1,63 @@
+.drip {
+  --drip: var(--pop);
+  --drip-light: var(--pop-light);
+  --drip-deep: var(--pop-deep);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-deco);
+  width: 100%;
+  height: 120px; /* = alto del viewBox: con slice, las gotas no se deforman */
+  pointer-events: none;
+  transform-origin: top;
+  transition: scale var(--motion-slow) var(--ease-out);
+  animation: drip-fall 700ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 300ms);
+}
+
+.paint {
+  fill: var(--drip);
+}
+
+.stopLight {
+  stop-color: var(--drip-light);
+}
+
+.stopBase {
+  stop-color: var(--drip);
+}
+
+.stopDeep {
+  stop-color: var(--drip-deep);
+}
+
+.drip[data-color='ink'] {
+  --drip: var(--color-ink);
+  --drip-light: var(--color-ink-raised);
+  --drip-deep: var(--color-ink);
+}
+
+.drip[data-color='paper'] {
+  --drip: var(--color-paper);
+  --drip-light: var(--color-paper);
+  --drip-deep: var(--color-paper-shade);
+}
+
+/* La celda (ancestro con :hover/:focus-within) alarga el goteo */
+:hover > .drip,
+:focus-within > .drip {
+  scale: 1 1.08;
+}
+
+@keyframes drip-fall {
+  from {
+    scale: 1 0.15;
+  }
+}
+
+@media (forced-colors: active) {
+  .drip {
+    display: none;
+  }
+}

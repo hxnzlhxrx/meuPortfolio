@@ -1,0 +1,169 @@
+/* Título de proyecto: Bungee sin extrusión, para no competir con el h2 */
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-m);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  text-shadow: var(--text-halo);
+}
+
+/* Capturas del proyecto en una pila CardSwap (16:10). Ocupa todo el ancho de la viñeta:
+   la pila se escala sola a su contenedor. */
+.shots {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.shotImg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Funcionalidades destacadas del proyecto principal: mini-viñetas con contorno del color del
+   texto y una muesca del color protagonista; 2 columnas cuando la viñeta es ancha. */
+.highlights {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-self: stretch;
+}
+
+/* Solo en escritorio, donde el destacado (7×2) comparte fila con las dos viñetas de 5 col y
+   necesita igualar su altura. En móvil/tablet las viñetas van apiladas: sin relleno. */
+@media (min-width: 64em) {
+  .highlights {
+    display: flex;
+  }
+}
+
+.highlightList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 34rem) {
+  .highlightList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.highlight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--stroke-s) solid var(--fg);
+  border-inline-start: var(--stroke-l) solid var(--pop);
+  background: var(--surface);
+  box-shadow: var(--shadow-hard-s);
+}
+
+.highlight strong {
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.highlight span {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  padding-block-start: var(--space-2);
+  list-style: none;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+/* Valor grande primero, etiqueta debajo (el orden del DOM sigue siendo dt → dd) */
+.metric {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.metric dt {
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: var(--text-halo);
+}
+
+.metric dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-l);
+  line-height: 1;
+  color: var(--pop);
+  -webkit-text-stroke: 0.05em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--color-ink);
+}
+
+/* Sobre tinta, la sombra de tinta se pierde: sombra crema */
+[data-tone='ink'] .metric dd {
+  text-shadow: 4px 4px 0 var(--color-paper);
+}
+
+/* Hover "spray reveal" (F4): una nube de spray del color protagonista crece desde la
+   esquina inferior derecha de la tarjeta. Solo transform + opacity; con movimiento
+   reducido aparece sin animación (regla global de base.css). Decorativa: el texto
+   conserva su halo (--text-halo) y la nube queda por debajo del contenido. */
+.spray::after {
+  content: '';
+  position: absolute;
+  right: -18%;
+  bottom: -18%;
+  z-index: var(--z-deco);
+  width: 85%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--pop) 0 1.5px, transparent 2px) 0 0 / 11px 11px,
+    radial-gradient(circle, var(--pop) 0 1px, transparent 1.5px) 5px 7px / 13px 13px,
+    radial-gradient(closest-side, color-mix(in srgb, var(--pop) 40%, transparent), transparent);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.2) rotate(-25deg);
+  transform-origin: 70% 70%;
+  transition:
+    opacity var(--motion-base) var(--ease-out),
+    transform var(--motion-slow) var(--ease-pop);
+}
+
+.spray:hover::after,
+.spray:focus-within::after {
+  opacity: 0.45;
+  transform: scale(1) rotate(0deg);
+}
+
+@media (forced-colors: active) {
+  .spray::after {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-toast);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.toast {
+  padding: var(--space-2) var(--space-4);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-on-orange);
+  background: var(--grad-orange);
+  border: var(--stroke-m) solid var(--color-ink);
+  border-radius: var(--radius-sticker);
+  box-shadow: var(--shadow-hard-m);
+  rotate: -2deg;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  text-align: center;
+  overflow-wrap: anywhere;
+  animation: fx-pop-in var(--motion-base) var(--ease-pop) backwards;
+}
+
+/* Keyframes locales: CSS Modules renombra los nombres de animación usados en un
+   .module.css, así que un @keyframes global (fx.css) nunca coincidiría. */
+@keyframes fx-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: calc(var(--tilt, 0deg) - 8deg);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: var(--tilt, 0deg);
+  }
+}

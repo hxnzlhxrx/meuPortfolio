@@ -1,0 +1,72 @@
+/* ==========================================================================
+   FX — recursos pop-art en CSS puro. Siempre decorativos: el elemento que los
+   porta lleva aria-hidden="true" o es un pseudo-elemento.
+   Monocromo: puntos y líneas usan --dot (tinta sobre papel, papel sobre tinta).
+   ========================================================================== */
+
+/* Puntos Ben-Day (puntillismo pop-art) */
+.fx-benday {
+  background-image: radial-gradient(circle, var(--fx-color, var(--dot)) 0 32%, transparent 34%);
+  background-size: var(--benday-size) var(--benday-size);
+  pointer-events: none;
+}
+
+/* Trama de líneas halftone de trazo grueso */
+.fx-halftone-lines {
+  background: repeating-linear-gradient(
+    var(--fx-angle, -35deg),
+    var(--fx-color, var(--dot)) 0 var(--halftone-line),
+    transparent var(--halftone-line) var(--halftone-gap)
+  );
+  pointer-events: none;
+}
+
+/* Corte en punta (esquina inferior derecha) para botones y tarjetas */
+.fx-cut {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+/* Grano de impresión sobre una superficie (capa ::before, bajo el contenido).
+   Tinta: el grano se invierte a motas claras. Desaparece en forced-colors. */
+.fx-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+  background: var(--texture-grain) repeat 0 0 / var(--grain-size) var(--grain-size);
+  opacity: var(--grain-opacity, var(--grain-paper));
+}
+
+.fx-grain[data-tone='ink']::before {
+  --grain-opacity: var(--grain-ink);
+
+  filter: invert(1);
+}
+
+.fx-grain[data-tone='accent']::before {
+  --grain-opacity: var(--grain-accent);
+}
+
+@media (forced-colors: active) {
+  .fx-grain::before {
+    display: none;
+  }
+}
+
+/* Subrayado de pincel bajo el texto */
+.fx-marker-highlight {
+  background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--pop) 70%, transparent) 0 38%,
+      transparent 38%
+    )
+    no-repeat;
+  padding-inline: 0.1em;
+}

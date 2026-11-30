@@ -1,0 +1,306 @@
+/* Frase pintada con spray — docs/design_system.md §7 (motion) */
+
+.quote {
+  --spray: var(--color-lime);
+
+  display: block;
+  width: min(100%, 34rem);
+  padding: 0;
+  color: var(--spray);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  rotate: -2deg;
+  transition: translate var(--motion-instant) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ciclo de colores al pulsar (sobre tinta: lima, rojo, naranja y púrpura neón) */
+.quote[data-color='red'] {
+  --spray: var(--color-accent);
+}
+
+.quote[data-color='orange'] {
+  --spray: var(--color-orange);
+}
+
+.quote[data-color='purple'] {
+  --spray: var(--color-purple-neon);
+}
+
+.quote:active {
+  translate: 0 2px;
+}
+
+.quote:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 46% 60%; /* centro del texto (x 12–912 de 1000) */
+}
+
+/* ---------- Wobble: invita a pulsar ----------
+   Tras pintarse, la frase se tambalea brevemente cada ~4 s (affordance sin texto).
+   Se detiene en hover/foco: ahí ya manda el glow. Solo `transform`. */
+.quote[data-drawn='true'] .svg {
+  animation: spray-wobble 4s var(--ease-out) var(--motion-draw) infinite;
+}
+
+.quote:hover .svg,
+.quote:focus-visible .svg {
+  animation-play-state: paused;
+}
+
+@keyframes spray-wobble {
+  0%,
+  22%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  4% {
+    transform: rotate(-2.5deg) scale(1.03);
+  }
+
+  9% {
+    transform: rotate(2deg) scale(1.03);
+  }
+
+  14% {
+    transform: rotate(-1.2deg) scale(1.015);
+  }
+
+  18% {
+    transform: rotate(0.6deg) scale(1);
+  }
+}
+
+/* ---------- Texto ---------- */
+.text,
+.glow {
+  font-family: var(--font-spray);
+  text-transform: uppercase;
+  fill: var(--spray);
+}
+
+/* Glow de hover/foco: copia desenfocada que solo cambia de opacidad */
+.glow {
+  opacity: 0;
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+
+.quote:hover .glow,
+.quote:focus-visible .glow {
+  opacity: 0.75;
+}
+
+/* ---------- Pintado (primera vista) ----------
+   Trazo orgánico: la mano arranca despacio, acelera, duda un instante a mitad de la frase
+   (como al cambiar de letra), retoma y frena al final. Cada tramo usa ease-in-out
+   (--ease-spray). La máscara y la lata comparten EXACTAMENTE los mismos keyframes,
+   duración y curva, así el borde pintado va siempre pegado a la boquilla. El balanceo de
+   la mano va en un grupo aparte para no romper esa sincronía. */
+.reveal {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.quote[data-drawn='true'] .reveal {
+  transform: scaleX(1);
+  animation: spray-reveal var(--motion-draw) var(--ease-spray);
+}
+
+/* La lata solo se ve mientras pinta */
+.can {
+  opacity: 0;
+}
+
+.quote[data-drawn='true'] .can {
+  animation:
+    spray-can-travel var(--motion-draw) var(--ease-spray),
+    spray-can-fade var(--motion-draw) linear;
+}
+
+/* Progreso del trazo (tiempo → avance): 14 %→10 %, 38 %→40 %, pausa 46–54 %→45–50 %,
+   80 %→84 %, 100 %→100 % */
+@keyframes spray-reveal {
+  0% {
+    transform: scaleX(0);
+  }
+
+  14% {
+    transform: scaleX(0.1);
+  }
+
+  38% {
+    transform: scaleX(0.4);
+  }
+
+  46% {
+    transform: scaleX(0.45);
+  }
+
+  54% {
+    transform: scaleX(0.5);
+  }
+
+  80% {
+    transform: scaleX(0.84);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes spray-can-travel {
+  0% {
+    transform: translateX(0);
+  }
+
+  14% {
+    transform: translateX(calc(var(--travel) * 0.1));
+  }
+
+  38% {
+    transform: translateX(calc(var(--travel) * 0.4));
+  }
+
+  46% {
+    transform: translateX(calc(var(--travel) * 0.45));
+  }
+
+  54% {
+    transform: translateX(calc(var(--travel) * 0.5));
+  }
+
+  80% {
+    transform: translateX(calc(var(--travel) * 0.84));
+  }
+
+  100% {
+    transform: translateX(var(--travel));
+  }
+}
+
+/* Aparece al empezar, se mantiene y se va al terminar */
+@keyframes spray-can-fade {
+  0% {
+    opacity: 0;
+  }
+
+  6%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mano: balanceo suave arriba/abajo con inclinación sobre la boquilla, 5 vaivenes */
+.hand {
+  transform-box: fill-box;
+  transform-origin: 10% 30%;
+}
+
+.quote[data-drawn='true'] .hand {
+  animation: spray-can-hand calc(var(--motion-draw) / 5) var(--ease-spray) 5;
+}
+
+@keyframes spray-can-hand {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  30% {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+
+  65% {
+    transform: translateY(3px) rotate(3deg);
+  }
+}
+
+/* Movimiento reducido: la frase aparece ya pintada y sin lata */
+@media (prefers-reduced-motion: reduce) {
+  .can {
+    display: none;
+  }
+}
+
+/* Niebla de la boquilla: parpadea solo mientras pinta */
+.mist {
+  fill: var(--spray);
+  opacity: 0;
+}
+
+.quote[data-drawn='true'] .mist {
+  /* 24 × 150 ms = --motion-draw (3600 ms) */
+  animation: spray-mist 150ms steps(2, jump-none) 24;
+}
+
+@keyframes spray-mist {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Lata ---------- */
+.body {
+  fill: var(--color-lime);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.cap {
+  fill: var(--color-muted-on-ink);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.ink {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+}
+
+.shine {
+  fill: var(--color-lime-light);
+  opacity: 0.8;
+}
+
+.label {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.logo {
+  font-family: var(--font-display);
+  fill: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .text {
+    fill: CanvasText;
+    filter: none;
+  }
+
+  .glow,
+  .can {
+    display: none;
+  }
+}

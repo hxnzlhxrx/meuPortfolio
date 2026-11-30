@@ -1,0 +1,46 @@
+.sticker {
+  --sticker-bg: var(--paper-bg);
+
+  position: relative;
+  display: inline-block;
+  color: var(--color-ink);
+  background: var(--sticker-bg);
+  border: 6px solid var(--color-paper);
+  border-radius: var(--radius-sticker);
+  box-shadow:
+    0 0 0 var(--stroke-m) var(--color-ink),
+    var(--shadow-hard-l);
+  rotate: var(--tilt, 0deg);
+}
+
+.sticker[data-color='accent'] {
+  --sticker-bg: var(--pop-grad);
+
+  color: var(--on-pop);
+}
+
+.sticker[data-color='ink'] {
+  --sticker-bg: var(--color-ink);
+
+  color: var(--color-paper);
+}
+
+.sticker[data-pop] {
+  animation: fx-pop-in var(--motion-slow) var(--ease-pop) both;
+}
+
+/* Keyframes locales: CSS Modules renombra los nombres de animación usados en un
+   .module.css, así que un @keyframes global (fx.css) nunca coincidiría. */
+@keyframes fx-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: calc(var(--tilt, 0deg) - 8deg);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: var(--tilt, 0deg);
+  }
+}

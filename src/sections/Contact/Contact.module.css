@@ -1,0 +1,84 @@
+/* Viñeta CTA: más alta y con el contenido centrado en vertical */
+.cta {
+  display: grid;
+  align-items: center;
+  min-height: clamp(20rem, 42vw, 30rem);
+}
+
+.ctaBody {
+  gap: var(--space-5);
+}
+
+/* Frase de la CTA: grande y en tinta sobre el rojo (≥ 4.5:1) */
+.pitch {
+  max-width: 30ch;
+  font-size: var(--text-display-s);
+  font-weight: 800;
+  line-height: var(--leading-snug);
+  color: var(--fg);
+  text-shadow: var(--text-halo);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+  background: var(--paper-bg);
+  border: var(--stroke-m) solid var(--color-ink);
+  border-radius: var(--radius-sticker);
+  box-shadow: 4px 4px 0 var(--pop);
+  transition:
+    translate var(--motion-fast) var(--ease-out),
+    rotate var(--motion-fast) var(--ease-out);
+}
+
+.links a:hover,
+.links a:focus-visible {
+  translate: -2px -2px;
+  rotate: -1deg;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.icon {
+  flex: none;
+}
+
+/* Valor + ícono de enlace externo (Nielsen #4: se ve que abre otra pestaña) */
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted-on-paper);
+  overflow-wrap: anywhere;
+}

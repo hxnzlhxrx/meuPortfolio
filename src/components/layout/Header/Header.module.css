@@ -1,0 +1,229 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  color: var(--color-paper);
+  /* Cristal de tinta en todos los tamaños: deja intuir el tablero al hacer scroll */
+  background: var(--glass-ink);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  /* Filete de cuatro colores: los protagonistas con el mismo peso */
+  border-bottom: var(--stroke-l) solid;
+  border-image: linear-gradient(
+      90deg,
+      var(--color-accent) 0 25%,
+      var(--color-lime) 25% 50%,
+      var(--color-orange) 50% 75%,
+      var(--color-purple) 75%
+    )
+    1;
+  box-shadow: var(--shadow-header);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  line-height: 1;
+  color: var(--color-paper);
+  text-decoration: none;
+  text-transform: uppercase;
+  rotate: -3deg;
+  white-space: nowrap;
+}
+
+.brand span {
+  /* Rojo sobre tinta daba 3.3:1 en texto normal: lima (13.5:1) */
+  color: var(--color-lime);
+}
+
+.nav {
+  justify-self: center;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-1);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  text-decoration: none;
+  white-space: nowrap;
+  /* Pincelada de acento que crece bajo el enlace; un color por enlace (ver abajo) */
+  --stroke-color: var(--color-accent);
+  background: linear-gradient(var(--stroke-color), var(--stroke-color)) no-repeat left 80% / 0%
+    0.35em;
+  transition: background-size var(--motion-base) var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 0.35em;
+}
+
+/* Un color de pincelada por enlace, en el orden del filete; sobre tinta el púrpura va en
+   neón (el 500 sobre tinta queda en 2.9:1) */
+.list li:nth-child(4n + 2) .link {
+  --stroke-color: var(--color-lime);
+}
+
+.list li:nth-child(4n + 3) .link {
+  --stroke-color: var(--color-orange);
+}
+
+.list li:nth-child(4n + 4) .link {
+  --stroke-color: var(--color-purple-neon);
+}
+
+/* Sección visible: la pincelada queda fija */
+.link[aria-current='location'] {
+  background-size: 100% 0.35em;
+}
+
+/* Escritorio: el panel no existe como caja; nav y selector son celdas de la rejilla */
+.panel {
+  display: contents;
+}
+
+.toggle {
+  display: none;
+}
+
+/* < 1024px: firma + botón de menú; nav y selector de idioma en un panel desplegable */
+@media (max-width: 63.9375em) {
+  .inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: grid;
+    gap: var(--space-5);
+    max-height: calc(100dvh - var(--header-h));
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    overflow-y: auto;
+    background: var(--color-ink);
+    border-bottom: var(--stroke-l) solid var(--color-accent);
+    box-shadow: var(--shadow-header);
+    /* Cerrado: fuera del orden de foco y del árbol de accesibilidad (visibility) */
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-3));
+    transition:
+      opacity var(--motion-base) var(--ease-out),
+      translate var(--motion-base) var(--ease-out),
+      visibility 0s linear var(--motion-base);
+  }
+
+  .header[data-menu='open'] .panel {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--motion-base) var(--ease-out),
+      translate var(--motion-base) var(--ease-pop),
+      visibility 0s;
+  }
+
+  .nav {
+    justify-self: stretch;
+  }
+
+  .list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .link {
+    width: 100%;
+    min-height: 52px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-s);
+    letter-spacing: 0.02em;
+    border-bottom: var(--stroke-s) solid var(--glass-edge);
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    color: var(--color-paper);
+    background: var(--color-ink-raised);
+    border: var(--stroke-s) solid var(--color-paper);
+    border-radius: var(--radius-none);
+  }
+
+  .toggle[aria-expanded='true'] {
+    color: var(--color-on-lime);
+    background: var(--grad-lime);
+    box-shadow: 3px 3px 0 var(--color-paper);
+    rotate: -3deg;
+  }
+
+  .toggle:focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  /* Fondo que oscurece la página y cierra el panel al pulsarlo (fuera del header: el
+     backdrop-filter del header haría de bloque contenedor de un hijo fixed) */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) - 1);
+    background: rgb(10 10 10 / 0.6);
+  }
+}
+
+/* Móvil: el botón de menú queda solo con el ícono (el texto sigue como nombre accesible) */
+@media (max-width: 37.4375em) {
+  .toggleLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .toggle {
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* Sin backdrop-filter: tinta opaca para no perder contraste */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header {
+    background: var(--color-ink);
+  }
+}

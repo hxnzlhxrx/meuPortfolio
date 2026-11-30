@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Pop Kit — tokens (ÚNICA fuente de verdad). Documentado en docs/design_system.md
+   Dirección: pop-art monocromo (papel + tinta) con UN solo acento de color.
+   Nivel 1: primitivos --pop-*  ·  Nivel 2: semánticos (los únicos que usan los componentes)
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Primitivos de color ---------- */
+  /* Paleta street-pop (ADR-0006). Contrastes verificados en contrast.test.js */
+  --pop-white-0: #f6f3ea; /* alma del papel al rasgarse: más clara que el papel, nunca blanco puro */
+  --pop-paper-50: #ebe6da; /* blanco sucio */
+  --pop-paper-100: #f3efe6; /* luz del degradado del papel */
+  --pop-paper-200: #d9d2c3;
+  --pop-gray-400: #bdbab0;
+  --pop-gray-700: #4a4843;
+  --pop-ink-800: #1c1c1c;
+  --pop-ink-950: #0a0a0a;
+  /* Rojo pop: acción principal */
+  --pop-accent-300: #ff6a55; /* subtono claro del rojo (degradados) */
+  --pop-accent-500: #ff2d34; /* rojo rgb(255 45 52) */
+  --pop-accent-600: #ec2533; /* subtono profundo: tinta sobre él ≥ 4.5:1 */
+  --pop-accent-700: #b3141c;
+  /* Lima y naranja: SOLO sobre tinta, o como fondo con texto de tinta (sobre crema < 1.3:1) */
+  --pop-lime-300: #e2ff7a;
+  --pop-lime-400: #ccff35; /* rgb(204 255 53) */
+  --pop-lime-600: #a8e01a;
+  --pop-orange-300: #ff9a3c;
+  --pop-orange-400: #ff7607; /* naranja rgb(255 118 7) */
+  --pop-orange-600: #f05f00;
+  --pop-lime-700: #7d9c14; /* extrusión de títulos lima */
+  --pop-orange-700: #a84800; /* extrusión de títulos naranjas */
+  /* Púrpura rgb(119 52 196): el inverso de lima/naranja. El 500 va como texto/UI solo
+     sobre papel o como fondo con texto de papel; sobre tinta se usa su versión neón
+     (200–400) con texto de tinta. */
+  --pop-purple-200: #bb93f2; /* luz del degradado neón */
+  --pop-purple-300: #a678ea; /* neón: púrpura sobre tinta */
+  --pop-purple-400: #9a5ce0; /* subtono profundo del neón: tinta sobre él ≥ 4.5:1 */
+  --pop-purple-450: #8240d0; /* luz del degradado base: papel sobre él ≥ 4.5:1 */
+  --pop-purple-500: #7734c4; /* púrpura rgb(119 52 196) */
+  --pop-purple-600: #6a2bb3;
+  --pop-purple-700: #4a1784; /* extrusión de títulos púrpura */
+  /* Tablero: grises y marrón cuero para el degradado diagonal manchado */
+  --pop-stone-700: #46443f;
+  --pop-stone-900: #2b2927;
+  --pop-leather-500: #7a4b2c; /* marrón cuero */
+  --pop-leather-800: #432a1b;
+  /* Glow púrpura (solo luz, nunca texto) */
+  --pop-violet-500: #8b5cf6;
+
+  /* ---------- 2. Color semántico ---------- */
+  --color-paper: var(--pop-paper-50);
+  --color-paper-shade: var(--pop-paper-200);
+  --color-ink: var(--pop-ink-950);
+  --color-ink-raised: var(--pop-ink-800);
+  --color-muted-on-paper: var(--pop-gray-700);
+  --color-muted-on-ink: var(--pop-gray-400);
+  --color-accent: var(--pop-accent-500);
+  --color-accent-shade: var(--pop-accent-700);
+  --color-on-accent: var(--pop-ink-950); /* papel sobre el rojo nuevo = 3.6:1 */
+  --color-focus: var(--pop-accent-500);
+  --color-fiber: var(--pop-white-0); /* franja y capilares del papel rasgado */
+  --color-lime: var(--pop-lime-400);
+  --color-orange: var(--pop-orange-400);
+  --color-lime-shade: var(--pop-lime-700);
+  --color-orange-shade: var(--pop-orange-700);
+  --color-on-lime: var(--pop-ink-950);
+  --color-on-orange: var(--pop-ink-950);
+  --color-purple: var(--pop-purple-500);
+  --color-purple-shade: var(--pop-purple-700);
+  --color-on-purple: var(--pop-paper-50);
+  --color-purple-neon: var(--pop-purple-300);
+  --color-on-purple-neon: var(--pop-ink-950);
+
+  /* Tablero: degradado diagonal manchado entre grises y marrón cuero (ver base.css) */
+  --board-gradient: linear-gradient(
+    135deg,
+    /* Pocas paradas, valores cercanos y el cuero mezclado con el gris: transición sutil */
+    var(--pop-stone-900) 0%,
+    color-mix(in srgb, var(--pop-stone-900) 55%, var(--pop-leather-800)) 38%,
+    color-mix(in srgb, var(--pop-stone-700) 65%, var(--pop-leather-500)) 70%,
+    color-mix(in srgb, var(--pop-stone-900) 70%, var(--pop-leather-800)) 100%
+  );
+  --texture-stain: url('../assets/textures/stain.svg');
+
+  /* Papel sucio: fibra y motas de pulpa (alfa muy bajo) sobre un degradado diagonal suave.
+     Valor completo de background; el grano lo pone .fx-grain encima. */
+  --paper-gradient: linear-gradient(
+    135deg,
+    var(--pop-paper-100) 0%,
+    var(--pop-paper-50) 28%,
+    color-mix(in srgb, var(--pop-paper-200) 40%, var(--pop-paper-50)) 52%,
+    var(--pop-paper-50) 74%,
+    var(--pop-paper-100) 100%
+  );
+  --paper-bg:
+    url('../assets/textures/stain-paper.svg') 0 0 / 320px 320px repeat,
+    var(--paper-gradient) var(--pop-paper-50);
+
+  /* Degradados radiales amplios por color (luz arriba a la izquierda → subtono profundo).
+     Los extremos mantienen el contraste del texto de tinta (contrast.test.js). */
+  --grad-accent: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-accent-300) 0%,
+    var(--pop-accent-500) 48%,
+    var(--pop-accent-600) 100%
+  );
+  --grad-lime: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-lime-300) 0%,
+    var(--pop-lime-400) 48%,
+    var(--pop-lime-600) 100%
+  );
+  --grad-orange: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-orange-300) 0%,
+    var(--pop-orange-400) 48%,
+    var(--pop-orange-600) 100%
+  );
+  --grad-purple: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-purple-450) 0%,
+    var(--pop-purple-500) 48%,
+    var(--pop-purple-600) 100%
+  );
+  --grad-purple-neon: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-purple-200) 0%,
+    var(--pop-purple-300) 48%,
+    var(--pop-purple-400) 100%
+  );
+  --grad-ink: radial-gradient(
+    farthest-corner at 28% 22%,
+    var(--pop-ink-800) 0%,
+    var(--pop-ink-950) 70%
+  );
+  --color-accent-light: var(--pop-accent-300);
+  --color-accent-deep: var(--pop-accent-600);
+  --color-lime-light: var(--pop-lime-300);
+  --color-lime-deep: var(--pop-lime-600);
+  --color-orange-light: var(--pop-orange-300);
+  --color-orange-deep: var(--pop-orange-600);
+  --color-purple-light: var(--pop-purple-450);
+  --color-purple-deep: var(--pop-purple-600);
+  --color-purple-neon-light: var(--pop-purple-200);
+  --color-purple-neon-deep: var(--pop-purple-400);
+
+  /* Cristal de tinta (nav y botón flotante en móvil): translúcido + desenfoque.
+     Al 65 % el papel sobre él mantiene ≥ 4.5:1 aunque pase papel por detrás. */
+  --glass-ink: rgb(10 10 10 / 0.65);
+  --glass-blur: blur(14px) saturate(140%);
+  --glass-edge: rgb(235 230 218 / 0.28);
+
+  /* Glows púrpura sutiles */
+  --glow-purple-s: 0 0 18px rgb(139 92 246 / 0.22);
+  --glow-purple-m: 0 0 36px rgb(139 92 246 / 0.3);
+  --glow-purple-drop: drop-shadow(0 0 14px rgb(139 92 246 / 0.35));
+
+  /* Halo del color de la viñeta para texto que va directo sobre la superficie: lo separa
+     de las tramas (puntos/líneas) que usan el mismo color que el texto (--dot = --fg). */
+  --text-halo: 0 0 2px var(--surface), 0 0 6px var(--surface), 0 0 12px var(--surface);
+
+  /* Tono de superficie activo. Por defecto, el tablero de tinta del bento;
+     cada celda lo redefine con data-tone (ver base.css) */
+  --surface: var(--color-ink);
+  --fg: var(--color-paper);
+  --fg-muted: var(--color-muted-on-ink);
+  --dot: var(--color-paper);
+
+  /* ---------- 3. Tipografía ---------- */
+  --font-display: 'Bungee', 'Arial Black', Impact, sans-serif;
+  /* Solo para la frase pintada con spray (SprayQuote); si no carga, cae a Bungee */
+  --font-spray: 'Rubik Burned', 'Bungee', 'Arial Black', Impact, sans-serif;
+  /* Bricolage Grotesque: grotesca estilizada con ink traps (más marcadas a tamaño de texto) */
+  --font-body: 'Bricolage Grotesque Variable', 'Segoe UI', Arial, system-ui, sans-serif;
+
+  /* Escala fluida: 360px → 1440px */
+  --text-display-xl: clamp(2.5rem, 1.5rem + 4.4vw, 6rem);
+  --text-display-l: clamp(2rem, 1.6rem + 1.8vw, 3.75rem);
+  --text-display-m: clamp(1.375rem, 1.2rem + 0.75vw, 2rem);
+  --text-display-s: clamp(1.125rem, 1.07rem + 0.25vw, 1.375rem);
+  --text-lg: clamp(1.125rem, 1.1rem + 0.12vw, 1.25rem);
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --measure: 65ch;
+
+  /* ---------- 4. Espaciado (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --container-max: 1200px;
+  --gutter: clamp(1.25rem, 5vw, 2.75rem); /* 20–44 px: deja ver el fondo a los lados */
+  --header-h: 4rem;
+
+  /* ---------- 5. Forma: esquinas rectas y cortes en punta ---------- */
+  --radius-none: 0;
+  --radius-s: 2px;
+  /* Solo piezas troqueladas sueltas (stickers, etiquetas). Viñetas y botones: rectos */
+  --radius-sticker: 3px;
+  --cut: 12px; /* tamaño del corte diagonal en botones/tarjetas */
+
+  --stroke-s: 2px;
+  --stroke-m: 3px;
+  --stroke-l: 5px;
+
+  /* Sombras duras (sin blur) */
+  --shadow-hard-s: 3px 3px 0 var(--color-ink);
+  /* Nav: sombra difusa en dos capas (ambiente amplia + contacto) bajo la cabecera fija */
+  --shadow-header: 0 20px 40px rgb(0 0 0 / 0.2), 0 15px 12px rgb(0 0 0 / 0.14);
+  --shadow-hard-m: 6px 6px 0 var(--color-ink);
+  --shadow-hard-l: 10px 10px 0 var(--color-ink);
+  --shadow-pop-accent: 6px 6px 0 var(--color-accent);
+
+  /* ---------- 6. Movimiento ---------- */
+  --motion-instant: 80ms;
+  --motion-fast: 160ms;
+  --motion-base: 280ms;
+  --motion-slow: 480ms;
+  --motion-draw: 3600ms; /* frase pintada con spray (SprayQuote) */
+  --motion-marquee: 120s; /* cinta de tecnologías: ~40 px/s, lenta y continua */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snap: steps(3, end);
+  --ease-spray: cubic-bezier(0.65, 0, 0.35, 1); /* ease-in-out: rampa del spray */
+
+  /* ---------- 7. Capas ---------- */
+  --z-base: 0;
+  --z-deco: 1;
+  --z-content: 2;
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+
+  /* ---------- 8. FX ---------- */
+  --benday-size: 16px;
+  --bento-gap: clamp(14px, 1.6vw, 20px); /* canal de tinta entre viñetas (14–20 px) */
+  /* Grano de impresión: textura estática en mosaico (no feTurbulence en vivo) */
+  --texture-grain: url('../assets/textures/grain.svg');
+  --grain-size: 160px;
+  --grain-paper: 0.05;
+  --grain-ink: 0.045;
+  --grain-accent: 0.04;
+  /* Parallax de las escenas de las viñetas (ParallaxLayer): recorrido máximo de un
+     plano de profundidad 1 con el scroll (±) y con el puntero (±) */
+  --parallax-scroll: 40px;
+  --parallax-pointer: 12px;
+  --parallax-tilt: 18px; /* inclinación del móvil (solo móvil) */
+  /* Papel rasgado: deben coincidir con STRIP / FRAY de components/fx/TornPaper/tear.js */
+  --torn-strip: 18px;
+  --torn-fray: 8px;
+  --cell-pad: clamp(1.25rem, 2.4vw, 2rem);
+  --halftone-line: 7px;
+  --halftone-gap: 20px;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 37.4375em) {
+  :root {
+    --header-h: 3.5rem;
+  }
+}

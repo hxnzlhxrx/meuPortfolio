@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Hansel Hernandez — Product Engineer",
+    "description": "Portfolio of Hansel Hernandez, Product Engineer: full stack and cross-platform mobile (Android/iOS) developer with React Native and Flutter/Rust, UX/UI designer and data analyst."
+  },
+  "a11y": {
+    "skipLink": "Skip to content",
+    "mainNav": "Main navigation",
+    "languageSwitcher": "Language",
+    "home": "Home — Hansel Hernandez",
+    "opensInNewTab": "(opens in a new tab)",
+    "backToTop": "Back to top"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact",
+    "menu": "Menu"
+  },
+  "language": {
+    "pt": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "tagline": "Product Engineer · Full Stack & Cross-Platform Mobile Developer (Android/iOS) · UX/UI Designer · Data Analyst",
+    "ctaProjects": "See projects",
+    "ctaContact": "Get in touch",
+    "photoAlt": "Profile photo of Hansel Hernandez ({{current}} of {{total}})",
+    "changePhoto": "Change photo",
+    "photoChanged": "Profile photo updated!"
+  },
+  "sections": {
+    "about": "Who is Hansel?",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Let's talk?"
+  },
+  "about": {
+    "p1": "<strong>Product Engineer</strong>: <strong>full stack</strong> and <strong>cross-platform mobile (Android/iOS)</strong> developer working with <strong>React Native</strong> and <strong>Flutter/Rust</strong>, plus <strong>native Android (Kotlin, Jetpack Compose)</strong>. I bring together development, <strong>UX/UI design</strong> and <strong>data analysis</strong> to take a product end to end: from defining the experience to implementation, integration with APIs and cloud services, and measuring results.",
+    "p2": "I combine development and <strong>UX/UI</strong> to ship apps with great usability and performance. Being multilingual <strong>(ES, PT, EN, FR)</strong>, I work easily in global, multicultural teams — with technical leadership, clear communication, empathy and a focus on the user.",
+    "languagesTitle": "Languages",
+    "levels": {
+      "native": "Native",
+      "advanced": "Advanced",
+      "intermediate": "Intermediate"
+    }
+  },
+  "skills": {
+    "groups": {
+      "mobile": "Cross-platform Mobile",
+      "web": "Full Stack Web",
+      "ux": "UX/UI Design",
+      "tools": "Tools"
+    },
+    "items": {
+      "restApis": "REST APIs",
+      "mobileFirst": "Mobile First",
+      "prototyping": "Prototyping & flow validation",
+      "accessibility": "Accessibility (a11y)"
+    }
+  },
+  "projects": {
+    "featured": "Featured",
+    "stack": "Stack",
+    "metrics": "Results",
+    "highlights": "Highlights",
+    "links": {
+      "label": "{{title}} project links",
+      "demo": "View live",
+      "repo": "GitHub",
+      "behance": "Behance"
+    },
+    "shotsLabel": "{{title}} screenshots (use the arrow keys to browse)",
+    "items": {
+      "dovela": {
+        "kind": "Web Platform",
+        "title": "Dovela Seguros",
+        "description": "Self-service portal for a fictional insurer, with an internal back office: step-by-step reimbursement claims with document upload, a PDF receipt with a QR code to track status, a provider network with PDF and Excel export, and internal case handling with SLAs, access roles and Supabase RLS policies. Available in 4 languages, with light/dark mode.",
+        "metric1": "Portals (public + internal)",
+        "metric2": "Access roles",
+        "shots": {
+          "1": "Dovela Seguros portal: navy home page with the headline “What matters most, carefully protected.”",
+          "2": "Dovela Seguros portal: online services — submit a claim, provider network and claim status.",
+          "3": "Dovela back office: staff sign-in screen.",
+          "4": "Dovela back office: claims inbox with filters, an SLA alert and the claims table.",
+          "5": "Dovela back office: claim detail with status, amounts paid and adjuster assignment."
+        },
+        "highlights": {
+          "1": {
+            "title": "Step-by-step claims",
+            "text": "A wizard that validates every step and asks only for the documents each profile and product line needs."
+          },
+          "2": {
+            "title": "PDF with QR code",
+            "text": "Receipt generated in the browser; the QR code opens the status lookup on a phone."
+          },
+          "3": {
+            "title": "Pre-authorizations",
+            "text": "Medical requests with urgent priority and a certificate issued as a PDF."
+          },
+          "4": {
+            "title": "Configurable SLAs",
+            "text": "Deadlines in business or calendar days, holidays, freeze periods and a traffic light per request."
+          },
+          "5": {
+            "title": "8 roles with RLS",
+            "text": "Permissions enforced in the database (Supabase RLS and triggers) and an append-only history."
+          },
+          "6": {
+            "title": "Imports and reports",
+            "text": "Bulk CSV/Excel upload with preview and validation, a dashboard with charts, and exports."
+          }
+        }
+      },
+      "concierge": {
+        "kind": "Web App",
+        "title": "Digital Concierge",
+        "description": "Unofficial concept for a digital guest concierge at a luxury hotel in Copacabana: personalized welcome, dining and a jazz bar, curated music journeys and a map to explore the neighborhood. Bilingual interface (EN/PT) with automated tests.",
+        "metric1": "Languages",
+        "metric2": "Music journeys",
+        "shots": {
+          "1": "Digital Concierge: welcome card for the Suite 802 guest, with weather and a 24/7 butler.",
+          "2": "Digital Concierge: dining, with cards for a restaurant and a jazz bar.",
+          "3": "Digital Concierge: music journeys with tracks, cover photos and listening links."
+        }
+      },
+      "checkflow": {
+        "kind": "Mobile App",
+        "title": "CheckFlow",
+        "description": "Android task manager built with Kotlin: RecyclerView list, local persistence with Room (SQLite), ViewModel and LiveData, and Material Design. Supports 4 languages (PT, ES, EN, FR), light/dark mode and dedicated landscape layouts.",
+        "metric1": "Languages",
+        "metric2": "Themes (light/dark)",
+        "shots": {
+          "1": "CheckFlow cover: a phone showing the app’s start screen and the text “Task manager”.",
+          "2": "CheckFlow: task list on a phone and the text “Minimalist, multilingual Android task manager”.",
+          "3": "CheckFlow in landscape, with the app description and its features.",
+          "4": "CheckFlow UI design: start, new task and list screens, in portrait and landscape."
+        }
+      },
+      "fogo": {
+        "kind": "UX/UI Prototype",
+        "title": "Fogo & Fritas",
+        "description": "High-fidelity prototype of a craft burger restaurant website: home page with WhatsApp ordering, menu with cart, an “About us” page, sign-up and login, and order tracking on a map.",
+        "metric1": "Screens",
+        "metric2": "Fidelity",
+        "shots": {
+          "1": "Fogo & Fritas prototype cover: website screens with burgers on a red background and the title “High-fidelity prototype”.",
+          "2": "Fogo & Fritas on laptops: home, “About us”, menu, login and order tracking on a map."
+        }
+      },
+      "ponto": {
+        "kind": "Web App",
+        "title": "Time clock with facial biometrics",
+        "description": "Mobile-first web app with facial biometric authentication, business logic for time tracking and hour calculation, and REST API integration with a Node.js backend.",
+        "metric1": "Check-in time",
+        "metric2": "Accuracy"
+      },
+      "rewards": {
+        "kind": "Web Platform",
+        "title": "Educational rewards",
+        "description": "Gamified platform that encourages children's learning through missions, achievements and points. Playful, accessible interface designed for kids.",
+        "metric1": "Engagement",
+        "metric2": "Accessible"
+      }
+    }
+  },
+  "education": {
+    "items": {
+      "dataAnalysis": "Data Analysis",
+      "frontendToti": "Front-End Web Developer",
+      "reactNative": "Cross-platform Mobile Developer (React Native)",
+      "frontendSenai": "Front-End Web Developer",
+      "uxui": "Product Designer / UX/UI Designer",
+      "android": "Android Developer (Kotlin)",
+      "fullstack": "Full Stack Web Developer",
+      "electronicsAndroid": "Electronics Technician — Mobile Devices (multi-brand Android)",
+      "electronicsIos": "Electronics Technician — Mobile Devices (Apple iOS)",
+      "electronicsComputers": "Electronics Technician — Laptops and Desktops",
+      "engineering": "Bachelor's Degree in Computer Engineering"
+    }
+  },
+  "contact": {
+    "intro": "Got an idea? Let's put it in your pocket! Let's turn your vision into a digital reality.",
+    "channels": {
+      "phone": "Phone",
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "behance": "Behance"
+    },
+    "ctaEmail": "Write to me",
+    "ctaProjects": "See my projects on GitHub",
+    "channelsTitle": "Find me on",
+    "copyEmail": "Copy email",
+    "copied": "Email copied!",
+    "copyFailed": "Couldn't copy: {{email}}"
+  },
+  "footer": {
+    "rights": "© 2026 Hansel Hernandez — by",
+    "quote": "The future is coded today.",
+    "quoteHint": "change color"
+  },
+  "motion": {
+    "enable": "Enable 3D effect"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "An error stopped the page from loading. Reload to try again.",
+    "reload": "Reload page",
+    "contact": "Send an email"
+  }
+}

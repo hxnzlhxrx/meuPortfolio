@@ -1,0 +1,88 @@
+.button {
+  --btn-bg: var(--pop-grad);
+  --btn-fg: var(--on-pop);
+  --btn-border: var(--color-ink);
+  --btn-shadow: var(--color-ink);
+  --btn-lift: 0px;
+  --btn-depth: 5px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--text-md);
+  line-height: 1.1;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: var(--stroke-m) solid var(--btn-border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--btn-depth) var(--btn-depth) 0 var(--btn-shadow);
+  translate: 0 var(--btn-lift);
+  transition:
+    translate var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Esquina cortada en punta: una cuña de tinta tapa la esquina inferior derecha */
+.button::after {
+  content: '';
+  position: absolute;
+  right: calc(-1 * var(--stroke-m));
+  bottom: calc(-1 * var(--stroke-m));
+  width: var(--cut);
+  height: var(--cut);
+  background: linear-gradient(135deg, transparent 50%, var(--btn-border) 50%);
+  pointer-events: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  --btn-lift: -2px;
+  --btn-depth: 7px;
+}
+
+.button:active {
+  --btn-lift: 3px;
+  --btn-depth: 1px;
+  transition-duration: var(--motion-instant);
+}
+
+.button[data-variant='secondary'] {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-paper);
+  --btn-shadow: var(--pop);
+}
+
+.button[data-variant='ghost'] {
+  --btn-bg: var(--paper-bg);
+  --btn-fg: var(--color-ink);
+}
+
+.button[data-size='lg'] {
+  min-height: 52px;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  box-shadow: none;
+  translate: none;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
+}

@@ -1,0 +1,55 @@
+/* Pantalla de error: deliberadamente sencilla (sin efectos) para que funcione aunque falle el resto */
+.fallback {
+  display: grid;
+  place-content: center;
+  gap: var(--space-5);
+  min-height: 100dvh;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-m);
+  color: var(--color-lime);
+}
+
+.body {
+  max-width: 40ch;
+  margin: 0 auto;
+  font-size: var(--text-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  border: var(--stroke-m) solid var(--color-paper);
+  border-radius: var(--radius-sticker);
+  cursor: pointer;
+}
+
+.primary {
+  color: var(--color-ink);
+  background: var(--color-lime);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-paper);
+  background: transparent;
+}

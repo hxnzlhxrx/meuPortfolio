@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- Fibra de papel (propia, semillas fijas): fibras finas alargadas en horizontal +
+       motas sueltas de pulpa, en gris pardo con alfa muy bajo. Mosaico; se rasteriza una vez. -->
+  <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- Fibras: ruido estirado (poca frecuencia en x, mucha en y) -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.45" numOctaves="3" seed="21" stitchTiles="stitch" result="fiberNoise" />
+    <feColorMatrix in="fiberNoise" result="fibers" values="0 0 0 0 0.36  0 0 0 0 0.32  0 0 0 0 0.26  0.375 0 0 0 -0.18" />
+    <!-- Motas: solo los picos de un ruido fino -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="5" stitchTiles="stitch" result="speckNoise" />
+    <feColorMatrix in="speckNoise" result="specks" values="0 0 0 0 0.3  0 0 0 0 0.26  0 0 0 0 0.21  1.2 0 0 0 -0.75" />
+    <feMerge>
+      <feMergeNode in="fibers" />
+      <feMergeNode in="specks" />
+    </feMerge>
+  </filter>
+  <rect width="320" height="320" filter="url(#paper)" />
+</svg>
