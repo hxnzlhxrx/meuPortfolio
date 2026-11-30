@@ -1,7 +1,6 @@
 # Hansel Hernandez — Portfolio
 
 Portfolio personal de **Hansel Hernandez** (`</gishikoDev>`): Engenheiro de Produto, desarrollador full stack y mobile multiplataforma (Android/iOS), UX/UI designer y analista de datos.
-Proyecto final · Turma 55 Front-End · 2026.
 
 Dirección de arte **pop-art monocromo** con energía street-art inspirada en _Jet Set Radio_: viñetas de papel y tinta sobre un tablero bento, letras corpóreas (Bungee), puntos Ben-Day, splats, goteos y tramas halftone. Es un homenaje estilístico, sin afiliación con SEGA y sin usar sus assets ([ADR-0003](docs/adr/0003-jsr-style-ip.md)).
 
