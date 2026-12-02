@@ -6,7 +6,7 @@
 
 /** @type {ContactChannel[]} */
 export const contactChannels = [
-  { id: 'phone', href: 'tel:+5521965615710', value: '+55 21 96561-5710', external: false },
+  { id: 'phone', href: 'tel:+5521984188338', value: '+55 21 98418-8338', external: false },
   {
     id: 'email',
     href: 'mailto:hanzlhero@gmail.com',
