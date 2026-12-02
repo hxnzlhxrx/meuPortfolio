@@ -33,7 +33,7 @@
 }
 
 /* Grano de impresión sobre una superficie (capa ::before, bajo el contenido).
-   Tinta: el grano se invierte a motas claras. Desaparece en forced-colors. */
+   Tinta: grano propio, más denso y con motas claras. Desaparece en forced-colors. */
 .fx-grain::before {
   content: '';
   position: absolute;
@@ -47,7 +47,7 @@
 .fx-grain[data-tone='ink']::before {
   --grain-opacity: var(--grain-ink);
 
-  filter: invert(1);
+  background-image: var(--texture-grain-ink);
 }
 
 .fx-grain[data-tone='accent']::before {

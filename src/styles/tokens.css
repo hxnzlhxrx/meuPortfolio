@@ -247,9 +247,10 @@
   --bento-gap: clamp(14px, 1.6vw, 20px); /* canal de tinta entre viñetas (14–20 px) */
   /* Grano de impresión: textura estática en mosaico (no feTurbulence en vivo) */
   --texture-grain: url('../assets/textures/grain.svg');
+  --texture-grain-ink: url('../assets/textures/grain-ink.svg'); /* más denso, motas claras */
   --grain-size: 160px;
   --grain-paper: 0.05;
-  --grain-ink: 0.045;
+  --grain-ink: 0.075;
   --grain-accent: 0.04;
   /* Parallax de las escenas de las viñetas (ParallaxLayer): recorrido máximo de un
      plano de profundidad 1 con el scroll (±) y con el puntero (±) */

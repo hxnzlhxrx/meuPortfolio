@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Grano de impresión para la tinta (superficies gris oscuro): motas claras,
+       más finas, densas y contrastadas que grain.svg para que se note sobre el oscuro.
+       Ruido estático (semilla fija) en mosaico; el navegador lo rasteriza una vez. -->
+  <filter id="grain-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="42" stitchTiles="stitch" />
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1.1" />
+  </filter>
+  <rect width="160" height="160" filter="url(#grain-ink)" />
+</svg>
