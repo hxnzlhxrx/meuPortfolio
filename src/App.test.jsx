@@ -143,7 +143,15 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     );
 
     const fogo = document.getElementById('proj-fogo').closest('article');
-    expect(within(fogo).getAllByRole('link')).toHaveLength(1);
+    expect(within(fogo).getAllByRole('link')).toHaveLength(2);
+    // El prototipo de Figma va primero (botón principal) y Behance después
+    const figma = within(fogo).getByRole('link', { name: /^Figma — Fogo & Fritas/ });
+    expect(figma).toHaveAttribute(
+      'href',
+      expect.stringContaining('figma.com/design/k0mqQnicyFiVndLDCq6VY4'),
+    );
+    expect(figma).toHaveAttribute('target', '_blank');
+    expect(within(fogo).getAllByRole('link')[0]).toBe(figma);
     expect(within(fogo).getByRole('link', { name: /^Behance — Fogo & Fritas/ })).toHaveAttribute(
       'href',
       expect.stringContaining('behance.net/gallery/227411343'),

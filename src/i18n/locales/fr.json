@@ -74,6 +74,7 @@
     "links": {
       "label": "Liens du projet {{title}}",
       "demo": "Voir en ligne",
+      "figma": "Figma",
       "repo": "GitHub",
       "behance": "Behance"
     },

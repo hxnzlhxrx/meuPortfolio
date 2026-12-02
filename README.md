@@ -12,7 +12,7 @@ Dirección de arte **pop-art monocromo** con energía street-art inspirada en _J
   - [Dovela Seguros](https://dovelaseguros.vercel.app/index.html) — portal de autogestión + back-office ([repo](https://github.com/hxnzlhxrx/PortalSegurosDovela))
   - [Digital Concierge](https://hospitalitydigitalconcierge.netlify.app/) — concepto de concierge digital para hotel ([repo](https://github.com/hxnzlhxrx/digital-concierge))
   - CheckFlow — app Android de tareas ([repo](https://github.com/hxnzlhxrx/CheckFlow) · [Behance](https://www.behance.net/gallery/227232767/checkFlow-%28Android-App%29))
-  - Fogo & Fritas — prototipo UX/UI de alta fidelidad ([Behance](https://www.behance.net/gallery/227411343/Prototipo-Hamburgueria-Fogo-Fritas))
+  - Fogo & Fritas — prototipo UX/UI de alta fidelidad ([Figma](https://www.figma.com/design/k0mqQnicyFiVndLDCq6VY4/Prototipagem--2da.-Parte----Hansel-Hernandez?node-id=46-678) · [Behance](https://www.behance.net/gallery/227411343/Prototipo-Hamburgueria-Fogo-Fritas))
   - Registro de ponto con biometría facial y Recompensas educativas
 - **Contacto** con copia del email al portapapeles y enlaces a LinkedIn, GitHub y Behance.
 - **4 idiomas** (PT-BR, EN, ES, FR): arranca en el idioma del navegador y se cambia desde el botón del globo; la elección se recuerda.

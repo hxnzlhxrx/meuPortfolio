@@ -9,14 +9,14 @@
  * - checkflow: stack según `app/build.gradle.kts` del repo (Room, ViewModel/LiveData,
  *   RecyclerView, Material; sin Compose ni Firebase). 4 idiomas y modo claro/oscuro según
  *   Behance.
- * - fogo: capturas de Behance (6 pantallas). ⚠️ "Figma" no aparece en las capturas: confirmar.
+ * - fogo: capturas de Behance (6 pantallas). Prototipo en Figma confirmado por el autor (2026-12-02).
  * - ponto / rewards: CV + legacy. ⚠️ Métricas sin confirmar y sin enlaces (requirements.md §5).
  *
  * Capturas: `src/assets/img/projects/<id>-<n>-<560|1120>.webp` (docs/assets.md §2), en el orden
  * en que se apilan en el CardSwap.
  *
  * @typedef {'web' | 'mobile' | 'platform' | 'design'} ProjectKind
- * @typedef {{ demo?: string, repo?: string, behance?: string }} ProjectLinks
+ * @typedef {{ demo?: string, figma?: string, repo?: string, behance?: string }} ProjectLinks
  * @typedef {{ src: string, srcSet: string }} ProjectShot
  * @typedef {{ id: string, kind: ProjectKind, stack: string[], metrics: [string, string], links?: ProjectLinks, shots: ProjectShot[], highlights?: number }} Project
  */
@@ -87,6 +87,8 @@ export const projects = [
     stack: ['Figma', 'UX/UI'],
     metrics: ['6', 'Hi-Fi'],
     links: {
+      figma:
+        'https://www.figma.com/design/k0mqQnicyFiVndLDCq6VY4/Prototipagem--2da.-Parte----Hansel-Hernandez?node-id=46-678',
       behance: 'https://www.behance.net/gallery/227411343/Prototipo-Hamburgueria-Fogo-Fritas',
     },
     shots: shots('fogo', 2),

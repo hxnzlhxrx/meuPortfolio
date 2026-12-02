@@ -4,8 +4,8 @@
  * puntas redondas, coherentes con el contorno de tinta del cómic. Se copian como trazados
  * inline (sin dependencia) y se les quita el rectángulo transparente de 24×24 del original.
  * Siempre decorativos: acompañan a un texto visible o a un nombre accesible, por eso llevan
- * `aria-hidden`. Los logos (GitHub, LinkedIn, Behance) se usan solo para enlazar a esos
- * perfiles (uso nominativo).
+ * `aria-hidden`. Los logos (GitHub, LinkedIn, Behance, Figma) se usan solo para enlazar a
+ * esos perfiles o archivos (uso nominativo).
  */
 const PATHS = {
   // Categorías de habilidades
@@ -65,6 +65,14 @@ const PATHS = {
       <path d="M3 12l4.5 0" />
       <path d="M14 13h7a3.5 3.5 0 0 0 -7 0v2a3.5 3.5 0 0 0 6.64 1" />
       <path d="M16 6l3 0" />
+    </>
+  ),
+  figma: (
+    // brand-figma
+    <>
+      <path d="M12 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+      <path d="M6 6a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3" />
+      <path d="M9 9a3 3 0 0 0 0 6h3m-3 0a3 3 0 1 0 3 3v-15" />
     </>
   ),
   // UI

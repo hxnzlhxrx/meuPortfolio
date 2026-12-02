@@ -17,6 +17,7 @@ import styles from './Projects.module.css';
 /** Orden de los botones y su ícono. El primero que exista va como botón principal. */
 const LINK_KINDS = /** @type {const} */ ([
   ['demo', 'web'],
+  ['figma', 'figma'],
   ['repo', 'github'],
   ['behance', 'behance'],
 ]);
