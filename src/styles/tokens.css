@@ -259,11 +259,10 @@
   --parallax-tilt: 18px; /* inclinación del móvil (solo móvil) */
   /* Animaciones ligadas al scroll (Bento.module.css): recorrido de entrada de una viñeta */
   --scroll-enter-y: 48px;
-  /* Etiquetas-sticker (bento.module.css): inicio, desfase entre etiquetas y duración del
-     "golpe", en % del tramo cover de su lista */
-  --sticker-start: 8%;
-  --sticker-stagger: 2.5%;
-  --sticker-span: 12%;
+  /* Etiquetas-sticker (bento.module.css): desfase entre etiquetas y duración del "golpe",
+     en % del tramo entry de su lista (la última termina siempre en entry 100 %) */
+  --sticker-stagger: 10%;
+  --sticker-span: 40%;
   /* Hero: el nombre se encoge e inclina durante este primer tramo de scroll */
   --hero-name-range: 70svh;
   --hero-name-scale: 0.55;

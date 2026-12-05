@@ -65,10 +65,13 @@
       animation: sticker-slap linear both;
       animation-duration: auto;
       animation-timeline: --tags;
-      /* cover (no entry): en una lista baja, entry dura lo que su alto y las etiquetas se
-         pegarían de golpe; cover reparte el tramo a lo largo de ~1 pantalla de scroll */
-      animation-range: cover calc(var(--sticker-start) + var(--n, 0) * var(--sticker-stagger)) cover
-        calc(var(--sticker-start) + var(--n, 0) * var(--sticker-stagger) + var(--sticker-span));
+      /* Tramo dentro de `entry` de la lista: todas terminan como mucho en entry 100 %, es
+         decir, en cuanto la lista se ve entera. Con `cover` el final quedaba más arriba y, si
+         la lista dejaba de moverse (carta sticky del mazo móvil, viñeta visible al cargar), las
+         etiquetas se quedaban a medias: atenuadas, ampliadas y recortadas por la viñeta. */
+      --sticker-from: min(var(--n, 0) * var(--sticker-stagger), 100% - var(--sticker-span));
+
+      animation-range: entry var(--sticker-from) entry calc(var(--sticker-from) + var(--sticker-span));
     }
 
     .tags > li:nth-child(even) {
