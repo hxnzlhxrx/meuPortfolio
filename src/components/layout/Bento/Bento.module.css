@@ -231,11 +231,14 @@
   }
 
   /* Móvil: la carta sube desde abajo, algo más pequeña e inclinada, y se asienta sobre el
-     mazo justo antes de pegarse arriba */
+     mazo justo antes de pegarse arriba. Rampa elástica: arranca suave (ease-in-out), pasa
+     un poco de largo y rebota hasta su sitio (ver card-rise). La rampa ocupa toda la
+     entrada (entry 0 → 100 %): más recorrido de scroll = movimiento menos brusco, y aun así
+     termina antes de que la carta se pegue bajo el header. */
   @media (prefers-reduced-motion: no-preference) and (max-width: 37.4375em) {
     .cell {
       animation-name: card-rise;
-      animation-range: entry 0% entry 80%;
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -251,12 +254,25 @@
   }
 }
 
+/* Tramos con su propia curva (animation-timing-function por fotograma, la de .cell es
+   linear): 0–62 % subida ease-in-out, 62–82 % rebote corto, 82–100 % asiento suave.
+   Solo transform y opacity. */
 @keyframes card-rise {
-  from {
+  0% {
     opacity: 0.4;
     transform: translateY(var(--scroll-enter-y)) rotate(-2deg) scale(0.9);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); /* ease-in-out */
   }
-  to {
+  62% {
+    opacity: 1;
+    transform: translateY(calc(var(--scroll-enter-y) * -0.12)) rotate(0.8deg) scale(1.02);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); /* ease-in-out */
+  }
+  82% {
+    transform: translateY(calc(var(--scroll-enter-y) * 0.04)) rotate(-0.25deg) scale(0.996);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); /* ease-in-out */
+  }
+  100% {
     opacity: 1;
     transform: none;
   }

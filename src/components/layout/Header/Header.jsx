@@ -21,8 +21,9 @@ const FOCUSABLE = 'a[href], button:not([disabled])';
  *   enlace. En escritorio el panel es `display: contents`.
  * - Idioma: botón con globo + código del idioma activo (visible en todos los tamaños) que
  *   abre una tarjeta de cristal con el selector. Se cierra con Esc, al pulsar fuera, al
- *   sacar el foco o al elegir un idioma. La tarjeta va fuera del <header>: dentro, su
- *   `backdrop-filter` no vería la página (el del header la aísla).
+ *   sacar el foco o al elegir un idioma. La tarjeta va fuera del <header>, en su propia capa.
+ * - Cristal: el del header va en su `::before` (no en el <header>), así el panel móvil puede
+ *   llevar su propio `backdrop-filter` y esmerilar la página igual que el header.
  */
 export function Header() {
   const { t, i18n } = useTranslation();

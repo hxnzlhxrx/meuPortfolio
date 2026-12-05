@@ -7,8 +7,8 @@
    Ajustes de la adaptación:
    - En pantallas muy estrechas se oculta la flecha para que la firma quepa junto a los
      botones de idioma y menú.
-   - Ondas en píldora en vez de círculos: vistas por la franja de 24 px, los círculos se
-     leían como barras verticales rectas a cada lado del texto en hover (ver .ripples).
+   - Ondas: los círculos concéntricos originales (repeating-radial-gradient de 88 px),
+     vistos a través de la franja en píldora de 24 px (ver .ripples).
    - Texto y anillo opacos en reposo (antes texto gris #cbd5e1 y anillo al 50 %): aquí la
      firma es el título del sitio. El hover se distingue por trazo, ondas y brillo.
    - Anillo y caja de las ondas en píldora exacta (radio = mitad del alto): el anillo
@@ -114,28 +114,33 @@
   pointer-events: none;
   transform: translateY(-50%);
 }
-/* Ondas en píldora, concéntricas con el anillo. Antes eran círculos (repeating-radial-gradient
-   de 88 px) vistos por una franja de 24 px: el último anillo, de radio ~65 px, se veía como
-   una barra vertical recta a cada lado. Cada pseudo-elemento dibuja dos contornos (border +
-   outline desplazado) con los cuatro colores originales; una píldora escalada sigue siendo
-   píldora, así que los costados siguen la curva del trazo. */
-.ripples::before,
-.ripples::after {
+/* Círculos concéntricos (los originales de DovelaPortal/DigitalConcierge): cuatro anillos en
+   los cuatro colores del halo, de 88 px, centrados en la firma y vistos por la franja en
+   píldora. La onda crece de 0.52 a 1.52 (≈ 50 px de radio exterior). */
+.ripples::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border: 1.2px solid rgb(96 165 250 / 0.74);
-  border-radius: inherit;
-  outline: 1.15px solid rgb(192 132 252 / 0.66);
-  outline-offset: 3px;
+  top: 50%;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 8px,
+    rgb(96 165 250 / 0.74) 8.2px 9.4px,
+    transparent 9.8px 16px,
+    rgb(192 132 252 / 0.66) 16.2px 17.35px,
+    transparent 17.75px 24px,
+    rgb(52 211 153 / 0.62) 24.2px 25.3px,
+    transparent 25.7px 32px,
+    rgb(251 191 36 / 0.58) 32.2px 33.25px,
+    transparent 33.65px
+  );
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.3);
+  transform: translate(-50%, -50%) scale(0.28);
   transform-origin: center;
-}
-.ripples::after {
-  border-color: rgb(52 211 153 / 0.62);
-  outline-color: rgb(251 191 36 / 0.58);
 }
 
 .devtag .logo {
@@ -235,13 +240,8 @@
     filter: drop-shadow(0 0 5px rgb(59 130 246 / 0.34)) drop-shadow(0 0 8px rgb(217 70 239 / 0.12));
     animation-duration: 7s;
   }
-  .devtag:hover .ripples::before,
-  .devtag:hover .ripples::after {
+  .devtag:hover .ripples::before {
     animation: devtag-ripple-hover 1.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-  }
-  /* La segunda pareja de ondas va medio ciclo por detrás */
-  .devtag:hover .ripples::after {
-    animation-delay: -0.9s;
   }
 }
 
@@ -260,12 +260,8 @@
   filter: drop-shadow(0 0 5px rgb(59 130 246 / 0.34)) drop-shadow(0 0 8px rgb(217 70 239 / 0.12));
   animation-duration: 7s;
 }
-.devtag[data-showcase] .ripples::before,
-.devtag[data-showcase] .ripples::after {
+.devtag[data-showcase] .ripples::before {
   animation: devtag-ripple-hover 1.8s cubic-bezier(0.45, 0, 0.2, 1) 2;
-}
-.devtag[data-showcase] .ripples::after {
-  animation-delay: -0.9s;
 }
 
 .devtag:focus-visible {
@@ -292,10 +288,9 @@
   opacity: 0.24;
   filter: blur(9px) saturate(1.14);
 }
-.devtag:active .ripples::before,
-.devtag:active .ripples::after {
+.devtag:active .ripples::before {
   opacity: 0.34;
-  transform: scale(0.55);
+  transform: translate(-50%, -50%) scale(0.42);
 }
 .devtag:active .glow {
   right: -3px;
@@ -321,7 +316,7 @@
 @keyframes devtag-ripple-hover {
   0% {
     opacity: 0;
-    transform: scale(0.3);
+    transform: translate(-50%, -50%) scale(0.52);
     filter: blur(0);
   }
   30% {
@@ -332,7 +327,7 @@
   }
   100% {
     opacity: 0;
-    transform: scale(1.04);
+    transform: translate(-50%, -50%) scale(1.52);
     filter: blur(0.3px);
   }
 }
@@ -351,7 +346,6 @@
   .devtag,
   .devtag::before,
   .ripples::before,
-  .ripples::after,
   .glow,
   .icon {
     animation: none !important;
@@ -361,11 +355,9 @@
     transform: none;
   }
   .devtag:hover .ripples::before,
-  .devtag:hover .ripples::after,
-  .devtag[data-showcase] .ripples::before,
-  .devtag[data-showcase] .ripples::after {
+  .devtag[data-showcase] .ripples::before {
     opacity: 0.34;
-    transform: scale(0.8);
+    transform: translate(-50%, -50%) scale(0.95);
   }
 }
 @media (forced-colors: active) {

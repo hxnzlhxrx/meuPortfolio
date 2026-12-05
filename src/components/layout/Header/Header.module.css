@@ -3,10 +3,8 @@
   top: 0;
   z-index: var(--z-header);
   color: var(--color-paper);
-  /* Cristal de tinta en todos los tamaños: deja intuir el tablero al hacer scroll */
-  background: var(--glass-ink);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  /* El cristal va en ::before y no aquí: un backdrop-filter en el <header> lo convertiría en
+     raíz de fondo y el panel móvil (hijo) no vería la página para esmerilarla */
   /* Filete de cuatro colores: los protagonistas con el mismo peso */
   border-bottom: var(--stroke-l) solid;
   border-image: linear-gradient(
@@ -18,6 +16,18 @@
     )
     1;
   box-shadow: var(--shadow-header);
+}
+
+/* Cristal de tinta en todos los tamaños: deja intuir el tablero al hacer scroll */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-ink);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  pointer-events: none;
 }
 
 .inner {
@@ -215,7 +225,10 @@
     max-height: calc(100dvh - var(--header-h));
     padding: var(--space-4) var(--gutter) var(--space-6);
     overflow-y: auto;
-    background: var(--color-ink);
+    /* Mismo cristal esmerilado que el header (fallback opaco más abajo) */
+    background: var(--glass-ink);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
     border-bottom: var(--stroke-l) solid var(--color-accent);
     box-shadow: var(--shadow-header);
     /* Cerrado: fuera del orden de foco y del árbol de accesibilidad (visibility) */
@@ -285,7 +298,7 @@
   }
 
   /* Fondo que oscurece la página y cierra el panel al pulsarlo (fuera del header: el
-     backdrop-filter del header haría de bloque contenedor de un hijo fixed) */
+     backdrop va en su propia capa, justo bajo el header) */
   .backdrop {
     position: fixed;
     inset: 0;
@@ -318,8 +331,9 @@
 
 /* Sin backdrop-filter: tinta opaca para no perder contraste */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header,
-  .langCard {
+  .header::before,
+  .langCard,
+  .panel {
     background: var(--color-ink);
   }
 }
