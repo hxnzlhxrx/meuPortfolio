@@ -48,3 +48,47 @@
   color: var(--fg-muted);
   text-shadow: var(--text-halo);
 }
+
+/* Etiquetas que "se pegan" como stickers una tras otra al entrar la lista en pantalla
+   (design_system.md §7). Línea de tiempo con nombre en la lista; cada etiqueta usa un
+   tramo desplazado según su orden (--n, lo escribe la sección en cada <li>). Se anima el
+   <li> con transform: el Tag conserva su propia inclinación. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tags {
+      view-timeline: --tags block;
+    }
+
+    .tags > li {
+      --slap: 1;
+
+      animation: sticker-slap linear both;
+      animation-duration: auto;
+      animation-timeline: --tags;
+      /* cover (no entry): en una lista baja, entry dura lo que su alto y las etiquetas se
+         pegarían de golpe; cover reparte el tramo a lo largo de ~1 pantalla de scroll */
+      animation-range: cover calc(var(--sticker-start) + var(--n, 0) * var(--sticker-stagger)) cover
+        calc(var(--sticker-start) + var(--n, 0) * var(--sticker-stagger) + var(--sticker-span));
+    }
+
+    .tags > li:nth-child(even) {
+      --slap: -1;
+    }
+  }
+}
+
+/* Llega grande y girada, se aplasta contra la viñeta y queda pegada */
+@keyframes sticker-slap {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(calc(var(--slap) * 14deg));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(calc(var(--slap) * -3deg));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

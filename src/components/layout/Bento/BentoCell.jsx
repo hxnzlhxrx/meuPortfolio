@@ -3,7 +3,9 @@ import styles from './Bento.module.css';
 
 /**
  * Viñeta del bento: superficie y color protagonista propios de la paleta, ligera inclinación que se
- * endereza con hover/foco y entrada en cascada. Es una "ventana" a una escena: sus
+ * endereza con hover/foco y entrada ligada al scroll (sin scroll-driven animations o con
+ * movimiento reducido, entrada en cascada). En móvil es una carta del mazo apilado de su
+ * sección (ver BentoSection). Es una "ventana" a una escena: sus
  * `ParallaxLayer` (en `decoration`) se desplazan con el scroll y con el puntero.
  *
  * @param {object} props
@@ -43,6 +45,8 @@ export function BentoCell({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       className={[styles.cell, 'fx-grain', className].filter(Boolean).join(' ')}
+      // Marca de viñeta: la usan el mazo móvil (useCardStack) y el carril de Projetos
+      data-cell=""
       data-tone={tone}
       data-pop={pop}
       style={{

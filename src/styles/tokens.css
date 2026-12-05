@@ -257,6 +257,36 @@
   --parallax-scroll: 40px;
   --parallax-pointer: 12px;
   --parallax-tilt: 18px; /* inclinación del móvil (solo móvil) */
+  /* Animaciones ligadas al scroll (Bento.module.css): recorrido de entrada de una viñeta */
+  --scroll-enter-y: 48px;
+  /* Etiquetas-sticker (bento.module.css): inicio, desfase entre etiquetas y duración del
+     "golpe", en % del tramo cover de su lista */
+  --sticker-start: 8%;
+  --sticker-stagger: 2.5%;
+  --sticker-span: 12%;
+  /* Hero: el nombre se encoge e inclina durante este primer tramo de scroll */
+  --hero-name-range: 70svh;
+  --hero-name-scale: 0.55;
+  --hero-name-fade: 0.15;
+  /* Carril horizontal de Projetos (escritorio): scroll vertical por viñeta, dónde se fija
+     el escenario y ancho de las viñetas (cqw = ancho del contenedor de la página) */
+  --rail-step: 60svh;
+  --rail-top: calc(var(--header-h) + var(--scroll-progress-h) + var(--space-4));
+  --rail-card-w: max(60cqw, 36rem);
+  --rail-featured-w: max(85cqw, 48rem);
+  /* Splats y goteos que crecen con el scroll: escala inicial y final */
+  --fx-grow-from: 0.7;
+  --fx-grow-to: 1.12;
+  --fx-drip-to: 1.25;
+  /* Barra de progreso bajo el header (ScrollProgress): alto de la franja y de la gota */
+  --scroll-progress-h: 14px;
+  --scroll-progress-tip: 24px;
+  /* Mazo apilado en móvil: dónde se detiene la primera carta (bajo header + barra), cuánto
+     asoma cada carta tapada y margen inferior de las cartas más altas que la pantalla */
+  --stack-top: calc(var(--header-h) + var(--scroll-progress-h) + var(--space-2));
+  --stack-peek: 14px;
+  --stack-bottom-gap: var(--space-4);
+  --shadow-stack: 0 -10px 18px -6px rgb(0 0 0 / 0.55);
   /* Papel rasgado: deben coincidir con STRIP / FRAY de components/fx/TornPaper/tear.js */
   --torn-strip: 18px;
   --torn-fray: 8px;

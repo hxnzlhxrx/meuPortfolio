@@ -56,6 +56,33 @@
   }
 }
 
+/* El goteo se alarga con el scroll mientras la viñeta entra (design_system.md §7):
+   segunda animación ligada a view(), sobre transform (la caída y el hover usan scale) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drip {
+      animation:
+        drip-fall 700ms var(--ease-out) backwards,
+        drip-stretch linear both;
+      animation-delay: calc(var(--i, 0) * 70ms + 300ms), 0s;
+      animation-duration: 700ms, auto;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes drip-stretch {
+  from {
+    transform: scaleY(var(--fx-grow-from));
+  }
+  to {
+    transform: scaleY(var(--fx-drip-to));
+  }
+}
+
 @media (forced-colors: active) {
   .drip {
     display: none;

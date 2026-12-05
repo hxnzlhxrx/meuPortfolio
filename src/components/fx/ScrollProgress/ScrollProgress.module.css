@@ -1,0 +1,104 @@
+/* Barra de progreso de tinta bajo el header (design_system.md §7). Oculta por defecto:
+   solo aparece donde el navegador puede ligarla al scroll. */
+.track {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  /* Franja vacía: tinta con trama de puntos papel y filete inferior, para que se lea
+     como un medidor aunque todavía no se haya pintado nada */
+  .track {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: var(--scroll-progress-h);
+    pointer-events: none;
+    background:
+      radial-gradient(
+          circle,
+          color-mix(in srgb, var(--color-paper) 22%, transparent) 1.2px,
+          transparent 1.7px
+        )
+        0 0 / 6px 6px,
+      var(--color-ink);
+    border-bottom: var(--stroke-s) solid var(--color-paper);
+    box-shadow: var(--shadow-header);
+  }
+
+  /* La pintura entra desplazándose (transform), no se estira: el trazo conserva su textura
+     y el compositor la mueve sin repintar el filtro SVG. Responde directamente al gesto del
+     usuario (no es movimiento autónomo), así que se mantiene con movimiento reducido. */
+  .fill {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    animation: scroll-progress linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+  }
+
+  /* Pintura: recortada en horizontal justo en el borde del relleno (el remate redondo y
+     la textura de la pincelada se salían por delante y dejaban la gota atrasada); en
+     vertical sí desborda, para que el trazo se vea irregular */
+  .paint {
+    position: absolute;
+    inset: 0;
+    overflow-x: clip;
+  }
+
+  /* Trama Ben-Day de tinta sobre la pintura roja */
+  .paint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-ink) 32%, transparent) 1.4px,
+        transparent 1.9px
+      )
+      0 0 / 6px 6px;
+  }
+}
+
+.brush {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Gota de spray en la punta: brillo arriba a la izquierda, contorno de tinta y sombra dura */
+.tip {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 1;
+  width: var(--scroll-progress-tip);
+  aspect-ratio: 1;
+  border: var(--stroke-m) solid var(--color-ink);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--pop-light) 0 16%,
+    var(--pop) 42%,
+    var(--pop-shade) 100%
+  );
+  box-shadow: var(--shadow-hard-s);
+  /* Centrada sobre la punta de la pintura */
+  transform: translate(50%, -50%);
+}
+
+/* Termina media gota antes del borde: al 100 % la gota se ve entera, no cortada por la
+   ventana (la pintura que queda debajo de la gota no se ve) */
+@keyframes scroll-progress {
+  to {
+    transform: translateX(calc(var(--scroll-progress-tip) / -2));
+  }
+}
+
+@media (forced-colors: active), print {
+  .track {
+    display: none;
+  }
+}

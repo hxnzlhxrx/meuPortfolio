@@ -160,3 +160,104 @@
     --tilt: 0deg;
   }
 }
+
+/* ---------- Móvil: mazo apilado ----------
+   Cada viñeta se queda pegada (sticky) bajo el header y la siguiente sube por encima de
+   ella; las tapadas asoman --stack-peek px cada una, así que el montón se apila al bajar y
+   se desapila al subir sin animar nada (es el propio scroll). El mazo vive dentro de su
+   sección: al terminar la sección, el montón sale entero y empieza el siguiente.
+   --stack-i (posición en la sección) y --cell-h (alto) los escribe BentoSection. Una
+   carta más alta que la pantalla se pega cuando ya se ve su borde inferior (top negativo),
+   para que nunca quede contenido oculto bajo la siguiente. Sin movimiento: lista normal. */
+@media (max-width: 37.4375em) and (prefers-reduced-motion: no-preference) {
+  .cell {
+    position: sticky;
+    top: min(
+      calc(var(--stack-top) + var(--stack-i, 0) * var(--stack-peek)),
+      calc(100svh - var(--cell-h, 0px) - var(--stack-bottom-gap))
+    );
+    /* La carta actual siempre encima de las anteriores: orden explícito por posición */
+    z-index: calc(var(--z-content) + var(--stack-i, 0));
+    /* Sombra hacia arriba: la carta que sube se lee encima de la anterior */
+    box-shadow: var(--shadow-stack);
+  }
+
+  /* El hover/foco de escritorio no puede alterar el orden del mazo: en táctil el :hover
+     queda "pegado" tras un toque y subía una carta tapada por encima de las siguientes,
+     escondiendo la carta que se está leyendo. Tampoco salta hacia arriba. */
+  .cell:hover,
+  .cell:focus-within {
+    z-index: calc(var(--z-content) + var(--stack-i, 0));
+    translate: none;
+  }
+
+  /* Excepción de accesibilidad (WCAG 2.4.11, foco no oculto): solo el foco de teclado
+     (:focus-visible, no un toque) trae al frente una carta tapada, p. ej. con Shift+Tab */
+  .cell:has(:focus-visible) {
+    z-index: calc(var(--z-content) + 100);
+  }
+
+  .cell[data-tone='ink'] {
+    box-shadow:
+      inset 0 0 0 var(--stroke-m) var(--color-paper),
+      var(--shadow-stack);
+  }
+}
+
+/* ---------- Entrada ligada al scroll (Chromium 115+, Safari 26+) ----------
+   Sustituye a la cascada `bento-stick`: la viñeta entra como una página de cómic a medida
+   que aparece en el viewport y se queda en su sitio al terminar. Se anima `transform`
+   (no rotate/translate/scale sueltos) para que se componga con el hover, que usa esas
+   propiedades. Sin soporte o con movimiento reducido queda la cascada de siempre. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cell {
+      animation: panel-in linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    /* Aquí la línea de tiempo es el scroll: pausarla congelaría la viñeta a medias */
+    .section[data-inview='false'] .cell {
+      animation-play-state: running;
+    }
+
+    /* Splats y goteos: la caída (1.ª animación) sigue esperando a la sección; el
+       crecimiento con el scroll (2.ª) nunca se pausa */
+    .section[data-inview='false'] [data-fx] {
+      animation-play-state: paused, running;
+    }
+  }
+
+  /* Móvil: la carta sube desde abajo, algo más pequeña e inclinada, y se asienta sobre el
+     mazo justo antes de pegarse arriba */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 37.4375em) {
+    .cell {
+      animation-name: card-rise;
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--scroll-enter-y)) rotate(-3deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0.4;
+    transform: translateY(var(--scroll-enter-y)) rotate(-2deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -176,3 +176,27 @@
   color: var(--color-paper);
   background: var(--color-ink);
 }
+
+/* ---------- Nombre que se despide con el scroll (design_system.md §7) ----------
+   Durante el primer tramo de scroll del documento (--hero-name-range) el nombre se encoge
+   hasta --hero-name-scale, se inclina, sube y se atenúa hasta --hero-name-fade, como un
+   cartel que se despega antes de que la viñeta se vaya. Línea de tiempo del documento
+   (no view()): en móvil la viñeta es sticky (mazo). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      transform-origin: 0 50%;
+      animation: hero-name-out linear both;
+      animation-duration: auto;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--hero-name-range);
+    }
+  }
+}
+
+@keyframes hero-name-out {
+  to {
+    opacity: var(--hero-name-fade);
+    transform: translateY(calc(-1 * var(--space-6))) rotate(-8deg) scale(var(--hero-name-scale));
+  }
+}

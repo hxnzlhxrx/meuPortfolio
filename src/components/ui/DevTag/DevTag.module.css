@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Developer tag </gishikoDev_> — el mismo componente de los otros proyectos (DovelaPortal
+   featured-glow.css v2 → DigitalConcierge devtag.css), portado a CSS Module con los mismos
+   valores. Firma compacta con halo espectral continuo, tema oscuro (el header es de tinta).
+   Excepción documentada (design_system.md §9): paleta espectral y animaciones propias de la
+   firma, compartidas entre proyectos; no usa los tokens del portafolio.
+   Ajustes de la adaptación:
+   - En pantallas muy estrechas se oculta la flecha para que la firma quepa junto a los
+     botones de idioma y menú.
+   - Ondas en píldora en vez de círculos: vistas por la franja de 24 px, los círculos se
+     leían como barras verticales rectas a cada lado del texto en hover (ver .ripples).
+   - Texto y anillo opacos en reposo (antes texto gris #cbd5e1 y anillo al 50 %): aquí la
+     firma es el título del sitio. El hover se distingue por trazo, ondas y brillo.
+   - Anillo y caja de las ondas en píldora exacta (radio = mitad del alto): el anillo
+     (radio 15.5 px en 33 px) tenía un tramo recto en cada costado y la caja (6 px en 24 px)
+     tenía los lados casi rectos. Ahora todo sigue la curva del trazo.
+   ========================================================================== */
+@property --dev-glow-spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.devtag,
+.devtag:visited {
+  --devtag-radius: 10px;
+  --devtag-glow-gap: 4px;
+  /* Altos del anillo y de la caja de las ondas: sus radios son la mitad (píldora exacta) */
+  --devtag-glow-h: 33px;
+  --devtag-ripples-h: 24px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: calc(100vw - 32px);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--devtag-radius);
+  appearance: none;
+  background: transparent;
+  /* Blanco pleno en reposo: en el portafolio la firma es el título del sitio */
+  color: #f8fafc;
+  box-shadow: none;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  transform-origin: center;
+  transition:
+    transform 580ms cubic-bezier(0.16, 1.56, 0.3, 1),
+    color 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Navegadores táctiles conservan :hover tras un toque ("sticky hover"): se neutraliza. */
+@media (hover: none), (pointer: coarse) {
+  .devtag:hover {
+    color: #f8fafc;
+  }
+  .devtag:hover .glow {
+    opacity: 1;
+  }
+}
+
+.devtag::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  right: -8px;
+  left: -8px;
+  height: 36px;
+  border-radius: calc(var(--devtag-radius) + var(--devtag-glow-gap) + 2px);
+  background: conic-gradient(
+    from var(--dev-glow-spin),
+    rgb(37 99 235 / 0.54),
+    rgb(6 182 212 / 0.5),
+    rgb(139 92 246 / 0.46),
+    rgb(217 70 239 / 0.42),
+    rgb(244 63 94 / 0.42),
+    rgb(245 158 11 / 0.48),
+    rgb(132 204 22 / 0.42),
+    rgb(16 185 129 / 0.5),
+    rgb(37 99 235 / 0.54)
+  );
+  opacity: 0.15;
+  filter: blur(10px);
+  transform: translateY(-50%);
+  animation: devtag-glow-spin 16s linear infinite;
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    filter 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ripples {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  height: var(--devtag-ripples-h);
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--devtag-ripples-h) / 2);
+  -webkit-clip-path: inset(0 round calc(var(--devtag-ripples-h) / 2));
+  clip-path: inset(0 round calc(var(--devtag-ripples-h) / 2));
+  contain: paint;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+/* Ondas en píldora, concéntricas con el anillo. Antes eran círculos (repeating-radial-gradient
+   de 88 px) vistos por una franja de 24 px: el último anillo, de radio ~65 px, se veía como
+   una barra vertical recta a cada lado. Cada pseudo-elemento dibuja dos contornos (border +
+   outline desplazado) con los cuatro colores originales; una píldora escalada sigue siendo
+   píldora, así que los costados siguen la curva del trazo. */
+.ripples::before,
+.ripples::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.2px solid rgb(96 165 250 / 0.74);
+  border-radius: inherit;
+  outline: 1.15px solid rgb(192 132 252 / 0.66);
+  outline-offset: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.3);
+  transform-origin: center;
+}
+.ripples::after {
+  border-color: rgb(52 211 153 / 0.62);
+  outline-color: rgb(251 191 36 / 0.58);
+}
+
+.devtag .logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  transition:
+    color 240ms ease,
+    filter 360ms ease,
+    letter-spacing 520ms cubic-bezier(0.16, 1.4, 0.3, 1);
+}
+.icon {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  transition:
+    transform 560ms cubic-bezier(0.16, 1.56, 0.3, 1),
+    color 240ms ease;
+}
+
+/* Radio + separación exterior mantienen las curvas concéntricas. border (transparente,
+   enmascarado) + padding (anillo visible) suman siempre --devtag-stroke-max: el borde
+   interior no se mueve y el anillo engrosa hacia afuera, lejos de las ondas recortadas. */
+.glow {
+  --devtag-stroke: 1.5px;
+  --devtag-stroke-max: 3px;
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: -5.5px;
+  left: -5.5px;
+  height: var(--devtag-glow-h);
+  overflow: hidden;
+  border: calc(var(--devtag-stroke-max) - var(--devtag-stroke)) solid transparent;
+  padding: var(--devtag-stroke);
+  /* Píldora exacta: los radios interiores (padding-box, content-box) quedan también en la
+     mitad de su alto, así el trazo sigue la curva en los dos costados con cualquier grosor */
+  border-radius: calc(var(--devtag-glow-h) / 2);
+  background: conic-gradient(
+    from var(--dev-glow-spin),
+    #2563eb 0deg,
+    #06b6d4 46deg,
+    #8b5cf6 92deg,
+    #d946ef 138deg,
+    #f43f5e 184deg,
+    #f59e0b 230deg,
+    #84cc16 274deg,
+    #10b981 318deg,
+    #2563eb 360deg
+  );
+  pointer-events: none;
+  /* Opaco: sin transparencia en reposo (título del sitio) */
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgb(59 130 246 / 0.3)) drop-shadow(0 0 8px rgb(139 92 246 / 0.12));
+  transform: translateY(-50%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0) padding-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0) padding-box;
+  mask-composite: exclude;
+  transition:
+    opacity 260ms ease,
+    padding 420ms cubic-bezier(0.42, 0, 0.58, 1),
+    border-width 420ms cubic-bezier(0.42, 0, 0.58, 1),
+    right 560ms cubic-bezier(0.16, 1.42, 0.3, 1),
+    left 560ms cubic-bezier(0.16, 1.42, 0.3, 1),
+    height 560ms cubic-bezier(0.16, 1.42, 0.3, 1),
+    border-radius 580ms cubic-bezier(0.16, 1.56, 0.3, 1),
+    filter 360ms ease;
+  animation: devtag-glow-spin 12s linear infinite;
+}
+
+/* Hover real (mouse/trackpad): trazo 1.5 → 3px + ondas concéntricas en bucle. */
+@media (hover: hover) and (pointer: fine) {
+  .devtag:hover {
+    color: #f8fafc;
+  }
+  .devtag:hover::before {
+    opacity: 0.23;
+    filter: blur(11px) saturate(1.1);
+    animation-duration: 8s;
+  }
+  .devtag:hover .glow {
+    --devtag-stroke: var(--devtag-stroke-max);
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgb(59 130 246 / 0.34)) drop-shadow(0 0 8px rgb(217 70 239 / 0.12));
+    animation-duration: 7s;
+  }
+  .devtag:hover .ripples::before,
+  .devtag:hover .ripples::after {
+    animation: devtag-ripple-hover 1.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+  /* La segunda pareja de ondas va medio ciclo por detrás */
+  .devtag:hover .ripples::after {
+    animation-delay: -0.9s;
+  }
+}
+
+/* Vitrina táctil (DevTag.tsx): mismo efecto al llegar al pie y al tocar; dos ciclos, nunca en bucle. */
+.devtag[data-showcase] {
+  color: #f8fafc;
+}
+.devtag[data-showcase]::before {
+  opacity: 0.23;
+  filter: blur(11px) saturate(1.1);
+  animation-duration: 8s;
+}
+.devtag[data-showcase] .glow {
+  --devtag-stroke: var(--devtag-stroke-max);
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgb(59 130 246 / 0.34)) drop-shadow(0 0 8px rgb(217 70 239 / 0.12));
+  animation-duration: 7s;
+}
+.devtag[data-showcase] .ripples::before,
+.devtag[data-showcase] .ripples::after {
+  animation: devtag-ripple-hover 1.8s cubic-bezier(0.45, 0, 0.2, 1) 2;
+}
+.devtag[data-showcase] .ripples::after {
+  animation-delay: -0.9s;
+}
+
+.devtag:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 7px;
+  color: #f8fafc;
+}
+.devtag:focus-visible::before {
+  opacity: 0.22;
+}
+.devtag:focus-visible .glow {
+  opacity: 1;
+}
+
+/* Pulsación: impacto de gota. */
+.devtag:active {
+  transform: translateY(1px) scale(0.975);
+  filter: hue-rotate(12deg) saturate(1.12);
+  transition:
+    color 55ms cubic-bezier(0.4, 0, 1, 1),
+    filter 55ms cubic-bezier(0.4, 0, 1, 1);
+}
+.devtag:active::before {
+  opacity: 0.24;
+  filter: blur(9px) saturate(1.14);
+}
+.devtag:active .ripples::before,
+.devtag:active .ripples::after {
+  opacity: 0.34;
+  transform: scale(0.55);
+}
+.devtag:active .glow {
+  right: -3px;
+  left: -3px;
+  height: 31px;
+  --devtag-stroke: 2px;
+  border-width: 0;
+  border-radius: 13px 15px 12px 14px / 14px 12px 15px 13px;
+  opacity: 1;
+  filter: hue-rotate(18deg) saturate(1.18) drop-shadow(0 0 6px rgb(139 92 246 / 0.32));
+  transition-duration: 55ms;
+  animation-duration: 1.6s;
+}
+.devtag:active .icon {
+  transform: translate(1px, -1px) rotate(2deg);
+}
+
+@keyframes devtag-glow-spin {
+  to {
+    --dev-glow-spin: 360deg;
+  }
+}
+@keyframes devtag-ripple-hover {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: blur(0);
+  }
+  30% {
+    opacity: 0.68;
+  }
+  72% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(0.3px);
+  }
+}
+
+@media (max-width: 420px) {
+  .devtag {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .icon {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .devtag,
+  .devtag::before,
+  .ripples::before,
+  .ripples::after,
+  .glow,
+  .icon {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .devtag:active {
+    transform: none;
+  }
+  .devtag:hover .ripples::before,
+  .devtag:hover .ripples::after,
+  .devtag[data-showcase] .ripples::before,
+  .devtag[data-showcase] .ripples::after {
+    opacity: 0.34;
+    transform: scale(0.8);
+  }
+}
+@media (forced-colors: active) {
+  .devtag {
+    color: LinkText;
+    outline-offset: 5px;
+  }
+  .devtag::before,
+  .glow {
+    display: none;
+  }
+}

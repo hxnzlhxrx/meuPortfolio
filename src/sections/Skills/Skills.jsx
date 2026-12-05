@@ -101,10 +101,10 @@ export function Skills() {
               />
             </div>
             <ul className={shared.tags}>
-              {group.items.map((item) => {
+              {group.items.map((item, n) => {
                 const label = typeof item === 'string' ? item : t(`skills.items.${item.key}`);
                 return (
-                  <li key={typeof item === 'string' ? item : item.key}>
+                  <li key={typeof item === 'string' ? item : item.key} style={{ '--n': n }}>
                     <Tag color={TAG_COLOR[group.tone]}>{label}</Tag>
                   </li>
                 );

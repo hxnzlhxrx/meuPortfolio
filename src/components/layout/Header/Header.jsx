@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ScrollProgress } from '@/components/fx/ScrollProgress/ScrollProgress.jsx';
+import { DevTag } from '@/components/ui/DevTag/DevTag.jsx';
 import { Icon } from '@/components/ui/Icon/Icon.jsx';
 import { useActiveSection } from '@/hooks/useActiveSection.js';
 import { LanguageSwitcher } from '../LanguageSwitcher/LanguageSwitcher.jsx';
@@ -11,7 +13,8 @@ const COMPACT_QUERY = '(max-width: 63.9375em)';
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
 /**
- * Cabecera fija tipo HUD: firma, navegación principal y botón de idioma.
+ * Cabecera fija tipo HUD: firma (`DevTag`, enlace al Linktree), navegación principal y botón
+ * de idioma. Para volver arriba está `BackToTop`.
  * - El enlace de la sección visible lleva `aria-current="location"`.
  * - < 1024 px la nav pasa a un panel desplegable: botón con `aria-expanded`, foco atrapado
  *   entre los botones del header y el panel, cierre con Esc, con el fondo o al elegir un
@@ -130,10 +133,11 @@ export function Header() {
   return (
     <>
       <header className={styles.header} data-menu={open ? 'open' : 'closed'}>
+        {/* Antes que el panel en el DOM: el menú móvil abierto se pinta encima de la pincelada */}
+        <ScrollProgress />
         <div className={`container ${styles.inner}`}>
-          <a href="#top" className={styles.brand} aria-label={t('a11y.home')}>
-            gishiko<span>Dev</span>
-          </a>
+          {/* Firma: el DevTag de todos los proyectos (abre el Linktree en una pestaña nueva) */}
+          <DevTag className={styles.brand} />
 
           <div className={styles.panel} id={panelId} ref={panelRef}>
             <nav className={styles.nav} aria-label={t('a11y.mainNav')}>

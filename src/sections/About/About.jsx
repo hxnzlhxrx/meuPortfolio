@@ -60,7 +60,7 @@ export function About() {
             />
             <ul className={shared.tags} aria-labelledby="sobre-idiomas">
               {spokenLanguages.map(({ code, level }, i) => (
-                <li key={code}>
+                <li key={code} style={{ '--n': i }}>
                   <Tag color="accent" tilt={i % 2 === 0 ? -2 : 2}>
                     {t(`language.${code}`)} · {t(`about.levels.${level}`)}
                   </Tag>

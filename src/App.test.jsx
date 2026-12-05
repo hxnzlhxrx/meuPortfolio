@@ -80,7 +80,8 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
 
   it('ADR-0005 enm. 1: cada viñeta tiene una escena con al menos un plano de parallax', () => {
     const { container } = render(<App />);
-    const cells = container.querySelectorAll('main > section > [data-tone]');
+    // [data-cell]: las viñetas de Projetos van dentro de los envoltorios del carril horizontal
+    const cells = container.querySelectorAll('main > section [data-cell]');
     // 4 grupos de habilidades + 6 proyectos + Contacto en 2 viñetas (CTA + canales)
     expect(cells.length).toBe(17);
     for (const cell of cells) {

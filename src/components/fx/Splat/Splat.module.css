@@ -69,6 +69,34 @@
   }
 }
 
+/* Crece con el scroll mientras la viñeta cruza la pantalla (design_system.md §7): segunda
+   animación, ligada a view(), sobre transform (el impacto usa scale). Mismos splats que
+   antes: no cambia el límite de 3 por página ni de 1 por viñeta. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .splat {
+      animation:
+        splat-in var(--motion-slow) var(--ease-pop) backwards,
+        splat-grow linear both;
+      animation-delay: calc(var(--i, 0) * 70ms + 400ms), 0s;
+      animation-duration: var(--motion-slow), auto;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        cover 0% cover 60%;
+    }
+  }
+}
+
+@keyframes splat-grow {
+  from {
+    transform: scale(var(--fx-grow-from));
+  }
+  to {
+    transform: scale(var(--fx-grow-to));
+  }
+}
+
 @media (forced-colors: active) {
   .splat {
     display: none;
