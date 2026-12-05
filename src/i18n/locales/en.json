@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Hansel Hernandez — Product Engineer",
-    "description": "Portfolio of Hansel Hernandez, Product Engineer: full stack and cross-platform mobile (Android/iOS) developer with React Native and Flutter/Rust, UX/UI designer and data analyst."
+    "title": "Hansel Hernandez — Full Stack & Mobile Developer",
+    "description": "Portfolio of Hansel Hernandez, full stack and cross-platform mobile (Android/iOS) developer with React Native and Flutter/Rust, UX/UI designer and data analyst."
   },
   "a11y": {
     "skipLink": "Skip to content",
@@ -28,7 +28,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "tagline": "Product Engineer · Full Stack & Cross-Platform Mobile Developer (Android/iOS) · UX/UI Designer · Data Analyst",
+    "tagline": "Full Stack & Cross-Platform Mobile Developer (Android/iOS) · UX/UI Designer · Data Analyst",
     "ctaProjects": "See projects",
     "ctaContact": "Get in touch",
     "photoAlt": "Profile photo of Hansel Hernandez ({{current}} of {{total}})",

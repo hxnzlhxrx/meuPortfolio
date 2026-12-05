@@ -43,7 +43,7 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
 
     expect(screen.getByText("Hi, I'm")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Hansel Hernandez — Product Engineer');
+    expect(document.title).toBe('Hansel Hernandez — Full Stack & Mobile Developer');
 
     const globe = screen.getByRole('button', { name: 'EN — Language: English' });
     await user.click(globe);

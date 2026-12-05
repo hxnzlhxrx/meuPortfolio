@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Hansel Hernandez — Ingénieur Produit",
-    "description": "Portfolio de Hansel Hernandez, Ingénieur Produit : développeur full stack et mobile multiplateforme (Android/iOS) avec React Native et Flutter/Rust, designer UX/UI et analyste de données."
+    "title": "Hansel Hernandez — Développeur Full Stack & Mobile",
+    "description": "Portfolio de Hansel Hernandez, développeur full stack et mobile multiplateforme (Android/iOS) avec React Native et Flutter/Rust, designer UX/UI et analyste de données."
   },
   "a11y": {
     "skipLink": "Aller au contenu",
@@ -28,7 +28,7 @@
   },
   "hero": {
     "greeting": "Salut, moi c'est",
-    "tagline": "Ingénieur Produit · Développeur Full Stack & Mobile Multiplateforme (Android/iOS) · Designer UX/UI · Analyste de Données",
+    "tagline": "Développeur Full Stack & Mobile Multiplateforme (Android/iOS) · Designer UX/UI · Analyste de Données",
     "ctaProjects": "Voir les projets",
     "ctaContact": "Me contacter",
     "photoAlt": "Photo de profil de Hansel Hernandez ({{current}} sur {{total}})",
