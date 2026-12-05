@@ -268,12 +268,6 @@
   --hero-name-range: 70svh;
   --hero-name-scale: 0.55;
   --hero-name-fade: 0.15;
-  /* Carril horizontal de Projetos (escritorio): scroll vertical por viñeta, dónde se fija
-     el escenario y ancho de las viñetas (cqw = ancho del contenedor de la página) */
-  --rail-step: 60svh;
-  --rail-top: calc(var(--header-h) + var(--scroll-progress-h) + var(--space-4));
-  --rail-card-w: max(60cqw, 36rem);
-  --rail-featured-w: max(85cqw, 48rem);
   /* Splats y goteos que crecen con el scroll: escala inicial y final */
   --fx-grow-from: 0.7;
   --fx-grow-to: 1.12;

@@ -45,7 +45,7 @@ export function BentoCell({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       className={[styles.cell, 'fx-grain', className].filter(Boolean).join(' ')}
-      // Marca de viñeta: la usan el mazo móvil (useCardStack) y el carril de Projetos
+      // Marca de viñeta: la usa el mazo móvil (useCardStack)
       data-cell=""
       data-tone={tone}
       data-pop={pop}
