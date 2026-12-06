@@ -22,7 +22,7 @@ projects.items.<id>.shots.<n> (alt de cada captura) · projects.items.dovela.hig
 projects.{links.*,shotsLabel,highlights}  ✅ (EN/ES/FR 🟡)
 education.items.{frontend,reactNative,uxui,android,fullstack,electronics,engineering}  ✅ (EN/ES/FR 🟡)
 contact.intro / contact.channels.{phone,email,linkedin,github,behance}  ✅ (EN/ES/FR 🟡)
-footer.rights / footer.quote                                    ✅ (EN/ES/FR 🟡)
+footer.copyright…contactTitle / footer.quote                                   ✅ (EN/ES/FR 🟡)
 ```
 
 El nombre "Hansel Hernandez" no se traduce: se pasa directamente al `GraffitiTitle` del Hero.
@@ -125,3 +125,17 @@ Indicado por el autor: las tecnologías ya están detalladas en el sitio, así q
 ## Actualización 2026-12-06 — Título profesional: Mobile Multiplataforma (Android/iOS)
 
 Indicado por el autor: `hero.tagline` y el JSON-LD `jobTitle` pasan a **"Desenvolvedor Full Stack & Mobile Multiplataforma (Android/iOS)"** (ES "Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS)", EN "Full Stack & Cross-Platform Mobile Developer (Android/iOS)", FR "Développeur Full Stack & Mobile Multiplateforme (Android/iOS)"). Añade "multiplataforma", "Android" e "iOS" como palabras clave del título. `meta.title` sigue en "Desenvolvedor Full Stack & Mobile".
+
+## Actualización 2026-12-06 — Footer con firma personal
+
+Pedido del autor: el pie no tenía personalidad ni los elementos propios de un sitio personal. Nuevo contenido (PT/ES/EN/FR):
+
+- **Firma**: nombre en letras de grafiti (`GraffitiTitle`, lima sobre tinta), título profesional (`hero.tagline`) y pastilla `footer.available` ("Disponível para novas oportunidades") con punto que late (quieto con movimiento reducido). Debajo, la frase en spray `footer.quote`.
+- **Columnas**: `footer.navTitle` (las 5 secciones de `NAV_ITEMS`; en móvil en dos columnas) y `footer.contactTitle` (email, LinkedIn, GitHub, Behance; el teléfono queda en la sección Contacto).
+- **Barra final**: `footer.copyright` ("© {{year}} Hansel Hernandez…", año actual), `footer.madeWith` ("Feito com React e Vite"), `footer.updated` + fecha de compilación (`__BUILD_DATE__`, inyectada por Vite en `vite.config.js`, en `<time>`), y `footer.by` + DevTag.
+- Sin "volver arriba" en el pie: ya lo da el `BackToTop` flotante (aparecían dos flechas juntas).
+- Sustituye a `footer.rights` + "gishikoDev".
+
+## Actualización 2026-12-06 — FAB de contacto
+
+`fab.contact`: PT "Fale comigo", ES "Hablemos", EN "Let's talk", FR "Parlons-en". Es la etiqueta y el nombre accesible del FAB que lleva a Contacto (ver `docs/design_system.md`).

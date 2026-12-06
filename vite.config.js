@@ -8,6 +8,8 @@ export default defineConfig({
   // GitHub Pages en el repo actual: VITE_BASE=/meuPortfolio/ npm run build
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
+  // Fecha de compilación: el pie la muestra como "última actualización" del sitio
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

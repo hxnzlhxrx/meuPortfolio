@@ -23,7 +23,15 @@
   transition:
     opacity var(--motion-base) var(--ease-out),
     translate var(--motion-base) var(--ease-out),
+    bottom var(--motion-spring) var(--ease-spring),
     color var(--motion-fast) var(--ease-out);
+}
+
+/* Con el FAB de contacto visible, sube y queda encima de él (FAB principal, este secundario) */
+:global(body:has([data-contact-fab][data-visible='true'])) .button {
+  bottom: calc(
+    var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--fab-size) + var(--space-3)
+  );
 }
 
 /* Escritorio: algo más grande y más separado del borde */
@@ -33,6 +41,10 @@
     bottom: var(--space-6);
     width: 56px;
     height: 56px;
+  }
+
+  :global(body:has([data-contact-fab][data-visible='true'])) .button {
+    bottom: calc(var(--space-6) + var(--fab-size) + var(--space-3));
   }
 }
 

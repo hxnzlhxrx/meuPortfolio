@@ -211,5 +211,14 @@ Reglas: CSS Module por componente, semántica nativa, sin `div` clicables, props
 
 **Excepción: DevTag (2026-12-05).** La firma del header es `components/ui/DevTag`, el mismo componente `</gishikoDev_>` de los otros proyectos del autor (DovelaPortal → DigitalConcierge), portado con sus valores originales: halo espectral (conic-gradient), `blur`, radios redondeados y animaciones propias (giro del halo, ondas, grosor del trazo). Es identidad compartida entre proyectos, por eso no usa los tokens del portafolio ni sigue las reglas de esta sección. Enlaza al Linktree en una pestaña nueva; para volver arriba está `BackToTop`. En esta versión va sin flecha de enlace externo y sin ©: solo `</gishikoDev_>`.
 
+**FAB de contacto (2026-12-06).** `components/ui/ContactFab`: botón flotante MD3 Expressive que lleva a `#contato`, con el mismo cristal de tinta del nav, la tarjeta de idiomas y `BackToTop` (`--glass-ink`, `--glass-blur`, `--glass-edge`). Se descartaron un vidrio esmerilado sin borde ni filete y un vidrio "glossy" imitado: el primero, por contraste y por el coste del blur sobre el mazo móvil; el segundo, por verse retro. Tamaño algo mayor de lo habitual: `--fab-size` 64 px en móvil y 80 px en escritorio, con `--fab-radius` 20/24 px. Icono `message` en lima y etiqueta `fab.contact` ("Fale comigo"). Comportamiento:
+
+- Aparece al pasar el 60 % del hero.
+- Se pliega a solo el icono al bajar y se despliega al subir (umbral de 8 px). Con hover o foco también se despliega.
+- Se oculta con la sección de contacto o el footer en pantalla, y con el menú móvil abierto.
+- `BackToTop` sube encima de él cuando está visible (`body:has(...)`).
+
+Movimiento: resorte elástico `--ease-spring` (`linear()` muestreado, amortiguación 0.42, ~23 % de sobrepaso, `--motion-spring` 700 ms; sin `linear()` usa `--ease-pop`). La forma del cristal (`::before`) cambia con el resorte: gota orgánica sin puntas al pasar el puntero y "aplastado" al pulsar. Sin bucle infinito de forma, para no repintar el blur en cada cuadro. Con movimiento reducido no hay escala, rebote ni cambio de forma.
+
 ✅ Fondos papel o tinta · Rojo solo en elementos con intención · Esquinas rectas y cortes en punta · Tramas Ben-Day/halftone en el tono de tinta · Contorno de tinta en todo lo interactivo.
 🚫 Fondos de color · Más de un color de acento · Radios redondeados · Degradados suaves, glassmorphism, `blur` · Texto Bungee por debajo de 18 px · Emojis como íconos · Rotar párrafos.

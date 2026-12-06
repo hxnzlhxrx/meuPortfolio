@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer/Footer.jsx';
 import { Header } from '@/components/layout/Header/Header.jsx';
 import { SkipLink } from '@/components/layout/SkipLink/SkipLink.jsx';
 import { BackToTop } from '@/components/ui/BackToTop/BackToTop.jsx';
+import { ContactFab } from '@/components/ui/ContactFab/ContactFab.jsx';
 import { About } from '@/sections/About/About.jsx';
 import { Contact } from '@/sections/Contact/Contact.jsx';
 import { Education } from '@/sections/Education/Education.jsx';
@@ -58,6 +59,7 @@ export default function App() {
         <Contact />
       </BentoBoard>
       <Footer />
+      <ContactFab href="#contato" />
       <BackToTop focusTarget="#conteudo" />
     </>
   );

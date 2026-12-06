@@ -16,7 +16,8 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser },
+      // __BUILD_DATE__: constante que inyecta Vite (vite.config.js → define)
+      globals: { ...globals.browser, __BUILD_DATE__: 'readonly' },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {

@@ -214,7 +214,13 @@
     "copyFailed": "Couldn't copy: {{email}}"
   },
   "footer": {
-    "rights": "© 2026 Hansel Hernandez — by",
+    "copyright": "© {{year}} Hansel Hernandez. All rights reserved.",
+    "madeWith": "Built with React & Vite",
+    "updated": "Updated",
+    "by": "Designed & coded by",
+    "available": "Open to new opportunities",
+    "navTitle": "Navigation",
+    "contactTitle": "Contact",
     "quote": "The future is coded today.",
     "quoteHint": "change color"
   },
@@ -223,5 +229,8 @@
     "body": "An error stopped the page from loading. Reload to try again.",
     "reload": "Reload page",
     "contact": "Send an email"
+  },
+  "fab": {
+    "contact": "Let's talk"
   }
 }

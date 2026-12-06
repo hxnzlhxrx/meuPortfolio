@@ -214,7 +214,13 @@
     "copyFailed": "No se pudo copiar: {{email}}"
   },
   "footer": {
-    "rights": "© 2026 Hansel Hernandez — por",
+    "copyright": "© {{year}} Hansel Hernandez. Todos los derechos reservados.",
+    "madeWith": "Hecho con React y Vite",
+    "updated": "Actualizado en",
+    "by": "Diseño y código por",
+    "available": "Disponible para nuevas oportunidades",
+    "navTitle": "Navegación",
+    "contactTitle": "Contacto",
     "quote": "El futuro se programa hoy.",
     "quoteHint": "cambiar color"
   },
@@ -223,5 +229,8 @@
     "body": "Un error impidió cargar la página. Recárgala para intentarlo de nuevo.",
     "reload": "Recargar página",
     "contact": "Escribir un email"
+  },
+  "fab": {
+    "contact": "Hablemos"
   }
 }

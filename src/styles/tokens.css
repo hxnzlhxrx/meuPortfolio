@@ -233,6 +233,9 @@
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-snap: steps(3, end);
   --ease-spray: cubic-bezier(0.65, 0, 0.35, 1); /* ease-in-out: rampa del spray */
+  /* Resorte (MD3 Expressive): rebote elástico con ~23 % de sobrepaso. Sin linear(): ease-pop */
+  --ease-spring: var(--ease-pop);
+  --motion-spring: 700ms;
 
   /* ---------- 7. Capas ---------- */
   --z-base: 0;
@@ -291,5 +294,57 @@
 @media (max-width: 37.4375em) {
   :root {
     --header-h: 3.5rem;
+  }
+}
+
+/* Resorte muestreado (amortiguación 0.42): solo donde linear() existe */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.048,
+      0.171,
+      0.341,
+      0.531,
+      0.718,
+      0.886,
+      1.025,
+      1.128,
+      1.195,
+      1.228,
+      1.232,
+      1.214,
+      1.181,
+      1.139,
+      1.095,
+      1.052,
+      1.015,
+      0.985,
+      0.964,
+      0.951,
+      0.946,
+      0.947,
+      0.952,
+      0.961,
+      0.971,
+      0.981,
+      0.991,
+      0.999,
+      1.005,
+      1
+    );
+  }
+}
+
+/* FAB de contacto (MD3 Expressive, algo sobredimensionado): 64 px en móvil, 80 px en escritorio */
+:root {
+  --fab-size: 64px;
+  --fab-radius: 20px;
+}
+
+@media (min-width: 64em) {
+  :root {
+    --fab-size: 80px;
+    --fab-radius: 24px;
   }
 }
