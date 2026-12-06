@@ -185,8 +185,7 @@
     min-height: min(
       calc(var(--prev-h, 0px) - var(--stack-peek)),
       calc(
-        100svh - var(--stack-top) - var(--stack-i, 0) * var(--stack-peek) -
-          var(--stack-bottom-gap)
+        100svh - var(--stack-top) - var(--stack-i, 0) * var(--stack-peek) - var(--stack-bottom-gap)
       )
     );
     /* La carta actual siempre encima de las anteriores: orden explícito por posición */

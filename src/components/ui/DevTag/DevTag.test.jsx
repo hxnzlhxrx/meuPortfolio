@@ -11,9 +11,9 @@ describe('DevTag', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'me noopener noreferrer');
     expect(link.getAttribute('aria-label')).not.toContain('a11y.');
-    expect(link).toHaveTextContent('</gishikoDev_>')
+    expect(link).toHaveTextContent('</gishikoDev_>');
     expect(link).not.toHaveTextContent('©');
-    expect(link.querySelector('svg')).toBeNull();;
+    expect(link.querySelector('svg')).toBeNull();
   });
 
   it('halo y ondas son decorativos', () => {
