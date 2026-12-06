@@ -166,7 +166,8 @@
    ella; las tapadas asoman --stack-peek px cada una, así que el montón se apila al bajar y
    se desapila al subir sin animar nada (es el propio scroll). El mazo vive dentro de su
    sección: al terminar la sección, el montón sale entero y empieza el siguiente.
-   --stack-i (posición en la sección) y --cell-h (alto) los escribe BentoSection. Una
+   --stack-i (posición en la sección), --cell-h (alto) y --prev-h (alto de la anterior) los
+   escribe BentoSection (useCardStack). Una
    carta más alta que la pantalla se pega cuando ya se ve su borde inferior (top negativo),
    para que nunca quede contenido oculto bajo la siguiente. Sin movimiento: lista normal. */
 @media (max-width: 37.4375em) and (prefers-reduced-motion: no-preference) {
@@ -175,6 +176,18 @@
     top: min(
       calc(var(--stack-top) + var(--stack-i, 0) * var(--stack-peek)),
       calc(100svh - var(--cell-h, 0px) - var(--stack-bottom-gap))
+    );
+    /* Alto mínimo para tapar la carta anterior hasta su borde inferior. Sin él, una carta
+       baja (p. ej. un proyecto sin capturas) que sigue a una más alta que la pantalla se
+       pegaba arriba y dejaba ver debajo el final de la anterior: el mazo se veía encimado.
+       Anterior alta (pegada por abajo): llega hasta el pie de la pantalla. Anterior baja:
+       su alto menos lo que asoma. --prev-h lo escribe useCardStack. */
+    min-height: min(
+      calc(var(--prev-h, 0px) - var(--stack-peek)),
+      calc(
+        100svh - var(--stack-top) - var(--stack-i, 0) * var(--stack-peek) -
+          var(--stack-bottom-gap)
+      )
     );
     /* La carta actual siempre encima de las anteriores: orden explícito por posición */
     z-index: calc(var(--z-content) + var(--stack-i, 0));

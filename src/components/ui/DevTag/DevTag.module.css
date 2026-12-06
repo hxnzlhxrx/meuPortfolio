@@ -5,8 +5,7 @@
    Excepción documentada (design_system.md §9): paleta espectral y animaciones propias de la
    firma, compartidas entre proyectos; no usa los tokens del portafolio.
    Ajustes de la adaptación:
-   - En pantallas muy estrechas se oculta la flecha para que la firma quepa junto a los
-     botones de idioma y menú.
+   - Sin flecha de enlace ni ©: en el portafolio la firma va sola.
    - Ondas: los círculos concéntricos originales (repeating-radial-gradient de 88 px),
      vistos a través de la franja en píldora de 24 px (ver .ripples).
    - Texto y anillo opacos en reposo (antes texto gris #cbd5e1 y anillo al 50 %): aquí la
@@ -158,16 +157,6 @@
     filter 360ms ease,
     letter-spacing 520ms cubic-bezier(0.16, 1.4, 0.3, 1);
 }
-.icon {
-  position: relative;
-  z-index: 2;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  transition:
-    transform 560ms cubic-bezier(0.16, 1.56, 0.3, 1),
-    color 240ms ease;
-}
 
 /* Radio + separación exterior mantienen las curvas concéntricas. border (transparente,
    enmascarado) + padding (anillo visible) suman siempre --devtag-stroke-max: el borde
@@ -304,9 +293,6 @@
   transition-duration: 55ms;
   animation-duration: 1.6s;
 }
-.devtag:active .icon {
-  transform: translate(1px, -1px) rotate(2deg);
-}
 
 @keyframes devtag-glow-spin {
   to {
@@ -337,17 +323,11 @@
     padding-inline: 9px;
   }
 }
-@media (max-width: 380px) {
-  .icon {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .devtag,
   .devtag::before,
   .ripples::before,
-  .glow,
-  .icon {
+  .glow {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }

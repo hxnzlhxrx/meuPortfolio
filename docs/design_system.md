@@ -209,7 +209,7 @@ Reglas: CSS Module por componente, semántica nativa, sin `div` clicables, props
 
 ## 9. Uso / no uso
 
-**Excepción: DevTag (2026-12-05).** La firma del header es `components/ui/DevTag`, el mismo componente `</gishikoDev_>` de los otros proyectos del autor (DovelaPortal → DigitalConcierge), portado con sus valores originales: halo espectral (conic-gradient), `blur`, radios redondeados y animaciones propias (giro del halo, ondas, grosor del trazo). Es identidad compartida entre proyectos, por eso no usa los tokens del portafolio ni sigue las reglas de esta sección. Enlaza al Linktree en una pestaña nueva; para volver arriba está `BackToTop`.
+**Excepción: DevTag (2026-12-05).** La firma del header es `components/ui/DevTag`, el mismo componente `</gishikoDev_>` de los otros proyectos del autor (DovelaPortal → DigitalConcierge), portado con sus valores originales: halo espectral (conic-gradient), `blur`, radios redondeados y animaciones propias (giro del halo, ondas, grosor del trazo). Es identidad compartida entre proyectos, por eso no usa los tokens del portafolio ni sigue las reglas de esta sección. Enlaza al Linktree en una pestaña nueva; para volver arriba está `BackToTop`. En esta versión va sin flecha de enlace externo y sin ©: solo `</gishikoDev_>`.
 
 ✅ Fondos papel o tinta · Rojo solo en elementos con intención · Esquinas rectas y cortes en punta · Tramas Ben-Day/halftone en el tono de tinta · Contorno de tinta en todo lo interactivo.
 🚫 Fondos de color · Más de un color de acento · Radios redondeados · Degradados suaves, glassmorphism, `blur` · Texto Bungee por debajo de 18 px · Emojis como íconos · Rotar párrafos.

@@ -148,21 +148,7 @@ export function DevTag({ className }) {
     >
       <span className={styles.glow} aria-hidden="true" />
       <span className={styles.ripples} aria-hidden="true" />
-      <span className={styles.logo}>&lt;/gishikoDev_&gt; &copy;</span>
-      <svg
-        className={styles.icon}
-        viewBox="0 0 20 20"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M7 5h8v8" />
-        <path d="m15 5-9 9" />
-      </svg>
+      <span className={styles.logo}>&lt;/gishikoDev_&gt;</span>
     </a>
   );
 }
