@@ -117,3 +117,7 @@ Reescritura de las tarjetas profesionales en los 4 idiomas para que un reclutado
 ## Actualización 2026-12-06 — Título profesional con tecnologías
 
 Aprobado por el autor como prueba: `hero.tagline` pasa de los tres roles ("Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS) · Diseñador UX/UI · Analista de Datos") a **"Desarrollador Full Stack & Mobile (React · React Native · Kotlin)"** (y equivalentes en PT/EN/FR), con las tecnologías más buscadas al principio. UX/UI y datos siguen en Sobre mí, Habilidades y `meta.description`. También el JSON-LD `jobTitle`. `meta.title` no cambia (ya era "Desarrollador Full Stack & Mobile"). Para volver atrás basta con restaurar `hero.tagline` y `jobTitle`.
+
+## Actualización 2026-12-06 — Título profesional sin tecnologías
+
+Indicado por el autor: las tecnologías ya están detalladas en el sitio, así que `hero.tagline` y el JSON-LD `jobTitle` quedan en **"Desenvolvedor Full Stack & Mobile"** (ES "Desarrollador Full Stack & Mobile", EN "Full Stack & Mobile Developer", FR "Développeur Full Stack & Mobile"), igual que `meta.title`. Sustituye a la versión con "(React · React Native · Kotlin)".

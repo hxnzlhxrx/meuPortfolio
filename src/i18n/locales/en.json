@@ -28,7 +28,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "tagline": "Full Stack & Mobile Developer (React · React Native · Kotlin)",
+    "tagline": "Full Stack & Mobile Developer",
     "ctaProjects": "See projects",
     "ctaContact": "Get in touch",
     "photoAlt": "Profile photo of Hansel Hernandez ({{current}} of {{total}})",
