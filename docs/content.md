@@ -121,3 +121,7 @@ Aprobado por el autor como prueba: `hero.tagline` pasa de los tres roles ("Desar
 ## Actualización 2026-12-06 — Título profesional sin tecnologías
 
 Indicado por el autor: las tecnologías ya están detalladas en el sitio, así que `hero.tagline` y el JSON-LD `jobTitle` quedan en **"Desenvolvedor Full Stack & Mobile"** (ES "Desarrollador Full Stack & Mobile", EN "Full Stack & Mobile Developer", FR "Développeur Full Stack & Mobile"), igual que `meta.title`. Sustituye a la versión con "(React · React Native · Kotlin)".
+
+## Actualización 2026-12-06 — Título profesional: Mobile Multiplataforma (Android/iOS)
+
+Indicado por el autor: `hero.tagline` y el JSON-LD `jobTitle` pasan a **"Desenvolvedor Full Stack & Mobile Multiplataforma (Android/iOS)"** (ES "Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS)", EN "Full Stack & Cross-Platform Mobile Developer (Android/iOS)", FR "Développeur Full Stack & Mobile Multiplateforme (Android/iOS)"). Añade "multiplataforma", "Android" e "iOS" como palabras clave del título. `meta.title` sigue en "Desenvolvedor Full Stack & Mobile".
