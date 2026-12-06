@@ -340,6 +340,13 @@
 :root {
   --fab-size: 64px;
   --fab-radius: 20px;
+  /* Pulsación: el cristal se hunde y redondea un poco más las esquinas (sigue cuadrado); al
+     soltar vuelve con un resorte más largo que el general para que se lea el rebote */
+  --fab-press-in: 200ms;
+  --fab-release: 900ms;
+  --fab-hover-scale: 1.05;
+  --fab-press-scale: 0.86;
+  --fab-press-radius: calc(var(--fab-radius) + 10px);
 }
 
 @media (min-width: 64em) {

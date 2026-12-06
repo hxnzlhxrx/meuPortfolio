@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon/Icon.jsx';
 import styles from './ContactFab.module.css';
@@ -7,13 +7,21 @@ import styles from './ContactFab.module.css';
 const DIRECTION_THRESHOLD = 8;
 
 /**
+ * Tiempo mínimo (ms) que el FAB se queda "pulsado" aunque el toque sea instantáneo, para que
+ * el hundimiento llegue a verse antes del rebote. Algo más que --fab-press-in (200 ms).
+ */
+const MIN_PRESS_MS = 240;
+
+/**
  * FAB de contacto (MD3 Expressive): extendido con icono + "Fale comigo", lleva a la sección
  * de contacto. Mismo cristal de tinta que el nav, la tarjeta de idiomas y el BackToTop.
  * - Aparece al dejar atrás el hero (que ya tiene su propio botón de contacto).
  * - Al bajar se pliega a solo el icono; al subir (o con hover/foco) vuelve a extenderse.
  * - Se oculta cuando la sección de contacto o el footer están en pantalla.
- * - Entrada, pliegue y cambio de forma con resorte elástico; forma sin puntas que se vuelve
- *   orgánica al pasar el puntero y se aplasta al pulsar. Con movimiento reducido, sin rebote.
+ * - Entrada, pliegue y cambio de forma con resorte elástico. Siempre cuadrado-redondeado:
+ *   crece un poco al pasar el puntero y al pulsar se hunde y redondea más las esquinas; el
+ *   estado pulsado dura al menos MIN_PRESS_MS y al soltar vuelve con un resorte largo.
+ *   Con movimiento reducido, sin rebote ni cambio de forma.
  *
  * @param {object} props
  * @param {string} [props.href='#contato'] Ancla de la sección de contacto.
@@ -71,6 +79,32 @@ export function ContactFab({ href = '#contato' }) {
     return () => observer.disconnect();
   }, [href]);
 
+  // Estado pulsado con duración mínima: un toque rápido no corta la animación de hundirse
+  const [pressed, setPressed] = useState(false);
+  const pressStart = useRef(null);
+  const releaseTimer = useRef(0);
+
+  useEffect(() => () => clearTimeout(releaseTimer.current), []);
+
+  const press = () => {
+    clearTimeout(releaseTimer.current);
+    pressStart.current = performance.now();
+    setPressed(true);
+  };
+
+  const release = () => {
+    if (pressStart.current === null) return;
+    const remaining = MIN_PRESS_MS - (performance.now() - pressStart.current);
+    pressStart.current = null;
+    clearTimeout(releaseTimer.current);
+    releaseTimer.current = setTimeout(() => setPressed(false), Math.max(0, remaining));
+  };
+
+  const onKeyDown = (event) => {
+    // Solo Enter: en un enlace el espacio desplaza la página, no lo activa
+    if (event.key === 'Enter' && !event.repeat) press();
+  };
+
   const visible = pastHero && !nearContact;
 
   return (
@@ -80,8 +114,16 @@ export function ContactFab({ href = '#contato' }) {
       data-contact-fab=""
       data-visible={visible}
       data-expanded={expanded}
+      data-pressed={pressed}
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
+      onPointerDown={press}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      onKeyDown={onKeyDown}
+      onKeyUp={release}
+      onBlur={release}
     >
       <Icon name="message" size={28} className={styles.icon} strokeWidth={2.5} />
       <span className={styles.label}>

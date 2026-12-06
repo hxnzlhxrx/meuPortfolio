@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
 import { ContactFab } from './ContactFab.jsx';
@@ -99,6 +99,32 @@ describe('ContactFab', () => {
     expect(getFab()).toHaveAttribute('data-visible', 'false');
     intersect(footer, false);
     expect(getFab()).toHaveAttribute('data-visible', 'true');
+  });
+
+  it('un toque rápido mantiene el estado pulsado un mínimo antes de soltar', () => {
+    vi.useFakeTimers();
+    try {
+      render(<ContactFab />);
+      scrollTo(1000);
+      const fab = getFab();
+      expect(fab).toHaveAttribute('data-pressed', 'false');
+
+      fireEvent.pointerDown(fab);
+      expect(fab).toHaveAttribute('data-pressed', 'true');
+      fireEvent.pointerUp(fab); // soltar al instante: sigue pulsado
+      expect(fab).toHaveAttribute('data-pressed', 'true');
+
+      act(() => vi.advanceTimersByTime(300));
+      expect(fab).toHaveAttribute('data-pressed', 'false');
+
+      fireEvent.keyDown(fab, { key: 'Enter' });
+      expect(fab).toHaveAttribute('data-pressed', 'true');
+      fireEvent.keyUp(fab, { key: 'Enter' });
+      act(() => vi.advanceTimersByTime(300));
+      expect(fab).toHaveAttribute('data-pressed', 'false');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('etiqueta traducida en los 4 idiomas', async () => {

@@ -61,9 +61,10 @@
   border: var(--stroke-s) solid var(--glass-edge);
   border-radius: var(--fab-radius);
   box-shadow: var(--shadow-header);
+  /* Transición de vuelta (soltar, salir del hover): resorte largo con sobrepaso */
   transition:
-    border-radius var(--motion-spring) var(--ease-spring),
-    scale var(--motion-spring) var(--ease-spring),
+    border-radius var(--fab-release) var(--ease-spring),
+    scale var(--fab-release) var(--ease-spring),
     border-color var(--motion-fast) var(--ease-out);
 }
 
@@ -78,12 +79,15 @@
   width: var(--icon);
   height: var(--icon);
   color: var(--color-lime);
-  transition: rotate var(--motion-spring) var(--ease-spring);
+  transition:
+    rotate var(--fab-release) var(--ease-spring),
+    scale var(--fab-release) var(--ease-spring);
 }
 
 .label {
   display: flex;
   overflow: hidden;
+  transition: scale var(--fab-release) var(--ease-spring);
 }
 
 .labelText {
@@ -103,7 +107,7 @@
   opacity: 0;
 }
 
-/* Puntero fino: al pasar se despliega y el cristal se vuelve una gota orgánica */
+/* Puntero fino: al pasar se despliega y el cristal crece un poco, siempre cuadrado-redondeado */
 @media (hover: hover) and (pointer: fine) {
   .fab:hover .labelText {
     max-width: 11em;
@@ -112,7 +116,7 @@
   }
 
   .fab:hover::before {
-    border-radius: 46% 54% 42% 58% / 58% 44% 56% 42%;
+    scale: var(--fab-hover-scale);
     border-color: color-mix(in srgb, var(--color-lime) 55%, transparent);
   }
 
@@ -138,10 +142,30 @@
   outline-offset: 3px;
 }
 
-/* Pulsar: se aplasta como una gota y vuelve con rebote */
-.fab:active::before {
-  scale: 1.06 0.88;
-  border-radius: 50% 50% 46% 54% / 60% 60% 40% 40%;
+/* Pulsar (data-pressed lo pone el componente y lo mantiene un mínimo para que se vea):
+   el cristal se hunde y redondea más las esquinas, el icono se encoge y gira al lado
+   contrario. Entrada corta y firme; al soltar, cada pieza vuelve con el resorte largo. */
+.fab[data-pressed='true']::before {
+  scale: var(--fab-press-scale);
+  border-radius: var(--fab-press-radius);
+  border-color: var(--color-lime);
+  transition:
+    border-radius var(--fab-press-in) var(--ease-out),
+    scale var(--fab-press-in) var(--ease-out),
+    border-color var(--motion-instant) var(--ease-out);
+}
+
+.fab[data-pressed='true'] .icon {
+  scale: 0.8;
+  rotate: 14deg;
+  transition:
+    rotate var(--fab-press-in) var(--ease-out),
+    scale var(--fab-press-in) var(--ease-out);
+}
+
+.fab[data-pressed='true'] .label {
+  scale: 0.94;
+  transition: scale var(--fab-press-in) var(--ease-out);
 }
 
 /* Con el menú móvil abierto no compite con él */
@@ -160,8 +184,11 @@
   }
 
   .fab:hover::before,
-  .fab:active::before {
+  .fab[data-pressed='true']::before,
+  .fab[data-pressed='true'] .icon,
+  .fab[data-pressed='true'] .label {
     scale: 1;
+    rotate: 0deg;
     border-radius: var(--fab-radius);
   }
 }
