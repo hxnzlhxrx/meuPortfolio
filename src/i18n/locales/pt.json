@@ -208,9 +208,6 @@
     "quote": "O futuro se programa hoje.",
     "quoteHint": "trocar cor"
   },
-  "motion": {
-    "enable": "Ativar efeito 3D"
-  },
   "error": {
     "title": "Algo deu errado",
     "body": "Um erro impediu a página de carregar. Recarregue para tentar de novo.",

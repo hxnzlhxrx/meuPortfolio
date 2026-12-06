@@ -1,7 +1,5 @@
-import { useEffect } from 'react';
 import { ShapeWaves } from '@/components/fx/ShapeWaves/ShapeWaves.jsx';
 import { BentoBoard } from '@/components/layout/Bento/BentoBoard.jsx';
-import { startDeviceTilt } from '@/lib/deviceTilt.js';
 import { Footer } from '@/components/layout/Footer/Footer.jsx';
 import { Header } from '@/components/layout/Header/Header.jsx';
 import { SkipLink } from '@/components/layout/SkipLink/SkipLink.jsx';
@@ -18,9 +16,6 @@ import { Skills } from '@/sections/Skills/Skills.jsx';
  * orden de lectura y el visual: Hero · Sobre+Habilidades · Projetos · Formação+Contato.
  */
 export default function App() {
-  // Parallax por inclinación: solo móvil (la propia función descarta el resto)
-  useEffect(() => startDeviceTilt(), []);
-
   return (
     <>
       <SkipLink target="#conteudo" />

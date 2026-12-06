@@ -44,7 +44,7 @@ portfolio-hanzlhero/
 │  │  ├─ layout/             # Header, LanguageSwitcher, Bento (Board/Section/Cell), SkipLink, Footer
 │  │  └─ fx/                 # Halftone, BrushStroke, CautionTape, Splat, Drip (decoración, aria-hidden)
 │  ├─ sections/              # Hero, About, Skills, Projects, Education, Contact
-│  ├─ hooks/                 # useInView, useActiveSection, usePointerParallax, useDeviceTilt
+│  ├─ hooks/                 # useInView, useActiveSection, usePointerParallax, useCardStack
 │  ├─ assets/img/            # Imágenes procesadas por Vite (hash en nombre)
 │  └─ test/setup.js          # jest-dom matchers
 ├─ index.html                # Shell HTML + metadatos SEO/OG

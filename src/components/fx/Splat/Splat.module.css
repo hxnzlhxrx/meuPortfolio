@@ -69,9 +69,12 @@
   }
 }
 
-/* Crece con el scroll mientras la viñeta cruza la pantalla (design_system.md §7): segunda
-   animación, ligada a view(), sobre transform (el impacto usa scale). Mismos splats que
-   antes: no cambia el límite de 3 por página ni de 1 por viñeta. */
+/* Crece con el scroll mientras su viñeta entra en la pantalla (design_system.md §7): segunda
+   animación, sobre transform (el impacto usa scale), en la línea de tiempo de la viñeta
+   (`--cell`) y solo en el tramo `entry`: termina antes de que la carta del mazo móvil se
+   pegue (antes `view()` en `cover 0–60 %`, que seguía avanzando con la carta pegada y la
+   hacía temblar en móvil). Mismos splats: no cambia el límite de 3 por página ni de 1 por
+   viñeta. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .splat {
@@ -80,10 +83,10 @@
         splat-grow linear both;
       animation-delay: calc(var(--i, 0) * 70ms + 400ms), 0s;
       animation-duration: var(--motion-slow), auto;
-      animation-timeline: auto, view();
+      animation-timeline: auto, --cell;
       animation-range:
         normal,
-        cover 0% cover 60%;
+        entry 0% entry 100%;
     }
   }
 }

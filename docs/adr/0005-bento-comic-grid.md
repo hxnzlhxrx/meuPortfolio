@@ -46,3 +46,12 @@ En móvil no hay puntero, así que la escena solo se movía con el scroll. Se a�
 - **iOS 13+** exige permiso desde un gesto: si en 1 s no llegan lecturas y existe `requestPermission`, aparece en la viñeta de la foto el botón **"Ativar efeito 3D"** (`MotionPermission`). Android no muestra nada.
 - Requiere **HTTPS**: por `http://` (p. ej. `npm run dev -- --host` en la red local) los navegadores no envían lecturas.
 - Se mantienen el resto de limitaciones de la enmienda 1 (Firefox sin parallax de scroll).
+
+## Enmienda 3 · 2026-12-06 — sin parallax de scroll ni de inclinación; entradas ligadas al scroll
+
+A petición del autor, tras ver en Chrome Android que las viñetas "Control horario con biometría facial" y "Recompensas educativas" temblaban y dejaban ver la de debajo, con scroll y con la página quieta. Sustituye a las partes de scroll y de inclinación de las enmiendas 1 y 2:
+
+- **Fuera el parallax de scroll:** las decoraciones (`ParallaxLayer`, splats y goteos) tenían su propia línea de tiempo `view()` en rango `cover`, que seguía avanzando mientras su viñeta estaba pegada en el mazo móvil (sticky). El Hero ya evitaba `view()` por ese motivo.
+- **Fuera el parallax por inclinación:** se eliminan `src/lib/deviceTilt.js`, `useDeviceTilt`, `MotionPermission` (y su texto i18n `motion.enable`) y los tokens `--parallax-scroll` y `--parallax-tilt`. El sensor escribía `--gx`/`--gy` en `<html>` en cada fotograma, también con el móvil quieto.
+- **Entradas ligadas al scroll, en móvil y escritorio:** cada viñeta declara `view-timeline: --cell`; sus planos entran con ella (`layer-in`: opacidad 0 → 1, `scale` 0.85 → 1, `entry 0–80 %`) y los splats y goteos crecen en `entry 0–100 %` de esa misma línea de tiempo. Todo termina antes de que la carta se pegue: con la carta quieta no se mueve nada.
+- **Se mantiene el puntero** (escritorio, `--px`/`--py`, ±`--parallax-pointer` × profundidad). El nombre `ParallaxLayer` se conserva: sigue siendo un plano de profundidad para el ratón.

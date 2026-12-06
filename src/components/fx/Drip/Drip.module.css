@@ -57,7 +57,9 @@
 }
 
 /* El goteo se alarga con el scroll mientras la viñeta entra (design_system.md §7):
-   segunda animación ligada a view(), sobre transform (la caída y el hover usan scale) */
+   segunda animación, sobre transform (la caída y el hover usan scale), en la línea de
+   tiempo de la viñeta (`--cell`) y solo en el tramo `entry` (antes `view()` hasta
+   `cover 55 %`, que seguía avanzando con la carta pegada del mazo móvil) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .drip {
@@ -66,10 +68,10 @@
         drip-stretch linear both;
       animation-delay: calc(var(--i, 0) * 70ms + 300ms), 0s;
       animation-duration: 700ms, auto;
-      animation-timeline: auto, view();
+      animation-timeline: auto, --cell;
       animation-range:
         normal,
-        entry 0% cover 55%;
+        entry 0% entry 100%;
     }
   }
 }

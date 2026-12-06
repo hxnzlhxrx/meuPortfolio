@@ -8,7 +8,6 @@ import { BentoCell } from '@/components/layout/Bento/BentoCell.jsx';
 import { BentoSection } from '@/components/layout/Bento/BentoSection.jsx';
 import { Button } from '@/components/ui/Button/Button.jsx';
 import { GraffitiTitle } from '@/components/ui/GraffitiTitle/GraffitiTitle.jsx';
-import { MotionPermission } from '@/components/ui/MotionPermission/MotionPermission.jsx';
 import { ProfileCarousel } from './ProfileCarousel.jsx';
 import styles from './Hero.module.css';
 
@@ -103,9 +102,6 @@ export function Hero() {
         }
       >
         <ProfileCarousel />
-        <div className={styles.motion}>
-          <MotionPermission />
-        </div>
       </BentoCell>
     </BentoSection>
   );

@@ -254,9 +254,7 @@
   --grain-accent: 0.04;
   /* Parallax de las escenas de las viñetas (ParallaxLayer): recorrido máximo de un
      plano de profundidad 1 con el scroll (±) y con el puntero (±) */
-  --parallax-scroll: 40px;
   --parallax-pointer: 12px;
-  --parallax-tilt: 18px; /* inclinación del móvil (solo móvil) */
   /* Animaciones ligadas al scroll (Bento.module.css): recorrido de entrada de una viñeta */
   --scroll-enter-y: 48px;
   /* Etiquetas-sticker (bento.module.css): desfase entre etiquetas y duración del "golpe",

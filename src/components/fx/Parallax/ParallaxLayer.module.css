@@ -1,55 +1,50 @@
 /* Plano de profundidad del tamaño de la viñeta (que recorta con overflow), para que
-   tramas y splats mantengan su posición en reposo. El desplazamiento por scroll es 0
-   con la viñeta centrada y máximo cuando entra o sale: el borde que deja al
-   descubierto queda entonces fuera del viewport. */
+   tramas y splats mantengan su posición en reposo.
+   2026-12-06: sin parallax de scroll ni de inclinación del móvil. En móvil hacían temblar
+   las decoraciones de las cartas pegadas del mazo (una línea de tiempo `view()` que sigue
+   avanzando dentro de un elemento sticky) y dejaban ver la carta de debajo. Queda:
+   - Puntero (escritorio): el plano sigue al ratón.
+   - Scroll: entra con su viñeta (scroll-driven, ver abajo) y después se queda quieto. */
 .layer {
   position: absolute;
   inset: 0;
   z-index: var(--z-deco);
   pointer-events: none;
 
-  /* Puntero (escritorio): --px / --py (−1…1) los escribe la viñeta.
-     Inclinación (solo móvil): --gx / --gy (−1…1) los escribe src/lib/deviceTilt.js en <html>.
-     Los planos lejanos van en contra del gesto y los cercanos a favor. */
+  /* --px / --py (−1…1) los escribe la viñeta (usePointerParallax) solo con ratón/trackpad;
+     en táctil no existen y el plano queda en su sitio. Los planos lejanos van en contra
+     del gesto y los cercanos a favor. */
   transform: translate(
-    calc(
-      var(--depth, 1) * -1 *
-        (var(--px, 0) * var(--parallax-pointer) + var(--gx, 0) * var(--parallax-tilt))
-    ),
-    calc(
-      var(--depth, 1) * -1 *
-        (var(--py, 0) * var(--parallax-pointer) + var(--gy, 0) * var(--parallax-tilt))
-    )
+    calc(var(--depth, 1) * -1 * var(--px, 0) * var(--parallax-pointer)),
+    calc(var(--depth, 1) * -1 * var(--py, 0) * var(--parallax-pointer))
   );
   transition: transform var(--motion-slow) var(--ease-out);
 }
 
-/* Scroll: el plano recorre de −range a +range mientras la viñeta cruza el viewport.
-   Solo donde hay scroll-driven animations (Chromium, Safari 26+); en el resto queda
-   estático. Nunca con movimiento reducido. */
+/* Entrada ligada al scroll: el plano aparece y se asienta mientras su viñeta entra en la
+   pantalla, sobre la línea de tiempo de la propia viñeta (`--cell`, Bento.module.css) y solo
+   en el tramo `entry`. Termina antes de que la carta del mazo móvil se pegue, así que con la
+   carta quieta no se mueve nada. `scale` suelto para no pisar el `transform` del puntero.
+   Sin soporte (Firefox) o con movimiento reducido: estático. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .layer {
-      animation: parallax-scroll linear both;
-      animation-timeline: view();
-      animation-range: cover;
+      animation: layer-in linear both;
+      animation-duration: auto;
+      animation-timeline: --cell;
+      animation-range: entry 0% entry 80%;
     }
   }
 }
 
-@keyframes parallax-scroll {
+@keyframes layer-in {
   from {
-    translate: 0 calc(-1 * var(--depth, 1) * var(--parallax-scroll));
+    opacity: 0;
+    scale: 0.85;
   }
   to {
-    translate: 0 calc(var(--depth, 1) * var(--parallax-scroll));
-  }
-}
-
-/* Con el sensor llegan ~60 lecturas por segundo: transición corta para seguir la mano */
-@media (hover: none) and (pointer: coarse) {
-  .layer {
-    transition-duration: var(--motion-fast);
+    opacity: 1;
+    scale: 1;
   }
 }
 

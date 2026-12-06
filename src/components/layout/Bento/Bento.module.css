@@ -222,6 +222,13 @@
    (no rotate/translate/scale sueltos) para que se componga con el hover, que usa esas
    propiedades. Sin soporte o con movimiento reducido queda la cascada de siempre. */
 @supports (animation-timeline: view()) {
+  /* Línea de tiempo de la viñeta con nombre: la usan sus decoraciones (ParallaxLayer,
+     Splat, Drip) para entrar con ella en el tramo `entry`, en vez de tener cada una su
+     propio `view()` que siguiera avanzando con la carta pegada del mazo móvil. */
+  .cell {
+    view-timeline: --cell block;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .cell {
       animation: panel-in linear both;

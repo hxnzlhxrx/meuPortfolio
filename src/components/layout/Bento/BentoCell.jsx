@@ -6,7 +6,7 @@ import styles from './Bento.module.css';
  * endereza con hover/foco y entrada ligada al scroll (sin scroll-driven animations o con
  * movimiento reducido, entrada en cascada). En móvil es una carta del mazo apilado de su
  * sección (ver BentoSection). Es una "ventana" a una escena: sus
- * `ParallaxLayer` (en `decoration`) se desplazan con el scroll y con el puntero.
+ * `ParallaxLayer` (en `decoration`) entran con ella al hacer scroll y siguen al puntero.
  *
  * @param {object} props
  * @param {'div'|'article'|'aside'} [props.as='div']

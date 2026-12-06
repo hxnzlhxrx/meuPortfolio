@@ -2,8 +2,9 @@ import styles from './ParallaxLayer.module.css';
 
 /**
  * Plano de profundidad dentro de una viñeta (decorativo). Sus hijos se posicionan
- * respecto a la viñeta como si el plano no existiera; el plano se desplaza con el
- * scroll (animación CSS ligada al scroll) y con el puntero sobre la viñeta.
+ * respecto a la viñeta como si el plano no existiera. Entra con su viñeta (animación CSS
+ * ligada al scroll, solo en la entrada) y, con ratón, se desplaza con el puntero. Sin
+ * parallax de scroll ni de inclinación del móvil (retirados 2026-12-06, ADR-0005 enm. 3).
  *
  * Profundidad: > 0 = detrás de la superficie (las tramas: cuanto más lejos, más se
  * desplaza respecto al marco); < 0 = delante (splats: se mueven en sentido contrario).

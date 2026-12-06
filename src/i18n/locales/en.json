@@ -208,9 +208,6 @@
     "quote": "The future is coded today.",
     "quoteHint": "change color"
   },
-  "motion": {
-    "enable": "Enable 3D effect"
-  },
   "error": {
     "title": "Something went wrong",
     "body": "An error stopped the page from loading. Reload to try again.",

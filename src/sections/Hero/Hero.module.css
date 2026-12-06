@@ -76,16 +76,6 @@
   place-items: center;
 }
 
-/* Botón de permiso del sensor (solo iOS); vacío en el resto */
-.motion {
-  display: flex;
-  justify-content: center;
-}
-
-.motion:empty {
-  display: none;
-}
-
 .visual {
   position: relative;
   display: grid;

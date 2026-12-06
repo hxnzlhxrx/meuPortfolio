@@ -208,9 +208,6 @@
     "quote": "L'avenir se programme aujourd'hui.",
     "quoteHint": "changer la couleur"
   },
-  "motion": {
-    "enable": "Activer l’effet 3D"
-  },
   "error": {
     "title": "Une erreur est survenue",
     "body": "Une erreur a empêché le chargement de la page. Rechargez pour réessayer.",
