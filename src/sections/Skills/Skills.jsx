@@ -10,10 +10,10 @@ import { skillGroups } from '@/data/skills.js';
 import shared from '../bento.module.css';
 import styles from './Skills.module.css';
 
-/** Columnas de escritorio (de 12): título 4 | Mobile 8 · Web 4 | UX 4 | Ferramentas 4. */
-const SPANS = { mobile: 8, web: 4, ux: 4, tools: 4 };
-/** Tablet (de 2): Mobile y Ferramentas, las listas más largas, a todo el ancho. */
-const SPANS_MD = { mobile: 2, web: 1, ux: 1, tools: 2 };
+/** Columnas de escritorio (de 12): título 4 | Mobile 8 · Web 6 | UX 6 · Datos 6 | Ferramentas 6. */
+const SPANS = { mobile: 8, web: 6, ux: 6, data: 6, tools: 6 };
+/** Tablet (de 2): Mobile, la lista más larga, a todo el ancho; el resto de 2 en 2. */
+const SPANS_MD = { mobile: 2, web: 1, ux: 1, data: 1, tools: 1 };
 const TILTS = [-1, 1, 0.5, -0.5];
 /** Relleno del título y color de etiquetas por tono (lima/naranja solo sobre tinta, ADR-0006). */
 // 'accent' = color protagonista de la viñeta (--pop)

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hansel Hernandez — Développeur Full Stack & Mobile",
-    "description": "Portfolio de Hansel Hernandez, développeur full stack et mobile multiplateforme (Android/iOS) avec React Native et Flutter/Rust, designer UX/UI et analyste de données."
+    "description": "Portfolio de Hansel Hernandez, développeur full stack et mobile multiplateforme (Android/iOS) avec React, TypeScript, Node.js, React Native, Flutter et Kotlin, designer UX/UI et analyste de données (SQL, Python, Power BI)."
   },
   "a11y": {
     "skipLink": "Aller au contenu",
@@ -43,8 +43,8 @@
     "contact": "On discute ?"
   },
   "about": {
-    "p1": "<strong>Ingénieur Produit</strong> : développeur <strong>full stack</strong> et <strong>mobile multiplateforme (Android/iOS)</strong> avec <strong>React Native</strong> et <strong>Flutter/Rust</strong>, ainsi qu'<strong>Android natif (Kotlin, Jetpack Compose)</strong>. J'associe développement, <strong>design UX/UI</strong> et <strong>analyse de données</strong> pour mener un produit de bout en bout : de la définition de l'expérience à l'implémentation, à l'intégration d'API et de services cloud et à la mesure des résultats.",
-    "p2": "J'allie développement et <strong>UX/UI</strong> pour livrer des apps performantes et faciles à utiliser. Multilingue <strong>(ES, PT, EN, FR)</strong>, je m'intègre facilement dans des équipes internationales et multiculturelles — avec leadership technique, communication claire, empathie et attention portée à l'utilisateur.",
+    "p1": "<strong>Ingénieur Produit</strong> et développeur <strong>full stack</strong> et <strong>mobile multiplateforme (Android/iOS)</strong> : je développe pour le web avec <strong>React, TypeScript et Node.js</strong>, pour le mobile avec <strong>React Native</strong> et <strong>Flutter/Rust</strong>, et des apps <strong>Android natives (Kotlin, Jetpack Compose)</strong>. Je mène le produit de bout en bout — <strong>design UX/UI</strong> sur Figma, <strong>API REST</strong>, bases de données <strong>SQL</strong>, <strong>tests automatisés</strong> et <strong>déploiement CI/CD</strong> — et j’en mesure l’impact par l’<strong>analyse de données</strong> (SQL, Python, Power BI).",
+    "p2": "Diplômé en <strong>génie informatique</strong>, je travaille en <strong>méthodes agiles (Scrum/Kanban)</strong>, j’ai <strong>dirigé des équipes</strong> et animé des ateliers. Je parle <strong>4 langues (ES, PT, EN, FR)</strong> et collabore facilement au sein d’équipes internationales et multiculturelles — avec une communication claire, de l’empathie et l’utilisateur au centre.",
     "languagesTitle": "Langues",
     "levels": {
       "native": "Langue maternelle",
@@ -57,13 +57,23 @@
       "mobile": "Mobile multiplateforme",
       "web": "Web Full Stack",
       "ux": "Design UX/UI",
-      "tools": "Outils"
+      "data": "Analyse de données",
+      "tools": "Outils et méthodes"
     },
     "items": {
       "restApis": "API REST",
       "mobileFirst": "Mobile First",
-      "prototyping": "Prototypage et validation des parcours",
-      "accessibility": "Accessibilité (a11y)"
+      "prototyping": "Wireframes et prototypes haute fidélité",
+      "usability": "Utilisabilité et parcours utilisateur",
+      "accessibility": "Accessibilité (WCAG)",
+      "responsive": "Design responsive",
+      "testing": "Tests automatisés (Vitest)",
+      "i18n": "Internationalisation (i18n)",
+      "dataCleaning": "Nettoyage et préparation des données",
+      "dashboards": "Tableaux de bord et data visualisation",
+      "kpis": "KPI et métriques produit",
+      "ciCd": "CI/CD",
+      "agile": "Scrum / Kanban"
     }
   },
   "projects": {
@@ -83,9 +93,9 @@
       "dovela": {
         "kind": "Web Platform",
         "title": "Dovela Seguros",
-        "description": "Portail en libre-service d’un assureur fictif, avec back-office interne : demandes de remboursement par étapes avec envoi de documents, reçu PDF avec QR code pour suivre le dossier, réseau de prestataires exportable en PDF et Excel, et gestion interne avec SLA, rôles d’accès et règles RLS dans Supabase. En 4 langues, avec mode clair/sombre.",
-        "metric1": "Portails (public + interne)",
-        "metric2": "Rôles d’accès",
+        "description": "Plateforme web en libre-service pour un assureur (étude de cas), avec portail public et back-office interne. Elle digitalise tout le parcours de remboursement : demande par étapes avec envoi de documents, reçu PDF avec QR code, réseau de prestataires exportable en PDF et Excel, et gestion interne avec SLA, contrôle d’accès par rôles (RBAC) et Row Level Security dans Supabase (PostgreSQL). Multilingue (4 langues), avec mode clair/sombre et déploiement sur Vercel.",
+        "metric1": "Portails (public + back-office)",
+        "metric2": "Rôles d’accès (RBAC)",
         "shots": {
           "1": "Portail Dovela Seguros : page d’accueil bleu marine avec le titre « What matters most, carefully protected. »",
           "2": "Portail Dovela Seguros : services en ligne — déclarer un sinistre, réseau de soins et suivi du dossier.",
@@ -96,11 +106,11 @@
         "highlights": {
           "1": {
             "title": "Demandes par étapes",
-            "text": "Un assistant qui valide chaque étape et ne demande que les documents requis pour chaque profil et produit."
+            "text": "Formulaire multi-étapes (wizard) qui valide chaque étape et ne demande que les documents requis pour chaque profil et produit."
           },
           "2": {
             "title": "PDF avec QR code",
-            "text": "Reçu généré dans le navigateur ; le QR code ouvre le suivi du dossier sur mobile."
+            "text": "Reçu généré dans le navigateur (jsPDF) ; le QR code ouvre le suivi du dossier sur mobile."
           },
           "3": {
             "title": "Pré-autorisations",
@@ -108,23 +118,23 @@
           },
           "4": {
             "title": "SLA configurables",
-            "text": "Délais en jours ouvrés ou calendaires, jours fériés, périodes de gel et indicateur par demande."
+            "text": "Délais en jours ouvrés ou calendaires, jours fériés, périodes de gel et indicateur d’échéance par demande."
           },
           "5": {
             "title": "8 rôles avec RLS",
-            "text": "Droits contrôlés en base de données (RLS et triggers Supabase) et historique non modifiable."
+            "text": "Droits appliqués en base de données (RLS et triggers Supabase) et journal d’audit immuable."
           },
           "6": {
             "title": "Imports et rapports",
-            "text": "Import massif CSV/Excel avec aperçu et validation, tableau de bord avec graphiques et exports."
+            "text": "Import massif CSV/Excel (SheetJS) avec aperçu et validation, tableau de bord avec graphiques et exports."
           }
         }
       },
       "concierge": {
         "kind": "Web App",
         "title": "Digital Concierge",
-        "description": "Concept (non officiel) de conciergerie numérique pour les clients d’un hôtel de luxe à Copacabana : accueil personnalisé, gastronomie et bar de jazz, parcours musicaux sélectionnés et carte pour explorer le quartier. Interface bilingue (EN/PT) avec tests automatisés.",
-        "metric1": "Langues",
+        "description": "Web app (concept non officiel) de conciergerie numérique pour les clients d’un hôtel de luxe à Copacabana : accueil personnalisé, gastronomie et bar de jazz, parcours musicaux sélectionnés et carte du quartier. SPA en React 19 + TypeScript avec Vite et Tailwind CSS, bilingue (EN/PT), testée avec Vitest et déployée sur Netlify.",
+        "metric1": "Langues (EN/PT)",
         "metric2": "Parcours musicaux",
         "shots": {
           "1": "Digital Concierge : carte de bienvenue pour le client de la suite 802, avec la météo et un majordome 24 h/24.",
@@ -135,7 +145,7 @@
       "checkflow": {
         "kind": "Mobile App",
         "title": "CheckFlow",
-        "description": "Application Android de gestion de tâches en Kotlin : liste avec RecyclerView, persistance locale avec Room (SQLite), ViewModel et LiveData, et Material Design. Disponible en 4 langues (PT, ES, EN, FR), avec mode clair/sombre et mises en page dédiées au mode paysage.",
+        "description": "Application Android native de gestion de tâches en Kotlin, avec architecture MVVM (ViewModel + LiveData), persistance locale hors ligne avec Room (SQLite), RecyclerView et Material Design. Localisée en 4 langues (PT, ES, EN, FR), avec thème clair/sombre et mises en page optimisées pour le mode paysage.",
         "metric1": "Langues",
         "metric2": "Thèmes (clair/sombre)",
         "shots": {
@@ -148,7 +158,7 @@
       "fogo": {
         "kind": "Prototype UX/UI",
         "title": "Fogo & Fritas",
-        "description": "Prototype haute fidélité du site d’un restaurant de burgers artisanaux : accueil avec commande via WhatsApp, menu avec panier, page « Qui sommes-nous », inscription et connexion, et suivi de la commande sur une carte.",
+        "description": "Prototype interactif haute fidélité sur Figma pour le site d’un restaurant de burgers artisanaux : commande via WhatsApp, menu avec panier, page « Qui sommes-nous », inscription et connexion, et suivi de la commande sur une carte. Conception centrée utilisateur, des parcours à l’interface finale.",
         "metric1": "Écrans",
         "metric2": "Fidélité",
         "shots": {
@@ -159,14 +169,14 @@
       "ponto": {
         "kind": "Web App",
         "title": "Pointage par biométrie faciale",
-        "description": "Application web mobile first avec authentification par biométrie faciale, logique métier de pointage et de calcul des heures, et intégration d'API REST avec un backend Node.js.",
+        "description": "Web app mobile first de pointage avec reconnaissance faciale (FaceAPI.js) : authentification sécurisée, gestion des utilisateurs, calcul automatique des heures et tableau de bord d’administration avec rapports, sur une API REST Node.js avec SQLite.",
         "metric1": "Temps de pointage",
         "metric2": "Précision"
       },
       "rewards": {
         "kind": "Web Platform",
         "title": "Récompenses éducatives",
-        "description": "Plateforme ludique qui encourage l'apprentissage des enfants grâce à des missions, des succès et des points. Interface accessible, pensée pour les plus jeunes.",
+        "description": "Plateforme web ludique qui stimule l’apprentissage des enfants grâce à des missions, des succès et un système de points. Interface accessible et responsive en HTML5, CSS3 et JavaScript, avec progression enregistrée dans le LocalStorage.",
         "metric1": "Engagement",
         "metric2": "Accessible"
       }
@@ -188,7 +198,7 @@
     }
   },
   "contact": {
-    "intro": "Une idée en tête ? Faisons-en une app ! Transformons votre vision en réalité numérique.",
+    "intro": "Vous cherchez un développeur full stack et mobile qui maîtrise aussi l’UX/UI et la donnée ? Je suis ouvert à de nouvelles opportunités et projets. Parlons-en et faisons passer votre idée du papier à la poche !",
     "channels": {
       "phone": "Téléphone",
       "email": "E-mail",

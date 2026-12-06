@@ -25,7 +25,7 @@ Un portfolio personal que, en menos de 10 segundos, comunique **quién es Hansel
 | RF-10 | Skip link al contenido principal                                                                           | M    | F1                         |
 | RF-11 | Menú en panel (< 1024 px) con la nav, foco atrapado y cierre con Esc; el idioma queda fuera, en el globo   | S    | F3                         |
 | RF-12 | Botón "volver arriba"                                                                                      | C    | F4                         |
-| RF-13 | Enlaces a demo / GitHub / Behance por proyecto (✅ Dovela, Concierge, CheckFlow, Fogo & Fritas + Figma)            | S    | F2 (si existen URLs)       |
+| RF-13 | Enlaces a demo / GitHub / Behance por proyecto (✅ Dovela, Concierge, CheckFlow, Fogo & Fritas + Figma)    | S    | F2 (si existen URLs)       |
 | RF-14 | Descarga de CV en PDF por idioma                                                                           | C    | F4                         |
 
 ## 3. Requisitos no funcionales
@@ -65,7 +65,7 @@ Un portfolio personal que, en menos de 10 segundos, comunique **quién es Hansel
 
 ## 5. Supuestos y preguntas abiertas
 
-- Las métricas de Ponto y Recompensas (−40 %, 98 %, +70 %, 100 %) provienen del legacy; **el autor debe confirmar que son reales y verificables** antes de publicar.
+- ~~Las métricas de Ponto y Recompensas (−40 %, 98 %, +70 %, 100 %) provienen del legacy; el autor debe confirmar que son reales y verificables~~ ✅ confirmadas por el autor como reales (2026-12-06).
 - CheckFlow: "5★ Avaliação" sustituida por "2 temas (claro/oscuro)" (sin publicación en Play Store). Los 4 idiomas vienen de Behance; el repo solo tiene `values/strings.xml`: confirmar.
 - ~~Fogo & Fritas: confirmar que el prototipo se hizo en Figma~~ ✅ confirmado: el autor envió el enlace al archivo de Figma (2026-12-02).
 - URL final: https://hxnzlhxrx.github.io/meuPortfolio/ (GitHub Pages) — ✅ `og:url`, `canonical`, JSON-LD y sitemap. ✅ `og:image` (1200×630).

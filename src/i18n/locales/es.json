@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hansel Hernandez — Desarrollador Full Stack & Mobile",
-    "description": "Portafolio de Hansel Hernandez, desarrollador full stack y mobile multiplataforma (Android/iOS) con React Native y Flutter/Rust, diseñador UX/UI y analista de datos."
+    "description": "Portafolio de Hansel Hernandez, desarrollador full stack y mobile multiplataforma (Android/iOS) con React, TypeScript, Node.js, React Native, Flutter y Kotlin, diseñador UX/UI y analista de datos (SQL, Python, Power BI)."
   },
   "a11y": {
     "skipLink": "Saltar al contenido",
@@ -43,8 +43,8 @@
     "contact": "¿Hablamos?"
   },
   "about": {
-    "p1": "<strong>Ingeniero de Producto</strong>: desarrollador <strong>full stack</strong> y <strong>mobile multiplataforma (Android/iOS)</strong> con <strong>React Native</strong> y <strong>Flutter/Rust</strong>, además de <strong>Android nativo (Kotlin, Jetpack Compose)</strong>. Uno desarrollo, <strong>diseño UX/UI</strong> y <strong>análisis de datos</strong> para llevar un producto de principio a fin: desde la definición de la experiencia hasta la implementación, la integración con APIs y servicios en la nube y la medición de resultados.",
-    "p2": "Combino desarrollo y <strong>UX/UI</strong> para entregar apps con alta usabilidad y rendimiento. Con un perfil multilingüe <strong>(ES, PT, EN, FR)</strong>, me desenvuelvo con facilidad en equipos globales y multiculturales — con liderazgo técnico, comunicación clara, empatía y foco en el usuario.",
+    "p1": "<strong>Ingeniero de Producto</strong> y desarrollador <strong>full stack</strong> y <strong>mobile multiplataforma (Android/iOS)</strong>: construyo para la web con <strong>React, TypeScript y Node.js</strong>, para mobile con <strong>React Native</strong> y <strong>Flutter/Rust</strong>, y apps <strong>Android nativas (Kotlin, Jetpack Compose)</strong>. Llevo el producto de principio a fin — <strong>diseño UX/UI</strong> en Figma, <strong>APIs REST</strong>, bases de datos <strong>SQL</strong>, <strong>pruebas automatizadas</strong> y <strong>deploy con CI/CD</strong> — y mido el impacto con <strong>análisis de datos</strong> (SQL, Python, Power BI).",
+    "p2": "Ingeniero en <strong>Informática</strong>, trabajo con <strong>metodologías ágiles (Scrum/Kanban)</strong>, he <strong>liderado equipos</strong> y facilitado talleres. Me comunico en <strong>4 idiomas (ES, PT, EN, FR)</strong> y colaboro con facilidad en equipos globales y multiculturales — con comunicación clara, empatía y foco en el usuario.",
     "languagesTitle": "Idiomas",
     "levels": {
       "native": "Nativo",
@@ -57,13 +57,23 @@
       "mobile": "Mobile multiplataforma",
       "web": "Web Full Stack",
       "ux": "Diseño UX/UI",
-      "tools": "Herramientas"
+      "data": "Análisis de datos",
+      "tools": "Herramientas y metodologías"
     },
     "items": {
       "restApis": "APIs REST",
       "mobileFirst": "Mobile First",
-      "prototyping": "Prototipado y validación de flujos",
-      "accessibility": "Accesibilidad (a11y)"
+      "prototyping": "Wireframes y prototipos de alta fidelidad",
+      "usability": "Usabilidad y flujos de usuario",
+      "accessibility": "Accesibilidad (WCAG)",
+      "responsive": "Diseño responsive",
+      "testing": "Pruebas automatizadas (Vitest)",
+      "i18n": "Internacionalización (i18n)",
+      "dataCleaning": "Limpieza y tratamiento de datos",
+      "dashboards": "Dashboards y visualización de datos",
+      "kpis": "KPIs y métricas de producto",
+      "ciCd": "CI/CD",
+      "agile": "Scrum / Kanban"
     }
   },
   "projects": {
@@ -83,9 +93,9 @@
       "dovela": {
         "kind": "Web Platform",
         "title": "Dovela Seguros",
-        "description": "Portal de autogestión de una aseguradora ficticia con back-office interno: reclamos de reembolso por pasos con carga de documentos, comprobante en PDF con código QR para seguir el estado, red médica con exportación a PDF y Excel, y gestión interna con SLA, roles de acceso y políticas RLS en Supabase. En 4 idiomas, con modo claro/oscuro.",
-        "metric1": "Portales (público + interno)",
-        "metric2": "Roles de acceso",
+        "description": "Plataforma web de autogestión para una aseguradora (caso de estudio) con portal público y back-office interno. Digitaliza todo el flujo de reembolso: reclamo por pasos con carga de documentos, comprobante PDF con código QR, red médica exportable a PDF y Excel y gestión interna con SLA, control de acceso por roles (RBAC) y Row Level Security en Supabase (PostgreSQL). Multilingüe (4 idiomas), con modo claro/oscuro y deploy en Vercel.",
+        "metric1": "Portales (público + back-office)",
+        "metric2": "Roles de acceso (RBAC)",
         "shots": {
           "1": "Portal Dovela Seguros: página de inicio azul marino con el titular “What matters most, carefully protected.”",
           "2": "Portal Dovela Seguros: servicios en línea — presentar un reclamo, red médica y consulta de estado.",
@@ -96,11 +106,11 @@
         "highlights": {
           "1": {
             "title": "Reclamos por pasos",
-            "text": "Asistente que valida cada paso y pide solo los documentos de cada perfil y línea de producto."
+            "text": "Formulario multipaso (wizard) que valida cada paso y pide solo los documentos de cada perfil y línea de producto."
           },
           "2": {
             "title": "PDF con código QR",
-            "text": "Comprobante generado en el navegador; el QR abre la consulta de estado en el celular."
+            "text": "Comprobante generado en el navegador (jsPDF); el QR abre el seguimiento del reclamo en el celular."
           },
           "3": {
             "title": "Pre-autorizaciones",
@@ -108,23 +118,23 @@
           },
           "4": {
             "title": "SLA configurable",
-            "text": "Plazos en días hábiles o calendario, feriados, periodos de freeze y semáforo por solicitud."
+            "text": "Plazos en días hábiles o calendario, feriados, periodos de freeze y semáforo de vencimiento por solicitud."
           },
           "5": {
             "title": "8 roles con RLS",
-            "text": "Permisos validados en la base de datos (Supabase RLS y triggers) e historial que no se puede editar."
+            "text": "Permisos aplicados en la base de datos (Supabase RLS y triggers) y registro de auditoría inmutable."
           },
           "6": {
             "title": "Importación y reportes",
-            "text": "Carga masiva de CSV/Excel con vista previa y validación, tablero con gráficas y exportación."
+            "text": "Carga masiva de CSV/Excel (SheetJS) con vista previa y validación, dashboard con gráficas y exportación."
           }
         }
       },
       "concierge": {
         "kind": "Web App",
         "title": "Digital Concierge",
-        "description": "Concepto (no oficial) de conserjería digital para huéspedes de un hotel de lujo en Copacabana: bienvenida personalizada, gastronomía y bar de jazz, recorridos musicales con curaduría y mapa para explorar el barrio. Interfaz bilingüe (EN/PT) con pruebas automatizadas.",
-        "metric1": "Idiomas",
+        "description": "Web app (concepto no oficial) de conserjería digital para huéspedes de un hotel de lujo en Copacabana: bienvenida personalizada, gastronomía y bar de jazz, recorridos musicales curados y mapa del barrio. SPA en React 19 + TypeScript con Vite y Tailwind CSS, bilingüe (EN/PT), con pruebas en Vitest y deploy en Netlify.",
+        "metric1": "Idiomas (EN/PT)",
         "metric2": "Recorridos musicales",
         "shots": {
           "1": "Digital Concierge: tarjeta de bienvenida al huésped de la suite 802, con el clima y mayordomo 24/7.",
@@ -135,7 +145,7 @@
       "checkflow": {
         "kind": "Mobile App",
         "title": "CheckFlow",
-        "description": "App Android de gestión de tareas en Kotlin: lista con RecyclerView, persistencia local con Room (SQLite), ViewModel y LiveData, y Material Design. Disponible en 4 idiomas (PT, ES, EN, FR), con modo claro/oscuro y diseños propios para horizontal.",
+        "description": "App Android nativa de gestión de tareas en Kotlin, con arquitectura MVVM (ViewModel + LiveData), persistencia local offline con Room (SQLite), RecyclerView y Material Design. Localizada en 4 idiomas (PT, ES, EN, FR), con tema claro/oscuro y layouts adaptados a horizontal.",
         "metric1": "Idiomas",
         "metric2": "Temas (claro/oscuro)",
         "shots": {
@@ -148,7 +158,7 @@
       "fogo": {
         "kind": "Prototipo UX/UI",
         "title": "Fogo & Fritas",
-        "description": "Prototipo de alta fidelidad del sitio de una hamburguesería artesanal: inicio con pedido por WhatsApp, menú con carrito, página “Quiénes somos”, registro e inicio de sesión, y seguimiento del pedido en el mapa.",
+        "description": "Prototipo navegable de alta fidelidad en Figma para el sitio de una hamburguesería artesanal: pedido por WhatsApp, menú con carrito, página institucional, registro e inicio de sesión y seguimiento del pedido en el mapa. Diseño centrado en el usuario, de los flujos a la interfaz final.",
         "metric1": "Pantallas",
         "metric2": "Fidelidad",
         "shots": {
@@ -159,14 +169,14 @@
       "ponto": {
         "kind": "Web App",
         "title": "Control horario con biometría facial",
-        "description": "Aplicación web mobile first con autenticación por biometría facial, lógica de negocio para el control de asistencia y el cálculo de horas, e integración de APIs REST con un backend en Node.js.",
+        "description": "Web app mobile first de control de asistencia con reconocimiento facial (FaceAPI.js): autenticación segura, gestión de usuarios, cálculo automático de horas y panel administrativo con reportes, sobre una API REST en Node.js con SQLite.",
         "metric1": "Tiempo de fichaje",
         "metric2": "Precisión"
       },
       "rewards": {
         "kind": "Web Platform",
         "title": "Recompensas educativas",
-        "description": "Plataforma gamificada que motiva el aprendizaje infantil con misiones, logros y puntos. Interfaz lúdica y accesible, pensada para niños.",
+        "description": "Plataforma web gamificada que impulsa el aprendizaje infantil con misiones, logros y sistema de puntos. Interfaz lúdica, accesible y responsive en HTML5, CSS3 y JavaScript, con el progreso guardado en LocalStorage.",
         "metric1": "Participación",
         "metric2": "Accesible"
       }
@@ -188,7 +198,7 @@
     }
   },
   "contact": {
-    "intro": "¿Tienes una idea? ¡Llevémosla a tu bolsillo! Convirtamos tu visión en realidad digital.",
+    "intro": "¿Buscas un desarrollador full stack y mobile que además domine UX/UI y datos? Estoy abierto a nuevas oportunidades y proyectos. Hablemos y llevemos tu idea del papel al bolsillo.",
     "channels": {
       "phone": "Teléfono",
       "email": "Email",

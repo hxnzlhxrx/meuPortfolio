@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hansel Hernandez — Full Stack & Mobile Developer",
-    "description": "Portfolio of Hansel Hernandez, full stack and cross-platform mobile (Android/iOS) developer with React Native and Flutter/Rust, UX/UI designer and data analyst."
+    "description": "Portfolio of Hansel Hernandez, full stack and cross-platform mobile (Android/iOS) developer with React, TypeScript, Node.js, React Native, Flutter and Kotlin, UX/UI designer and data analyst (SQL, Python, Power BI)."
   },
   "a11y": {
     "skipLink": "Skip to content",
@@ -43,8 +43,8 @@
     "contact": "Let's talk?"
   },
   "about": {
-    "p1": "<strong>Product Engineer</strong>: <strong>full stack</strong> and <strong>cross-platform mobile (Android/iOS)</strong> developer working with <strong>React Native</strong> and <strong>Flutter/Rust</strong>, plus <strong>native Android (Kotlin, Jetpack Compose)</strong>. I bring together development, <strong>UX/UI design</strong> and <strong>data analysis</strong> to take a product end to end: from defining the experience to implementation, integration with APIs and cloud services, and measuring results.",
-    "p2": "I combine development and <strong>UX/UI</strong> to ship apps with great usability and performance. Being multilingual <strong>(ES, PT, EN, FR)</strong>, I work easily in global, multicultural teams — with technical leadership, clear communication, empathy and a focus on the user.",
+    "p1": "<strong>Product Engineer</strong> and <strong>full stack</strong>, <strong>cross-platform mobile (Android/iOS)</strong> developer: I build for the web with <strong>React, TypeScript and Node.js</strong>, for mobile with <strong>React Native</strong> and <strong>Flutter/Rust</strong>, and <strong>native Android (Kotlin, Jetpack Compose)</strong> apps. I own the product end to end — <strong>UX/UI design</strong> in Figma, <strong>REST APIs</strong>, <strong>SQL</strong> databases, <strong>automated testing</strong> and <strong>CI/CD deployment</strong> — and measure impact with <strong>data analysis</strong> (SQL, Python, Power BI).",
+    "p2": "With a bachelor’s degree in <strong>Computer Engineering</strong>, I work with <strong>Agile methodologies (Scrum/Kanban)</strong>, have <strong>led teams</strong> and facilitated workshops. I speak <strong>4 languages (ES, PT, EN, FR)</strong> and collaborate easily in global, multicultural teams — with clear communication, empathy and a user-first mindset.",
     "languagesTitle": "Languages",
     "levels": {
       "native": "Native",
@@ -57,13 +57,23 @@
       "mobile": "Cross-platform Mobile",
       "web": "Full Stack Web",
       "ux": "UX/UI Design",
-      "tools": "Tools"
+      "data": "Data Analysis",
+      "tools": "Tools & Methods"
     },
     "items": {
       "restApis": "REST APIs",
       "mobileFirst": "Mobile First",
-      "prototyping": "Prototyping & flow validation",
-      "accessibility": "Accessibility (a11y)"
+      "prototyping": "Wireframes & high-fidelity prototypes",
+      "usability": "Usability & user flows",
+      "accessibility": "Accessibility (WCAG)",
+      "responsive": "Responsive design",
+      "testing": "Automated testing (Vitest)",
+      "i18n": "Internationalization (i18n)",
+      "dataCleaning": "Data cleaning & wrangling",
+      "dashboards": "Dashboards & data visualization",
+      "kpis": "KPIs & product metrics",
+      "ciCd": "CI/CD",
+      "agile": "Scrum / Kanban"
     }
   },
   "projects": {
@@ -83,9 +93,9 @@
       "dovela": {
         "kind": "Web Platform",
         "title": "Dovela Seguros",
-        "description": "Self-service portal for a fictional insurer, with an internal back office: step-by-step reimbursement claims with document upload, a PDF receipt with a QR code to track status, a provider network with PDF and Excel export, and internal case handling with SLAs, access roles and Supabase RLS policies. Available in 4 languages, with light/dark mode.",
-        "metric1": "Portals (public + internal)",
-        "metric2": "Access roles",
+        "description": "Self-service web platform for an insurer (case study) with a public portal and an internal back office. It digitizes the whole reimbursement flow: step-by-step claims with document upload, a PDF receipt with a QR code, a provider network exportable to PDF and Excel, and back-office case handling with SLAs, role-based access control (RBAC) and Row Level Security in Supabase (PostgreSQL). Multilingual (4 languages), with light/dark mode, deployed on Vercel.",
+        "metric1": "Portals (public + back office)",
+        "metric2": "Access roles (RBAC)",
         "shots": {
           "1": "Dovela Seguros portal: navy home page with the headline “What matters most, carefully protected.”",
           "2": "Dovela Seguros portal: online services — submit a claim, provider network and claim status.",
@@ -96,11 +106,11 @@
         "highlights": {
           "1": {
             "title": "Step-by-step claims",
-            "text": "A wizard that validates every step and asks only for the documents each profile and product line needs."
+            "text": "A multi-step wizard that validates each step and requests only the documents each profile and product line needs."
           },
           "2": {
             "title": "PDF with QR code",
-            "text": "Receipt generated in the browser; the QR code opens the status lookup on a phone."
+            "text": "Receipt generated in the browser (jsPDF); the QR code opens claim tracking on a phone."
           },
           "3": {
             "title": "Pre-authorizations",
@@ -108,23 +118,23 @@
           },
           "4": {
             "title": "Configurable SLAs",
-            "text": "Deadlines in business or calendar days, holidays, freeze periods and a traffic light per request."
+            "text": "Deadlines in business or calendar days, holidays, freeze periods and a due-date traffic light per request."
           },
           "5": {
             "title": "8 roles with RLS",
-            "text": "Permissions enforced in the database (Supabase RLS and triggers) and an append-only history."
+            "text": "Permissions enforced in the database (Supabase RLS and triggers) and an immutable audit trail."
           },
           "6": {
             "title": "Imports and reports",
-            "text": "Bulk CSV/Excel upload with preview and validation, a dashboard with charts, and exports."
+            "text": "Bulk CSV/Excel upload (SheetJS) with preview and validation, a dashboard with charts, and exports."
           }
         }
       },
       "concierge": {
         "kind": "Web App",
         "title": "Digital Concierge",
-        "description": "Unofficial concept for a digital guest concierge at a luxury hotel in Copacabana: personalized welcome, dining and a jazz bar, curated music journeys and a map to explore the neighborhood. Bilingual interface (EN/PT) with automated tests.",
-        "metric1": "Languages",
+        "description": "Web app (unofficial concept) for a digital guest concierge at a luxury hotel in Copacabana: personalized welcome, dining and a jazz bar, curated music journeys and a neighborhood map. SPA built with React 19 + TypeScript, Vite and Tailwind CSS, bilingual (EN/PT), tested with Vitest and deployed on Netlify.",
+        "metric1": "Languages (EN/PT)",
         "metric2": "Music journeys",
         "shots": {
           "1": "Digital Concierge: welcome card for the Suite 802 guest, with weather and a 24/7 butler.",
@@ -135,7 +145,7 @@
       "checkflow": {
         "kind": "Mobile App",
         "title": "CheckFlow",
-        "description": "Android task manager built with Kotlin: RecyclerView list, local persistence with Room (SQLite), ViewModel and LiveData, and Material Design. Supports 4 languages (PT, ES, EN, FR), light/dark mode and dedicated landscape layouts.",
+        "description": "Native Android task manager built in Kotlin with MVVM architecture (ViewModel + LiveData), offline local persistence with Room (SQLite), RecyclerView and Material Design. Localized into 4 languages (PT, ES, EN, FR), with light/dark theme and landscape-optimized layouts.",
         "metric1": "Languages",
         "metric2": "Themes (light/dark)",
         "shots": {
@@ -148,7 +158,7 @@
       "fogo": {
         "kind": "UX/UI Prototype",
         "title": "Fogo & Fritas",
-        "description": "High-fidelity prototype of a craft burger restaurant website: home page with WhatsApp ordering, menu with cart, an “About us” page, sign-up and login, and order tracking on a map.",
+        "description": "Clickable high-fidelity Figma prototype for a craft burger restaurant website: WhatsApp ordering, menu with cart, an About page, sign-up and login, and order tracking on a map. User-centered design, from user flows to the final UI.",
         "metric1": "Screens",
         "metric2": "Fidelity",
         "shots": {
@@ -159,14 +169,14 @@
       "ponto": {
         "kind": "Web App",
         "title": "Time clock with facial biometrics",
-        "description": "Mobile-first web app with facial biometric authentication, business logic for time tracking and hour calculation, and REST API integration with a Node.js backend.",
+        "description": "Mobile-first time-tracking web app with facial recognition (FaceAPI.js): secure authentication, user management, automatic hour calculation and an admin dashboard with reports, backed by a Node.js REST API with SQLite.",
         "metric1": "Check-in time",
         "metric2": "Accuracy"
       },
       "rewards": {
         "kind": "Web Platform",
         "title": "Educational rewards",
-        "description": "Gamified platform that encourages children's learning through missions, achievements and points. Playful, accessible interface designed for kids.",
+        "description": "Gamified web platform that boosts children’s learning with missions, achievements and a points system. Playful, accessible and responsive interface built with HTML5, CSS3 and JavaScript, with progress saved in LocalStorage.",
         "metric1": "Engagement",
         "metric2": "Accessible"
       }
@@ -188,7 +198,7 @@
     }
   },
   "contact": {
-    "intro": "Got an idea? Let's put it in your pocket! Let's turn your vision into a digital reality.",
+    "intro": "Looking for a full stack and mobile developer who also brings UX/UI and data skills? I’m open to new opportunities and projects. Let’s talk and take your idea from paper to pocket!",
     "channels": {
       "phone": "Phone",
       "email": "Email",
