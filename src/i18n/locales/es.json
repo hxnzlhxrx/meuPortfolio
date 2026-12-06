@@ -28,7 +28,7 @@
   },
   "hero": {
     "greeting": "Hola, soy",
-    "tagline": "Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS) · Diseñador UX/UI · Analista de Datos",
+    "tagline": "Desarrollador Full Stack & Mobile (React · React Native · Kotlin)",
     "ctaProjects": "Ver proyectos",
     "ctaContact": "Contáctame",
     "photoAlt": "Foto de perfil de Hansel Hernandez ({{current}} de {{total}})",

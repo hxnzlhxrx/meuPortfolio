@@ -113,3 +113,7 @@ Reescritura de las tarjetas profesionales en los 4 idiomas para que un reclutado
 - **Proyectos:** descripciones con verbo de impacto + stack + palabras clave verificables (RBAC, Row Level Security, PostgreSQL, audit trail, MVVM, offline, SPA, deploy en Vercel/Netlify); Ponto recupera del legacy la gestión de usuarios y el panel con reportes.
 - **Contacto:** la intro dice para qué rol está disponible el autor ("abierto a nuevas oportunidades").
 - **SEO:** `meta.description` (4 idiomas), `og:description` y `knowsAbout` del JSON-LD con las mismas palabras clave.
+
+## Actualización 2026-12-06 — Título profesional con tecnologías
+
+Aprobado por el autor como prueba: `hero.tagline` pasa de los tres roles ("Desarrollador Full Stack & Mobile Multiplataforma (Android/iOS) · Diseñador UX/UI · Analista de Datos") a **"Desarrollador Full Stack & Mobile (React · React Native · Kotlin)"** (y equivalentes en PT/EN/FR), con las tecnologías más buscadas al principio. UX/UI y datos siguen en Sobre mí, Habilidades y `meta.description`. También el JSON-LD `jobTitle`. `meta.title` no cambia (ya era "Desarrollador Full Stack & Mobile"). Para volver atrás basta con restaurar `hero.tagline` y `jobTitle`.
