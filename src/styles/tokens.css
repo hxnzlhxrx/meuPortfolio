@@ -336,10 +336,15 @@
   }
 }
 
-/* FAB de contacto (MD3 Expressive, algo sobredimensionado): 64 px en móvil, 80 px en escritorio */
+/* FAB de contacto (MD3 Expressive, sobredimensionado sin exagerar): 72 px en móvil, 88 px en
+   escritorio (entre el Medium de 80 y el Large de 96 de MD3) */
 :root {
-  --fab-size: 64px;
-  --fab-radius: 20px;
+  --fab-size: 72px;
+  --fab-radius: 22px;
+  --fab-icon: 32px;
+  /* Llamada a la acción periódica: se despliega, el icono se sacude y el cristal late una vez */
+  --fab-nudge: 1100ms;
+  --fab-nudge-scale: 1.08;
   /* Pulsación: el cristal se hunde y redondea un poco más las esquinas (sigue cuadrado); al
      soltar vuelve con un resorte más largo que el general para que se lea el rebote */
   --fab-press-in: 200ms;
@@ -351,7 +356,8 @@
 
 @media (min-width: 64em) {
   :root {
-    --fab-size: 80px;
-    --fab-radius: 24px;
+    --fab-size: 88px;
+    --fab-radius: 26px;
+    --fab-icon: 36px;
   }
 }

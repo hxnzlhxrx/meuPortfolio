@@ -3,7 +3,7 @@
    texto, y el foco sigue la misma silueta. Solo se animan transform/opacity y la forma del
    cristal; el ancho de la etiqueta (pliegue) es un elemento fijo y pequeño. */
 .fab {
-  --icon: 28px;
+  --icon: var(--fab-icon);
   --pad: calc((var(--fab-size) - var(--icon)) / 2);
 
   position: fixed;
@@ -15,7 +15,7 @@
   height: var(--fab-size);
   min-width: var(--fab-size);
   padding-inline: var(--pad);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -35,11 +35,9 @@
 
 @media (min-width: 64em) {
   .fab {
-    --icon: 32px;
-
     right: var(--space-6);
     bottom: var(--space-6);
-    font-size: 1rem;
+    font-size: var(--text-lg);
   }
 }
 
@@ -168,6 +166,73 @@
   transition: scale var(--fab-press-in) var(--ease-out);
 }
 
+/* Llamada a la acción (data-nudge, la pone el componente tras unos segundos de quietud): se
+   despliega la etiqueta, el icono se sacude y el cristal late una sola vez. Es puntual, no un
+   bucle: el blur solo se repinta durante el latido. */
+.fab[data-nudge='true'] .labelText {
+  max-width: 11em;
+  padding-inline: var(--space-3) var(--space-1);
+  opacity: 1;
+}
+
+.fab[data-nudge='true']::before {
+  border-color: color-mix(in srgb, var(--color-lime) 55%, transparent);
+  animation: fab-pulse var(--fab-nudge) var(--ease-out) both;
+}
+
+.fab[data-nudge='true'] .icon {
+  animation: fab-wiggle var(--fab-nudge) var(--ease-out) 120ms both;
+}
+
+@keyframes fab-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  25% {
+    scale: var(--fab-nudge-scale);
+  }
+
+  50% {
+    scale: 0.98;
+  }
+
+  70% {
+    scale: 1.02;
+  }
+}
+
+@keyframes fab-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  12% {
+    rotate: -18deg;
+    scale: 1.12;
+  }
+
+  28% {
+    rotate: 14deg;
+  }
+
+  44% {
+    rotate: -9deg;
+  }
+
+  60% {
+    rotate: 5deg;
+    scale: 1;
+  }
+
+  76% {
+    rotate: -2deg;
+  }
+}
+
 /* Con el menú móvil abierto no compite con él */
 :global(body:has(header[data-menu='open'])) .fab {
   opacity: 0;
@@ -190,6 +255,12 @@
     scale: 1;
     rotate: 0deg;
     border-radius: var(--fab-radius);
+  }
+
+  /* El componente ya no lanza la llamada a la acción; esto es solo una red de seguridad */
+  .fab[data-nudge='true']::before,
+  .fab[data-nudge='true'] .icon {
+    animation: none;
   }
 }
 

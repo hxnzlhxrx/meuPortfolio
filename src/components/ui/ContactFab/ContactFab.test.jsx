@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
-import { ContactFab } from './ContactFab.jsx';
+import { ContactFab, MAX_NUDGES, NUDGE_IDLE_MS, NUDGE_MS } from './ContactFab.jsx';
 
 /** IntersectionObserver controlable: `intersect(el, bool)` simula entrar/salir de pantalla. */
 let observers = [];
@@ -125,6 +125,78 @@ describe('ContactFab', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  describe('llamada a la acción periódica', () => {
+    // Sin falsear requestAnimationFrame: el mock síncrono del scroll tiene que seguir activo
+    beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] }));
+    afterEach(() => {
+      vi.useRealTimers();
+      delete window.matchMedia;
+    });
+
+    const wait = (ms) => act(() => vi.advanceTimersByTime(ms));
+
+    it('tras unos segundos de quietud se despliega un momento y se recoge', () => {
+      render(<ContactFab />);
+      scrollTo(1000);
+      const fab = getFab();
+      expect(fab).toHaveAttribute('data-nudge', 'false');
+
+      wait(NUDGE_IDLE_MS - 100);
+      expect(fab).toHaveAttribute('data-nudge', 'false');
+      wait(100);
+      expect(fab).toHaveAttribute('data-nudge', 'true');
+      wait(NUDGE_MS);
+      expect(fab).toHaveAttribute('data-nudge', 'false');
+    });
+
+    it('el scroll reinicia la espera y recoge una llamada en curso', () => {
+      render(<ContactFab />);
+      scrollTo(1000);
+      wait(NUDGE_IDLE_MS - 1000);
+      scrollTo(1100);
+      wait(2000); // 2 s desde el último scroll: aún no
+      expect(getFab()).toHaveAttribute('data-nudge', 'false');
+      wait(NUDGE_IDLE_MS);
+      expect(getFab()).toHaveAttribute('data-nudge', 'true');
+      scrollTo(1200);
+      expect(getFab()).toHaveAttribute('data-nudge', 'false');
+    });
+
+    it(`como mucho ${MAX_NUDGES} veces por carga`, () => {
+      render(<ContactFab />);
+      scrollTo(1000);
+      let count = 0;
+      for (let i = 0; i < MAX_NUDGES + 2; i += 1) {
+        wait(NUDGE_IDLE_MS);
+        if (getFab().getAttribute('data-nudge') === 'true') count += 1;
+        wait(NUDGE_MS);
+      }
+      expect(count).toBe(MAX_NUDGES);
+    });
+
+    it('deja de insistir cuando el usuario interactúa con el FAB', () => {
+      render(<ContactFab />);
+      scrollTo(1000);
+      fireEvent.pointerEnter(getFab());
+      wait(NUDGE_IDLE_MS * 3);
+      expect(getFab()).toHaveAttribute('data-nudge', 'false');
+    });
+
+    it('nunca con movimiento reducido', () => {
+      window.matchMedia = vi.fn().mockReturnValue({ matches: true });
+      render(<ContactFab />);
+      scrollTo(1000);
+      wait(NUDGE_IDLE_MS * 2);
+      expect(getFab()).toHaveAttribute('data-nudge', 'false');
+    });
+
+    it('no se lanza mientras sigue en el hero', () => {
+      render(<ContactFab />);
+      wait(NUDGE_IDLE_MS * 2);
+      expect(getFab()).toHaveAttribute('data-nudge', 'false');
+    });
   });
 
   it('etiqueta traducida en los 4 idiomas', async () => {

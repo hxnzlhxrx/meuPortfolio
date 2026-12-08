@@ -12,6 +12,15 @@ const DIRECTION_THRESHOLD = 8;
  */
 const MIN_PRESS_MS = 240;
 
+/** Segundos de quietud (sin scroll) antes de cada llamada a la acción. */
+export const NUDGE_IDLE_MS = 9000;
+/** Lo que dura la llamada: etiqueta desplegada mientras el icono se sacude (≥ --fab-nudge). */
+export const NUDGE_MS = 2400;
+/** Llamadas por carga de página: insiste un poco, sin volverse ruido (y WCAG 2.2.2). */
+export const MAX_NUDGES = 3;
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 /**
  * FAB de contacto (MD3 Expressive): extendido con icono + "Fale comigo", lleva a la sección
  * de contacto. Mismo cristal de tinta que el nav, la tarjeta de idiomas y el BackToTop.
@@ -22,6 +31,9 @@ const MIN_PRESS_MS = 240;
  *   crece un poco al pasar el puntero y al pulsar se hunde y redondea más las esquinas; el
  *   estado pulsado dura al menos MIN_PRESS_MS y al soltar vuelve con un resorte largo.
  *   Con movimiento reducido, sin rebote ni cambio de forma.
+ * - Llamada a la acción: tras NUDGE_IDLE_MS sin scroll se despliega un momento, el icono se
+ *   sacude y el cristal late. Como mucho MAX_NUDGES veces; nunca con la pestaña oculta, con
+ *   movimiento reducido ni después de que el usuario haya interactuado con el FAB.
  *
  * @param {object} props
  * @param {string} [props.href='#contato'] Ancla de la sección de contacto.
@@ -31,6 +43,11 @@ export function ContactFab({ href = '#contato' }) {
   const [pastHero, setPastHero] = useState(false);
   const [nearContact, setNearContact] = useState(false);
   const [expanded, setExpanded] = useState(true);
+  const [nudging, setNudging] = useState(false);
+  const fabRef = useRef(null);
+  const lastActivity = useRef(0); // lo fijan el scroll y el efecto de la llamada
+  const nudgeCount = useRef(0);
+  const engaged = useRef(false);
 
   // Visibilidad tras el hero y pliegue según la dirección del scroll
   useEffect(() => {
@@ -39,6 +56,7 @@ export function ContactFab({ href = '#contato' }) {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      lastActivity.current = Date.now();
       setPastHero(y > window.innerHeight * 0.6);
       const delta = y - anchor;
       if (y <= 0) {
@@ -46,6 +64,7 @@ export function ContactFab({ href = '#contato' }) {
         anchor = y;
       } else if (Math.abs(delta) >= DIRECTION_THRESHOLD) {
         setExpanded(delta < 0);
+        setNudging(false); // el scroll manda: la llamada se recoge
         anchor = y;
       }
     };
@@ -86,7 +105,14 @@ export function ContactFab({ href = '#contato' }) {
 
   useEffect(() => () => clearTimeout(releaseTimer.current), []);
 
+  /** Pasar el puntero, enfocar o pulsar: ya lo ha visto, no hace falta llamar más su atención. */
+  const engage = () => {
+    engaged.current = true;
+  };
+
   const press = () => {
+    engage();
+    setNudging(false); // la animación del latido taparía el hundimiento
     clearTimeout(releaseTimer.current);
     pressStart.current = performance.now();
     setPressed(true);
@@ -107,16 +133,56 @@ export function ContactFab({ href = '#contato' }) {
 
   const visible = pastHero && !nearContact;
 
+  // Llamada a la acción: tras NUDGE_IDLE_MS de quietud con el FAB visible. Se reprograma tras
+  // cada llamada (nudging vuelve a false) y cuenta la quietud desde ese momento.
+  useEffect(() => {
+    if (!visible || nudging || engaged.current || nudgeCount.current >= MAX_NUDGES) {
+      return undefined;
+    }
+    if (window.matchMedia?.(REDUCED_MOTION).matches) return undefined;
+
+    lastActivity.current = Date.now();
+    let timer = 0;
+    const schedule = () => {
+      const wait = lastActivity.current + NUDGE_IDLE_MS - Date.now();
+      timer = setTimeout(tick, Math.max(0, wait));
+    };
+    const tick = () => {
+      if (engaged.current) return undefined;
+      if (Date.now() - lastActivity.current < NUDGE_IDLE_MS) return schedule();
+      const fab = fabRef.current;
+      if (document.hidden || fab?.matches(':hover, :focus-visible')) {
+        lastActivity.current = Date.now();
+        return schedule();
+      }
+      nudgeCount.current += 1;
+      return setNudging(true);
+    };
+    schedule();
+    return () => clearTimeout(timer);
+  }, [visible, nudging]);
+
+  // Fin de la llamada
+  useEffect(() => {
+    if (!nudging) return undefined;
+    const timer = setTimeout(() => setNudging(false), NUDGE_MS);
+    return () => clearTimeout(timer);
+  }, [nudging]);
+
   return (
     <a
+      ref={fabRef}
       href={href}
       className={styles.fab}
       data-contact-fab=""
       data-visible={visible}
       data-expanded={expanded}
       data-pressed={pressed}
+      data-nudge={visible && nudging}
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
+      onPointerEnter={engage}
+      onFocus={engage}
       onPointerDown={press}
       onPointerUp={release}
       onPointerCancel={release}
