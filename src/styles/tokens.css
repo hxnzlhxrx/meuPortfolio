@@ -71,21 +71,23 @@
   --color-purple-neon: var(--pop-purple-300);
   --color-on-purple-neon: var(--pop-ink-950);
 
-  /* Tablero: degradado diagonal tinta violeta + concreto procedural (ver base.css).
-     Las texturas son grises con alfa: toman el tono del violeta que tienen debajo.
-     Se generan con `npm run textures` (scripts/textures/concrete.mjs) */
+  /* Tablero: concreto procedural sobre tinta violeta, en una capa fija (ver base.css).
+     Texturas en bitmap (WebP) generadas con `npm run textures` (scripts/textures): el micro
+     es opaco sobre --pop-night-900 (BOARD_BASE del generador; cambiar los dos a la vez) y el
+     macro, grises con alfa encima. El degradado diagonal va encima como velo translúcido:
+     oscurece hacia --pop-night-950 en las esquinas y aclara hacia --pop-night-800. */
   --color-board: var(--pop-night-950);
   --board-gradient: linear-gradient(
     135deg,
-    /* Pocas paradas y valores cercanos: transición sutil, más luz hacia el centro */
-    var(--pop-night-950) 0%,
-    var(--pop-night-900) 38%,
-    color-mix(in srgb, var(--pop-night-800) 80%, var(--pop-night-900)) 70%,
-    var(--pop-night-950) 100%
+    rgb(8 6 12 / 0.52) 0%,
+    rgb(8 6 12 / 0) 38%,
+    rgb(120 90 150 / 0.14) 70%,
+    rgb(8 6 12 / 0.52) 100%
   );
-  --texture-concrete: url('../assets/textures/concrete.svg');
-  --texture-concrete-macro: url('../assets/textures/concrete-macro.svg');
-  /* Mosaicos de tamaños no múltiplos: el patrón combinado tarda mucho en repetirse */
+  --texture-concrete: url('../assets/textures/concrete.webp');
+  --texture-concrete-macro: url('../assets/textures/concrete-macro.webp');
+  /* Mosaicos de tamaños no múltiplos: el patrón combinado tarda mucho en repetirse.
+     El micro es una imagen de 1024 px (2×) mostrada a 512 px CSS */
   --texture-concrete-size: 512px; /* MICRO_TILE */
   --texture-macro-size: 1440px; /* MACRO_TILE de scripts/textures/concreteTexture.js */
 

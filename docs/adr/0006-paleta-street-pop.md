@@ -146,3 +146,21 @@ A petición del autor: el marrón cuero del tablero no encajaba con el sistema (
 - **Sin costuras:** ruido con `stitchTiles`; la iluminación y los desplazamientos trabajan sobre el ruido repetido con `feTile` fuera del mosaico; la geometría que cruza un borde se repite al otro lado. Cubierto por `scripts/textures/concreteTexture.test.js`.
 - **Coste:** ≤ 32 KB por archivo sin comprimir (~10 KB con gzip). El navegador rasteriza cada mosaico una vez (imagen de fondo, no un filtro en vivo).
 - **Contraste:** ningún texto va directo sobre el tablero (las viñetas, el header de cristal y el footer tienen superficie propia). No cambian los pares de `contrast.test.js`.
+
+## Enmienda 8 (2026-12-09) — el concreto pasa a bitmap y a una capa fija (rendimiento)
+
+Tras publicar la enmienda 7, el autor notó tirones en móvil y en escritorio, cuando antes el movimiento era fluido.
+
+- **Causa:** los dos SVG del concreto llevaban filtros pesados: ruido de 5 octavas, `feDiffuseLighting`, `feDisplacementMap` y `feGaussianBlur` de 14 px. Estaban como fondo del `body`, que mide toda la página. Cada trozo de pantalla nuevo durante el scroll obligaba a recalcular esos filtros.
+- **Ahora:**
+  - El generador (`scripts/textures/concreteTexture.js`) calcula los píxeles en Node: ruido Perlin periódico, iluminación por normales, umbrales para el árido y la arena, y polígonos antialiasados para poros, fisuras y chorreados.
+  - `npm run textures` guarda dos **WebP**, codificados con Pillow (`encode_webp.py`). Regenerarlos requiere Python con Pillow; compilar el sitio no.
+  - `concrete.webp` (micro, 1024 px mostrado a 512 px CSS) va **opaco** sobre `--pop-night-900`: el ruido opaco pesa 3-4 veces menos que en el canal alfa. ~54 KB.
+  - `concrete-macro.webp` (1440 px) son grises con alfa. ~140 KB.
+  - El degradado diagonal pasa a ser un velo translúcido encima (`--board-gradient`).
+- **Capa fija:** el tablero se pinta en `body::before`, `position: fixed`, de 100lvh de alto y con `will-change: transform`. El navegador lo decodifica y pinta una vez; el scroll solo lo desplaza en la GPU. Usar `lvh` evita repintar cuando aparece o desaparece la barra del navegador en móvil. El concreto queda quieto como un muro y la página se desliza por encima.
+- Se eliminan `concrete.svg` y `concrete-macro.svg`.
+- Otros costes continuos que se corrigen a la vez (ya existían antes):
+  - el giro del halo y del anillo del `DevTag` del header pasa a `steps(120)`: anima una propiedad registrada, que repinta en el hilo principal, y así son unos 8-10 repintados por segundo en vez de 60;
+  - el latido del punto "disponible" del footer pasa de `box-shadow` animado a `transform` + `opacity`;
+  - las capturas de proyectos del `CardSwap` se cargan con `loading="lazy"` y `decoding="async"`.

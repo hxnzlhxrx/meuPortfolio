@@ -144,16 +144,38 @@ body {
   font-size: var(--text-md);
   line-height: var(--leading-body);
   color: var(--fg);
-  /* Tablero: concreto procedural (macro: moteado, manchas y fisuras · micro: relieve, árido y
-     poros; dos mosaicos de tamaños distintos) sobre el degradado diagonal tinta violeta */
+  /* Color del lienzo (rebote del scroll, zonas sin capa); el tablero va en body::before */
   background-color: var(--color-board);
-  background-image: var(--texture-concrete-macro), var(--texture-concrete), var(--board-gradient);
-  background-size:
-    var(--texture-macro-size) var(--texture-macro-size),
-    var(--texture-concrete-size) var(--texture-concrete-size),
-    100% 100%;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+/* Tablero: muro de concreto fijo detrás de todo (debajo del canvas de ShapeWaves, z −1).
+   Rendimiento: capa fija del tamaño de la pantalla y compuesta aparte (will-change), así el
+   scroll solo la desplaza en la GPU y nunca vuelve a pintarla; las texturas son bitmaps que se
+   decodifican una vez. Alto 100lvh (pantalla con la barra del navegador oculta): no cambia de
+   tamaño cuando esa barra aparece o desaparece en móvil, así que tampoco se repinta. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background-color: var(--color-board);
+  background-image: var(--board-gradient), var(--texture-concrete-macro), var(--texture-concrete);
+  background-size:
+    100% 100%,
+    var(--texture-macro-size) var(--texture-macro-size),
+    var(--texture-concrete-size) var(--texture-concrete-size);
+  will-change: transform;
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
 }
 
 img,

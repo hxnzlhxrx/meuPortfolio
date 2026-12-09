@@ -94,21 +94,34 @@
 }
 
 .statusDot {
+  position: relative;
   width: 0.6em;
   height: 0.6em;
   flex: none;
   border-radius: 50%;
   background: var(--color-lime);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lime) 60%, transparent);
+}
+
+/* Onda del latido: un círculo que crece y se desvanece. Solo transform + opacity (se anima en
+   la GPU); antes era un box-shadow animado, que repintaba en cada fotograma sin parar */
+.statusDot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-lime) 60%, transparent);
   animation: status-pulse 1.8s var(--ease-out) infinite;
 }
 
 @keyframes status-pulse {
-  70% {
-    box-shadow: 0 0 0 0.55em transparent;
+  from {
+    opacity: 1;
+    transform: scale(1);
   }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.8);
   }
 }
 

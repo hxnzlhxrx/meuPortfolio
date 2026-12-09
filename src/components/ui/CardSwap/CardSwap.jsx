@@ -95,7 +95,13 @@ const ItemCard = ({ item }) => (
       )}
       {item.image && (
         <div className={styles.media}>
-          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
+          <img
+            src={item.image}
+            alt={item.alt ?? item.title ?? ''}
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )}
     </div>
@@ -383,8 +389,22 @@ const CardSwap = forwardRef(
           0.9,
           dt,
         );
-        [state.px, state.pvx] = scalar(state.px, state.pvx, reduce ? 0 : state.tx, TAU * 1.1, 1, dt);
-        [state.py, state.pvy] = scalar(state.py, state.pvy, reduce ? 0 : state.ty, TAU * 1.1, 1, dt);
+        [state.px, state.pvx] = scalar(
+          state.px,
+          state.pvx,
+          reduce ? 0 : state.tx,
+          TAU * 1.1,
+          1,
+          dt,
+        );
+        [state.py, state.pvy] = scalar(
+          state.py,
+          state.pvy,
+          reduce ? 0 : state.ty,
+          TAU * 1.1,
+          1,
+          dt,
+        );
         if (
           Math.abs(state.spread - spreadTarget) > 0.0005 ||
           Math.abs(state.spreadV) > 0.0005 ||

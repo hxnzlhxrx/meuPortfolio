@@ -1,21 +1,50 @@
 /**
- * Escribe las texturas de concreto del tablero en src/assets/textures/ (npm run textures).
- * Deterministas: volver a ejecutarlo sin cambiar el generador da los mismos archivos.
+ * Calcula las texturas de concreto del tablero y las guarda como WebP en
+ * src/assets/textures/ (npm run textures). Deterministas: mismos píxeles en cada ejecución.
+ * La codificación WebP la hace Pillow (scripts/textures/encode_webp.py): solo hace falta
+ * Python con Pillow para regenerarlas, no para compilar el sitio.
  */
-import { writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildMacroSvg, buildMicroSvg, TEXTURE_BUDGET } from './concreteTexture.js';
+import { BOARD_BASE, renderMacro, renderMicro, TEXTURE_BUDGET, toRGBA } from './concreteTexture.js';
 
-const out = (name) => fileURLToPath(new URL(`../../src/assets/textures/${name}`, import.meta.url));
+const here = (path) => fileURLToPath(new URL(path, import.meta.url));
+const python = process.env.PYTHON ?? 'python';
+const work = mkdtempSync(join(tmpdir(), 'concrete-'));
 
-for (const [name, svg] of [
-  ['concrete.svg', buildMicroSvg()],
-  ['concrete-macro.svg', buildMacroSvg()],
-]) {
-  const bytes = Buffer.byteLength(svg);
-  if (bytes > TEXTURE_BUDGET) {
-    throw new Error(`${name}: ${bytes} B supera el presupuesto de ${TEXTURE_BUDGET} B`);
+try {
+  // Micro opaco sobre el violeta base; macro con alfa (va encima)
+  for (const [name, canvas, base, quality, alphaQuality] of [
+    ['concrete.webp', renderMicro(), BOARD_BASE, 72, 100],
+    ['concrete-macro.webp', renderMacro(), undefined, 72, 55],
+  ]) {
+    const raw = join(work, `${name}.rgba`);
+    writeFileSync(raw, toRGBA(canvas, base));
+    const out = here(`../../src/assets/textures/${name}`);
+    const result = spawnSync(
+      python,
+      [
+        here('./encode_webp.py'),
+        raw,
+        String(canvas.size),
+        String(canvas.size),
+        out,
+        String(quality),
+        String(alphaQuality),
+        base ? 'opaque' : 'alpha',
+      ],
+      { stdio: 'inherit' },
+    );
+    if (result.status !== 0) throw new Error(`No se pudo codificar ${name} (¿Python con Pillow?)`);
+    const bytes = statSync(out).size;
+    if (bytes > TEXTURE_BUDGET) {
+      throw new Error(`${name}: ${bytes} B supera el presupuesto de ${TEXTURE_BUDGET} B`);
+    }
+    console.log(`${name}: ${canvas.size}×${canvas.size} px, ${(bytes / 1024).toFixed(1)} KB`);
   }
-  writeFileSync(out(name), svg);
-  console.log(`${name}: ${(bytes / 1024).toFixed(1)} KB`);
+} finally {
+  rmSync(work, { recursive: true, force: true });
 }

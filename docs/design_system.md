@@ -2,7 +2,7 @@
 
 > Fuente de verdad del código: `src/styles/tokens.css`. Si este documento y el CSS difieren, **se corrige el documento o el CSS en el mismo cambio**.
 > Responsable gishikoMichi: `design-systems-visual-language`. Skills: `design-systems`, `visual-design`, `motion-design`, `reduced-motion`, `accessibility`.
-> Dirección vigente: [ADR-0004](./adr/0004-popart-monocromo-bungee.md) (letras cuadradas Bungee, formas) + [ADR-0006](./adr/0006-paleta-street-pop.md) (viñetas monocromas; rojo `#ff2d34`, lima, naranja `#ff7607` y púrpura `#7734c4` solo como acento, con degradado radial; tablero tinta violeta + concreto procedural (enm. 7); glow púrpura). Muestra visual: `docs/specimens/tipografia-popart.html`.
+> Dirección vigente: [ADR-0004](./adr/0004-popart-monocromo-bungee.md) (letras cuadradas Bungee, formas) + [ADR-0006](./adr/0006-paleta-street-pop.md) (viñetas monocromas; rojo `#ff2d34`, lima, naranja `#ff7607` y púrpura `#7734c4` solo como acento, con degradado radial; tablero tinta violeta + concreto procedural en bitmap sobre una capa fija (enm. 7 y 8); glow púrpura). Muestra visual: `docs/specimens/tipografia-popart.html`.
 
 ## 1. Arquitectura de tokens
 
@@ -25,20 +25,20 @@ Todos los **fondos son papel o tinta**. El color aparece **solo** en pinceladas,
 
 ### 2.2 Primitivos
 
-| Token                                | Hex                               | Nombre                                     |
-| ------------------------------------ | --------------------------------- | ------------------------------------------ |
-| `--pop-paper-50`                     | `#FFFDF5`                         | Papel                                      |
-| `--pop-paper-200`                    | `#E9E6DC`                         | Papel sombra                               |
-| `--pop-gray-400`                     | `#BDBAB0`                         | Gris claro (texto secundario sobre tinta)  |
-| `--pop-gray-700`                     | `#4A4843`                         | Gris oscuro (texto secundario sobre papel) |
-| `--pop-ink-800`                      | `#1C1C1C`                         | Tinta elevada                              |
-| `--pop-ink-950`                      | `#0A0A0A`                         | Tinta                                      |
-| `--pop-accent-500`                   | `#E3120B`                         | Rojo pop (acento)                          |
-| `--pop-accent-700`                   | `#9E0C07`                         | Rojo sombra                                |
-| `--pop-purple-500`                   | `#7734C4`                         | Púrpura rgb(119 52 196) (ADR-0006, enm. 6) |
-| `--pop-purple-450` / `-600`          | `#8240D0` / `#6A2BB3`             | Luz / subtono del degradado púrpura        |
-| `--pop-purple-700`                   | `#4A1784`                         | Extrusión púrpura                          |
-| `--pop-purple-200` / `-300` / `-400` | `#BB93F2` / `#A678EA` / `#9A5CE0` | Púrpura neón (sobre tinta)                 |
+| Token                                | Hex                               | Nombre                                       |
+| ------------------------------------ | --------------------------------- | -------------------------------------------- |
+| `--pop-paper-50`                     | `#FFFDF5`                         | Papel                                        |
+| `--pop-paper-200`                    | `#E9E6DC`                         | Papel sombra                                 |
+| `--pop-gray-400`                     | `#BDBAB0`                         | Gris claro (texto secundario sobre tinta)    |
+| `--pop-gray-700`                     | `#4A4843`                         | Gris oscuro (texto secundario sobre papel)   |
+| `--pop-ink-800`                      | `#1C1C1C`                         | Tinta elevada                                |
+| `--pop-ink-950`                      | `#0A0A0A`                         | Tinta                                        |
+| `--pop-accent-500`                   | `#E3120B`                         | Rojo pop (acento)                            |
+| `--pop-accent-700`                   | `#9E0C07`                         | Rojo sombra                                  |
+| `--pop-purple-500`                   | `#7734C4`                         | Púrpura rgb(119 52 196) (ADR-0006, enm. 6)   |
+| `--pop-purple-450` / `-600`          | `#8240D0` / `#6A2BB3`             | Luz / subtono del degradado púrpura          |
+| `--pop-purple-700`                   | `#4A1784`                         | Extrusión púrpura                            |
+| `--pop-purple-200` / `-300` / `-400` | `#BB93F2` / `#A678EA` / `#9A5CE0` | Púrpura neón (sobre tinta)                   |
 | `--pop-night-950` / `-900` / `-800`  | `#121017` / `#1D1826` / `#2A2136` | Tinta violeta del tablero (ADR-0006, enm. 7) |
 
 ### 2.3 Semánticos y tonos
