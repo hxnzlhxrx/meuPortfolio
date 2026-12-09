@@ -13,7 +13,9 @@ import {
 } from './concreteTexture.js';
 
 // Vitest corre desde la raíz del proyecto (en jsdom, import.meta.url no es una ruta de disco)
-const asset = (name) => readFileSync(resolve('src/assets/textures', name), 'utf8');
+// Sin \r: con core.autocrlf, un checkout en Windows guarda los SVG con CRLF
+const asset = (name) =>
+  readFileSync(resolve('src/assets/textures', name), 'utf8').replace(/\r\n/g, '\n');
 
 function parse(svg) {
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
