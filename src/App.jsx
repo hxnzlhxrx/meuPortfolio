@@ -9,12 +9,16 @@ import { About } from '@/sections/About/About.jsx';
 import { Contact } from '@/sections/Contact/Contact.jsx';
 import { Education } from '@/sections/Education/Education.jsx';
 import { Hero } from '@/sections/Hero/Hero.jsx';
+import { Process } from '@/sections/Process/Process.jsx';
 import { Projects } from '@/sections/Projects/Projects.jsx';
+import { Services } from '@/sections/Services/Services.jsx';
 import { Skills } from '@/sections/Skills/Skills.jsx';
 
 /**
  * Página única en bento de cómic (ADR-0005). El orden de las secciones es el
- * orden de lectura y el visual: Hero · Sobre+Habilidades · Projetos · Formação+Contato.
+ * orden de lectura y el visual: Hero · Sobre · Serviços · Habilidades · Projetos · Processo ·
+ * Formação · Contato. Serviços y Processo hablan al cliente (personas y empresas que quieren
+ * contratar); el resto, también a reclutadores.
  */
 export default function App() {
   return (
@@ -53,8 +57,10 @@ export default function App() {
       <BentoBoard id="conteudo" tabIndex={-1}>
         <Hero />
         <About />
+        <Services />
         <Skills />
         <Projects />
+        <Process />
         <Education />
         <Contact />
       </BentoBoard>

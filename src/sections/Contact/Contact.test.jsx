@@ -46,4 +46,17 @@ describe('Contact (heurísticas de Nielsen)', () => {
       expect(link.querySelector('svg')).not.toBeNull();
     }
   });
+
+  it('WhatsApp: abre wa.me con el número del teléfono y un primer mensaje ya escrito', async () => {
+    await i18n.changeLanguage('es');
+    render(<Contact />);
+    const link = screen.getByRole('link', { name: /^Escríbeme por WhatsApp/ });
+    const url = new URL(link.getAttribute('href'));
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.pathname).toBe('/5521984188338');
+    expect(url.searchParams.get('text')).toBe(
+      'Hola, Hansel. Vi tu portafolio y quiero hablar de un proyecto.',
+    );
+    expect(link).toHaveAttribute('target', '_blank');
+  });
 });

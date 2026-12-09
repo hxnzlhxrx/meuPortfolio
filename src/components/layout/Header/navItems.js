@@ -1,6 +1,7 @@
 /** Enlaces de navegación. Los IDs se mantienen en portugués (compatibles con el legacy). */
 export const NAV_ITEMS = [
   { href: '#sobre', key: 'nav.about' },
+  { href: '#servicos', key: 'nav.services' },
   { href: '#habilidades', key: 'nav.skills' },
   { href: '#projetos', key: 'nav.projects' },
   { href: '#formacao', key: 'nav.education' },

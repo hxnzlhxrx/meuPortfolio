@@ -27,3 +27,18 @@ export const contactChannels = [
     external: true,
   },
 ];
+
+const phone = contactChannels.find((channel) => channel.id === 'phone');
+/** Número internacional sin `+` ni separadores, como lo pide wa.me (sale del teléfono). */
+export const WHATSAPP_NUMBER = phone.href.replace(/\D/g, '');
+
+/**
+ * Enlace de WhatsApp (wa.me) con un primer mensaje ya escrito: en Brasil es el canal con el
+ * que más clientes escriben. Fuera de `contactChannels` a propósito: no es un perfil público
+ * (`sameAs` del JSON-LD) sino otra forma de escribir al mismo teléfono.
+ *
+ * @param {string} message Mensaje inicial, ya traducido.
+ */
+export function whatsappHref(message) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

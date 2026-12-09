@@ -29,6 +29,17 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     expect(container.querySelector('#contato')).not.toBeNull();
   });
 
+  it('Hero: una línea para clientes bajo el título lleva a Serviços', () => {
+    const { container } = render(<App />);
+    const hero = container.querySelector('#top');
+    expect(hero).toHaveTextContent(/sob medida para pessoas e empresas/);
+    expect(within(hero).getByRole('link', { name: /^Ver serviços/ })).toHaveAttribute(
+      'href',
+      '#servicos',
+    );
+    expect(container.querySelector('#servicos')).not.toBeNull();
+  });
+
   it('CA-1.5: cambiar a EN traduce, actualiza <html lang> y aria-pressed', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -82,7 +93,8 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     const { container } = render(<App />);
     const cells = container.querySelectorAll('main > section [data-cell]');
     // 5 grupos de habilidades (con Análisis de datos) + 6 proyectos + Contacto en 2 viñetas
-    expect(cells.length).toBe(18);
+    // + Serviços (intro + 4 servicios) + Processo (pasos, motivos, preguntas frecuentes)
+    expect(cells.length).toBe(26);
     for (const cell of cells) {
       expect(cell.querySelector(':scope > [data-depth]')).not.toBeNull();
     }
@@ -91,7 +103,16 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
   it('ADR-0005: cada sección del bento es un <section> nombrado, en orden de lectura', () => {
     const { container } = render(<App />);
     const ids = [...container.querySelectorAll('main > section')].map((s) => s.id);
-    expect(ids).toEqual(['top', 'sobre', 'habilidades', 'projetos', 'formacao', 'contato']);
+    expect(ids).toEqual([
+      'top',
+      'sobre',
+      'servicos',
+      'habilidades',
+      'projetos',
+      'processo',
+      'formacao',
+      'contato',
+    ]);
     for (const section of container.querySelectorAll('main > section')) {
       const label = document.getElementById(section.getAttribute('aria-labelledby'));
       expect(label).not.toBeNull();
@@ -179,16 +200,15 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     );
   });
 
-  it('Contacto: la CTA a todo el ancho ofrece escribir un email y ver los proyectos', () => {
+  it('Contacto: la CTA a todo el ancho ofrece contar un proyecto y ver los proyectos', () => {
     render(<App />);
     const section = document.getElementById('contato');
     expect(within(section).getByRole('heading', { level: 2 })).toHaveAccessibleName(
       'Vamos conversar?',
     );
-    expect(within(section).getByRole('link', { name: 'Escreva para mim' })).toHaveAttribute(
-      'href',
-      'mailto:hanzlhero@gmail.com',
-    );
+    // Email con asunto y guía ya escritos (el cliente no parte de una hoja en blanco)
+    const cta = within(section).getByRole('link', { name: 'Conte sobre seu projeto' });
+    expect(cta.getAttribute('href')).toMatch(/^mailto:hanzlhero@gmail\.com\?subject=.+&body=.+/);
     expect(
       within(section).getByRole('link', { name: /Ver meus projetos no GitHub/ }),
     ).toHaveAttribute('href', 'https://github.com/hxnzlhxrx');
@@ -209,12 +229,19 @@ describe('App — criterios de aceptación F1 (docs/requirements.md §4)', { tim
     );
   });
 
-  it('RF-02: la navegación principal enlaza las 5 secciones', () => {
+  it('RF-02: la navegación principal enlaza las 6 secciones', () => {
     render(<App />);
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     const hrefs = within(nav)
       .getAllByRole('link')
       .map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['#sobre', '#habilidades', '#projetos', '#formacao', '#contato']);
+    expect(hrefs).toEqual([
+      '#sobre',
+      '#servicos',
+      '#habilidades',
+      '#projetos',
+      '#formacao',
+      '#contato',
+    ]);
   });
 });

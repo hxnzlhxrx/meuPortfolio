@@ -60,6 +60,21 @@
   border-block-end: 0;
 }
 
+/* Línea para clientes bajo el título: beneficio + enlace a Serviços */
+.pitch {
+  max-width: 46ch;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  color: var(--fg);
+  text-shadow: var(--text-halo);
+}
+
+.pitchLink {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .ctas {
   --cluster-gap: var(--space-4);
 

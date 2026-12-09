@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hansel Hernandez — Desenvolvedor Full Stack & Mobile",
-    "description": "Portfólio de Hansel Hernandez, desenvolvedor full stack e mobile multiplataforma (Android/iOS) com React, TypeScript, Node.js, React Native, Flutter e Kotlin, UX/UI designer e analista de dados (SQL, Python, Power BI)."
+    "description": "Hansel Hernandez, desenvolvedor full stack e mobile (Android/iOS) e UX/UI designer. Crio sites, apps, protótipos e dashboards sob medida para pessoas e empresas com React, React Native, Flutter, Kotlin e Power BI."
   },
   "a11y": {
     "skipLink": "Pular para o conteúdo",
@@ -13,6 +13,7 @@
   },
   "nav": {
     "about": "Sobre",
+    "services": "Serviços",
     "skills": "Habilidades",
     "projects": "Projetos",
     "education": "Formação",
@@ -29,6 +30,8 @@
   "hero": {
     "greeting": "Olá, eu sou",
     "tagline": "Desenvolvedor Full Stack & Mobile Multiplataforma (Android/iOS)",
+    "pitch": "Crio sites, apps e dashboards sob medida para pessoas e empresas, da ideia ao lançamento.",
+    "ctaServices": "Ver serviços",
     "ctaProjects": "Ver projetos",
     "ctaContact": "Entrar em contato",
     "photoAlt": "Foto de perfil de Hansel Hernandez ({{current}} de {{total}})",
@@ -37,8 +40,10 @@
   },
   "sections": {
     "about": "Quem é Hansel?",
+    "services": "Vamos criar juntos?",
     "skills": "Habilidades",
     "projects": "Projetos",
+    "process": "Como trabalhamos",
     "education": "Formação",
     "contact": "Vamos conversar?"
   },
@@ -50,6 +55,73 @@
       "native": "Nativo",
       "advanced": "Avançado",
       "intermediate": "Intermediário"
+    }
+  },
+  "services": {
+    "eyebrow": "Serviços",
+    "intro": "Transformo sua ideia ou seu processo em um site, um app ou um sistema que seus clientes usam sem manual. Sob medida, não de template.",
+    "audienceTitle": "Para quem",
+    "audience": {
+      "founders": "Empreendedores",
+      "freelancers": "Profissionais autônomos",
+      "smallBusiness": "Pequenos negócios",
+      "companies": "Empresas e times de produto"
+    },
+    "cta": "Conte sobre seu projeto",
+    "ctaNote": "Eu mesmo respondo. A primeira conversa não tem custo.",
+    "fitLabel": "Ideal se:",
+    "deliverables": "O que inclui",
+    "caseLink": "Ver caso real: {{title}}",
+    "items": {
+      "web": {
+        "title": "Sites e plataformas web",
+        "text": "Uma presença online que trabalha por você 24 horas: de uma landing page que transforma visitas em contatos a um portal com área do cliente e painel de gestão.",
+        "fit": "seu negócio depende só das redes sociais ou seu site atual não gera contatos.",
+        "tags": {
+          "landing": "Landing pages",
+          "corporate": "Sites institucionais",
+          "portal": "Portais e painéis de gestão",
+          "seo": "SEO e carregamento rápido",
+          "multilingual": "Multilíngue"
+        }
+      },
+      "mobile": {
+        "title": "Apps para Android e iOS",
+        "text": "Seu serviço no bolso dos seus clientes ou da sua equipe: apps rápidos, fáceis de usar e que continuam funcionando sem internet.",
+        "fit": "seus clientes voltam com frequência ou sua equipe trabalha na rua e precisa registrar dados.",
+        "tags": {
+          "crossPlatform": "Android e iOS com um só código",
+          "native": "Android nativo (Kotlin)",
+          "offline": "Funciona sem internet",
+          "internal": "Apps internos para equipes"
+        }
+      },
+      "ux": {
+        "title": "Design UX/UI e protótipos",
+        "text": "Valide sua ideia antes de investir em desenvolvimento: desenho os fluxos e a interface e entrego um protótipo navegável no Figma para testar com usuários ou apresentar a sócios e investidores.",
+        "fit": "você tem uma ideia e quer vê-la funcionando antes de construir, ou seu produto atual confunde quem usa.",
+        "tags": {
+          "prototype": "Protótipos navegáveis no Figma",
+          "redesign": "Redesign de interfaces",
+          "audit": "Auditoria de usabilidade",
+          "accessibility": "Acessibilidade (WCAG)"
+        }
+      },
+      "data": {
+        "title": "Dados, dashboards e automação",
+        "text": "Decida com números, não no achismo: organizo seus dados, crio dashboards com os indicadores que importam e automatizo os relatórios que hoje você faz à mão.",
+        "fit": "você passa horas montando planilhas ou não sabe ao certo o que vende, quanto custa e o que funciona.",
+        "tags": {
+          "dashboards": "Dashboards no Power BI",
+          "sqlPython": "SQL e Python",
+          "reports": "Relatórios automáticos",
+          "kpis": "Indicadores de negócio (KPIs)"
+        }
+      }
+    },
+    "mail": {
+      "subject": "Quero conversar sobre um projeto",
+      "body": "Olá, Hansel!\n\nQuero criar (site, app, protótipo, dashboard…):\n\nÉ para (pessoa, negócio ou empresa):\n\nO problema que quero resolver:\n\nPrazo ideal:\n\nOrçamento aproximado (opcional):\n\nAté breve!"
     }
   },
   "skills": {
@@ -182,6 +254,80 @@
       }
     }
   },
+  "process": {
+    "intro": "Sem surpresas: antes de começar, você sabe o que vamos fazer, quanto custa e quando fica pronto.",
+    "steps": {
+      "talk": {
+        "title": "A gente conversa",
+        "text": "Você me conta sua ideia ou o problema que quer resolver. Eu pergunto, entendo seu negócio e digo com honestidade se posso ajudar.",
+        "output": "Um primeiro diagnóstico, sem custo"
+      },
+      "proposal": {
+        "title": "Proposta clara",
+        "text": "Definimos juntos o escopo e eu coloco tudo por escrito: o que inclui, em quanto tempo e com qual investimento.",
+        "output": "Escopo, prazo e preço por escrito"
+      },
+      "build": {
+        "title": "Design e desenvolvimento",
+        "text": "Primeiro desenho e validamos juntos; depois construo por etapas. Você vê avanços reais e opina durante todo o caminho.",
+        "output": "Entregas parciais para revisar"
+      },
+      "launch": {
+        "title": "Lançamento e suporte",
+        "text": "Publico, testo em dispositivos reais e mostro como usar. Depois continuo disponível para ajustes e melhorias.",
+        "output": "Sua solução no ar e documentada"
+      }
+    },
+    "why": {
+      "title": "Por que comigo?",
+      "items": {
+        "oneContact": {
+          "title": "Uma só pessoa, da ideia ao lançamento",
+          "text": "Design, desenvolvimento e dados sem intermediários: menos reuniões, menos ruído e decisões mais rápidas."
+        },
+        "languages": {
+          "title": "Falo a sua língua",
+          "text": "Atendo em português, espanhol, inglês ou francês, onde você estiver."
+        },
+        "people": {
+          "title": "Pensado para quem usa",
+          "text": "Interfaces claras e acessíveis que seus clientes entendem de primeira."
+        },
+        "growth": {
+          "title": "Pronto para crescer",
+          "text": "Código testado e organizado, preparado para novas funções quando o seu negócio pedir."
+        }
+      }
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": {
+        "cost": {
+          "q": "Quanto custa um projeto?",
+          "a": "Depende do escopo: uma landing page não é o mesmo que um app com painel de gestão. Depois da conversa, você recebe uma proposta com o preço definido, sem custos escondidos."
+        },
+        "time": {
+          "q": "Quanto tempo leva?",
+          "a": "Uma landing page pode ficar pronta em poucas semanas; um app ou uma plataforma completa leva mais. O prazo exato fica por escrito na proposta."
+        },
+        "abroad": {
+          "q": "Você atende clientes de outros países?",
+          "a": "Sim. Trabalho de forma remota, em 4 idiomas, e combinamos as reuniões de acordo com o seu fuso horário."
+        },
+        "start": {
+          "q": "Não entendo nada de tecnologia. Posso falar com você mesmo assim?",
+          "a": "Claro. Basta me contar o que você quer alcançar: eu transformo isso em uma solução e explico cada decisão sem tecniquês."
+        },
+        "after": {
+          "q": "O que acontece depois do lançamento?",
+          "a": "Entrego os acessos e a documentação para que o projeto seja seu, e continuo disponível para manutenção, melhorias e novas funções."
+        }
+      },
+      "more": "Tem outra dúvida? Escreva e eu respondo pessoalmente.",
+      "cta": "Enviar uma pergunta",
+      "mailSubject": "Uma pergunta sobre seus serviços"
+    }
+  },
   "education": {
     "items": {
       "dataAnalysis": "Análise de Dados",
@@ -198,7 +344,7 @@
     }
   },
   "contact": {
-    "intro": "Procurando um desenvolvedor full stack e mobile que também domina UX/UI e dados? Estou aberto a novas oportunidades e projetos. Vamos conversar e levar sua ideia do papel para o bolso!",
+    "intro": "Tem uma ideia para lançar, um processo para digitalizar ou uma vaga no seu time? Me conte e vamos levar sua ideia do papel para o bolso!",
     "channels": {
       "phone": "Telefone",
       "email": "Email",
@@ -206,7 +352,9 @@
       "github": "GitHub",
       "behance": "Behance"
     },
-    "ctaEmail": "Escreva para mim",
+    "ctaEmail": "Conte sobre seu projeto",
+    "whatsapp": "Chamar no WhatsApp",
+    "whatsappMessage": "Olá, Hansel! Vi seu portfólio e quero conversar sobre um projeto.",
     "ctaProjects": "Ver meus projetos no GitHub",
     "channelsTitle": "Onde me encontrar",
     "copyEmail": "Copiar email",
@@ -218,7 +366,7 @@
     "madeWith": "Feito com React e Vite",
     "updated": "Atualizado em",
     "by": "Design e código por",
-    "available": "Disponível para novas oportunidades",
+    "available": "Disponível para projetos e novas oportunidades",
     "navTitle": "Navegação",
     "contactTitle": "Contato",
     "quote": "O futuro se programa hoje.",

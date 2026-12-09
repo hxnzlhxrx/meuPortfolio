@@ -128,6 +128,13 @@ const PATHS = {
       <path d="M12.5 3a17 17 0 0 1 0 18" />
     </>
   ),
+  whatsapp: (
+    // brand-whatsapp
+    <>
+      <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+      <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+    </>
+  ),
   chevronDown: <path d="M6 9l6 6l6 -6" />,
   check: <path d="M5 12l5 5l10 -10" />,
 };

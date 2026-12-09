@@ -18,7 +18,7 @@ describe('Footer', () => {
     expect(footer).toHaveTextContent('Hansel');
     expect(footer).toHaveTextContent('Hernandez');
     expect(footer).toHaveTextContent('Desenvolvedor Full Stack & Mobile');
-    expect(footer).toHaveTextContent('Disponível para novas oportunidades');
+    expect(footer).toHaveTextContent('Disponível para projetos e novas oportunidades');
   });
 
   it('© con el año actual, sin claves de i18n sin traducir', () => {
@@ -36,12 +36,13 @@ describe('Footer', () => {
     expect(footer).toHaveTextContent('Atualizado em');
   });
 
-  it('navegación del pie con las 5 secciones', () => {
+  it('navegación del pie con las 6 secciones', () => {
     renderFooter();
     const nav = screen.getByRole('navigation', { name: 'Navegação' });
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '#sobre',
+      '#servicos',
       '#habilidades',
       '#projetos',
       '#formacao',

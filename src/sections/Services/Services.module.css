@@ -1,0 +1,70 @@
+/* Viñeta de entrada: la CTA no se estira a todo el ancho de la columna */
+.intro {
+  gap: var(--space-5);
+}
+
+/* Promesa principal: grande, en tinta sobre papel */
+.pitch {
+  max-width: 36ch;
+  font-size: var(--text-display-s);
+  font-weight: 800;
+  line-height: var(--leading-snug);
+  color: var(--fg);
+  text-shadow: var(--text-halo);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* Aclaración bajo la CTA (reduce la ansiedad de "escribir a un desconocido") */
+.note {
+  margin-block-start: calc(-1 * var(--space-2));
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-shadow: var(--text-halo);
+}
+
+/* Tarjeta de servicio: el enlace al caso real queda siempre abajo */
+.card {
+  height: 100%;
+}
+
+/* Títulos de servicio: tope algo menor que el general de m para que quepan junto al
+   sticker en una tarjeta de 4 columnas (mismo criterio que Habilidades) */
+.cardTitle[data-size] {
+  font-size: min(var(--text-display-m), 7.4cqi);
+}
+
+/* "Ideal si…": el cliente se reconoce en su situación */
+.fit {
+  max-width: var(--measure);
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--stroke-l) solid var(--pop);
+  color: var(--fg);
+  font-weight: 600;
+  text-shadow: var(--text-halo);
+}
+
+.fit strong {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-start: auto;
+  font-weight: 800;
+  color: var(--fg);
+  text-shadow: var(--text-halo);
+}
+
+.caseLink:hover {
+  text-decoration-thickness: 0.25em;
+}

@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/Button/Button.jsx';
 import { GraffitiTitle } from '@/components/ui/GraffitiTitle/GraffitiTitle.jsx';
 import { Icon } from '@/components/ui/Icon/Icon.jsx';
 import { Toast } from '@/components/ui/Toast/Toast.jsx';
-import { contactChannels } from '@/data/contact.js';
+import { contactChannels, whatsappHref } from '@/data/contact.js';
+import { projectMailto } from '@/data/services.js';
 import { useToast } from '@/hooks/useToast.js';
 import shared from '../bento.module.css';
 import styles from './Contact.module.css';
@@ -19,7 +20,8 @@ const github = contactChannels.find((channel) => channel.id === 'github');
 /**
  * Contacto: cierre del tablero a todo el ancho, con el mayor peso visual de la página
  * después del Hero. Viñeta roja (color de acción principal) con título XL y dos CTAs:
- * escribir un email y ver los proyectos en GitHub; al lado, los 5 canales.
+ * contar un proyecto (email con asunto y guía ya escritos: el cliente no parte de una hoja
+ * en blanco) y ver los proyectos en GitHub; al lado, los 5 canales (email directo incluido).
  *
  * "Copiar email" previene el callejón sin salida de `mailto:` sin cliente de correo
  * (Nielsen #5) y confirma con un aviso; si el portapapeles falla, el aviso muestra el
@@ -28,6 +30,7 @@ const github = contactChannels.find((channel) => channel.id === 'github');
 export function Contact() {
   const { t } = useTranslation();
   const [toast, notify] = useToast(3000);
+  const mailto = projectMailto(email.value, t('services.mail.subject'), t('services.mail.body'));
 
   async function copyEmail() {
     try {
@@ -75,9 +78,21 @@ export function Contact() {
           />
           <p className={styles.pitch}>{t('contact.intro')}</p>
           <div className={styles.actions}>
-            <Button href={email.href} size="lg">
+            <Button href={mailto} size="lg">
               <Icon name="email" size={22} />
               {t('contact.ctaEmail')}
+            </Button>
+            <Button
+              href={whatsappHref(t('contact.whatsappMessage'))}
+              size="lg"
+              variant="secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="whatsapp" size={22} />
+              {t('contact.whatsapp')}
+              <Icon name="external" size={18} />
+              <span className="sr-only">{t('a11y.opensInNewTab')}</span>
             </Button>
             <Button
               href={github.href}
@@ -91,7 +106,7 @@ export function Contact() {
               <Icon name="external" size={18} />
               <span className="sr-only">{t('a11y.opensInNewTab')}</span>
             </Button>
-            <Button size="lg" variant="secondary" onClick={copyEmail}>
+            <Button size="lg" variant="ghost" onClick={copyEmail}>
               <Icon name="copy" size={22} />
               {t('contact.copyEmail')}
             </Button>

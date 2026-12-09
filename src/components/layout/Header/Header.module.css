@@ -97,6 +97,18 @@
   --stroke-color: var(--color-purple-neon);
 }
 
+/* 1024–1279 px: 6 enlaces (con Serviços) junto a la firma y el idioma. Se aprietan el
+   hueco y el tracking para que quepan en una línea también en FR, el idioma más largo */
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .list {
+    column-gap: var(--space-3);
+  }
+
+  .link {
+    letter-spacing: 0.04em;
+  }
+}
+
 /* Sección visible: la pincelada queda fija */
 .link[aria-current='location'] {
   background-size: 100% 0.35em;

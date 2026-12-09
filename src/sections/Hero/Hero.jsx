@@ -76,6 +76,15 @@ export function Hero() {
             {t('hero.tagline')}
           </TornPaper>
 
+          {/* Para clientes: qué puede hacer por ellos, dicho en su idioma, y a dónde ir */}
+          <p className={styles.pitch}>
+            {t('hero.pitch')}{' '}
+            <a href="#servicos" className={styles.pitchLink}>
+              {t('hero.ctaServices')}
+              <span aria-hidden="true"> →</span>
+            </a>
+          </p>
+
           <div className={`cluster ${styles.ctas}`}>
             <Button href="#projetos" size="lg">
               {t('hero.ctaProjects')}
