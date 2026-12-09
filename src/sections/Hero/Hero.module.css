@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-5);
+  gap: var(--gap-l);
   min-width: 0;
 }
 
@@ -78,7 +78,7 @@
 .ctas {
   --cluster-gap: var(--space-4);
 
-  margin-block-start: var(--space-2);
+  margin-block-start: var(--gap-s);
 }
 
 /* ---------- Celda de la foto ---------- */
@@ -95,7 +95,7 @@
   position: relative;
   display: grid;
   justify-items: center;
-  gap: var(--space-5);
+  gap: var(--gap-l);
   padding-block: var(--space-4);
   width: 100%;
 }

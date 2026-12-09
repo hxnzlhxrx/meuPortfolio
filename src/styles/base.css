@@ -144,11 +144,13 @@ body {
   font-size: var(--text-md);
   line-height: var(--leading-body);
   color: var(--fg);
-  /* Tablero: manchas tierra en mosaico sobre degradado diagonal gris/marrón */
-  background-color: var(--surface);
-  background-image: var(--texture-stain), var(--board-gradient);
+  /* Tablero: concreto procedural (macro: moteado, manchas y fisuras · micro: relieve, árido y
+     poros; dos mosaicos de tamaños distintos) sobre el degradado diagonal tinta violeta */
+  background-color: var(--color-board);
+  background-image: var(--texture-concrete-macro), var(--texture-concrete), var(--board-gradient);
   background-size:
-    640px 640px,
+    var(--texture-macro-size) var(--texture-macro-size),
+    var(--texture-concrete-size) var(--texture-concrete-size),
     100% 100%;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;

@@ -132,3 +132,17 @@ El autor añade el púrpura `rgb(119 52 196)` (`#7734c4`) con el mismo peso que 
 - **Header:** el filete pasa a cuatro franjas iguales y cada enlace de la nav tiene su pincelada: rojo, lima, naranja, púrpura neón y, de nuevo, rojo.
 - El glow púrpura (`--pop-violet-500`, solo luz) se mantiene por ahora.
 - Pares verificados en `contrast.test.js`.
+
+## Enmienda 7 (2026-12-09) — tablero tinta violeta + concreto procedural
+
+A petición del autor: el marrón cuero del tablero no encajaba con el sistema (papel/tinta + rojo, lima, naranja y púrpura). Sustituye al tablero de las enmiendas 1 y 5.
+
+- **Color base "tinta violeta":** casi negro con subtono púrpura. Primitivos `--pop-night-950 #121017`, `--pop-night-900 #1d1826` y `--pop-night-800 #2a2136` (sustituyen a `--pop-stone-*` y `--pop-leather-*`). Semántico `--color-board`. `--board-gradient` mantiene la diagonal de 135° con pocas paradas cercanas. Enlaza con el glow púrpura y deja que los cuatro protagonistas resalten más.
+- **Textura de concreto procedural** (sustituye a `stain.svg`). Dos mosaicos generados por `scripts/textures/concreteTexture.js` (`npm run textures`, semillas fijas, no se editan a mano):
+  - `concrete.svg` (micro, 512 px): microrrelieve iluminado (`feDiffuseLighting` sobre un mapa de alturas, luz desde arriba a la izquierda), picado fino, árido claro (cuarzo) y oscuro (basalto) con bordes nítidos, arena, y ~170 poros por muestreo Poisson-disc con suelo iluminado;
+  - `concrete-macro.svg` (macro, 1440 px): moteado del cemento, barrido de llana, manchas de humedad y eflorescencia con bordes deformados, chorreados verticales y fisuras capilares (paseo aleatorio con inercia, micro-zigzag, ancho variable que se afina en las puntas, ramas, labio de luz) más una red fina de cuarteado.
+  - Tamaños no múltiplos: el patrón combinado no se repite a la vista.
+- **Neutra:** todo son grises con alfa, así que el violeta la tiñe y no añade un color nuevo.
+- **Sin costuras:** ruido con `stitchTiles`; la iluminación y los desplazamientos trabajan sobre el ruido repetido con `feTile` fuera del mosaico; la geometría que cruza un borde se repite al otro lado. Cubierto por `scripts/textures/concreteTexture.test.js`.
+- **Coste:** ≤ 32 KB por archivo sin comprimir (~10 KB con gzip). El navegador rasteriza cada mosaico una vez (imagen de fondo, no un filtro en vivo).
+- **Contraste:** ningún texto va directo sobre el tablero (las viñetas, el header de cristal y el footer tienen superficie propia). No cambian los pares de `contrast.test.js`.

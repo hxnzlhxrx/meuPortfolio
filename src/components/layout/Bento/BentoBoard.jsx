@@ -1,8 +1,9 @@
 import styles from './Bento.module.css';
 
 /**
- * Tablero de la página de cómic: grid de 12 columnas (≥1024px), 2 (≥600px) o 1.
- * Los hijos deben ser `BentoSection`. El fondo de tinta entre celdas forma los canales.
+ * Tablero de la página de cómic: una columna de bandas a todo el ancho separadas por
+ * `--section-space`. Los hijos deben ser `BentoSection`, cada una con su propio bento
+ * (12 columnas ≥1024px, 2 ≥600px o 1).
  *
  * @param {object} props
  * @param {string} [props.id]
@@ -11,7 +12,7 @@ import styles from './Bento.module.css';
  */
 export function BentoBoard({ id, tabIndex, children }) {
   return (
-    <main id={id} tabIndex={tabIndex} className={`container ${styles.board}`}>
+    <main id={id} tabIndex={tabIndex} className={styles.board}>
       {children}
     </main>
   );

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--gap-m);
   min-width: 0;
 }
 
@@ -34,7 +34,7 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-s);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -71,7 +71,8 @@
          etiquetas se quedaban a medias: atenuadas, ampliadas y recortadas por la viñeta. */
       --sticker-from: min(var(--n, 0) * var(--sticker-stagger), 100% - var(--sticker-span));
 
-      animation-range: entry var(--sticker-from) entry calc(var(--sticker-from) + var(--sticker-span));
+      animation-range: entry var(--sticker-from) entry
+        calc(var(--sticker-from) + var(--sticker-span));
     }
 
     .tags > li:nth-child(even) {

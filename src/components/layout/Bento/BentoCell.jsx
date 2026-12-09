@@ -51,7 +51,7 @@ export function BentoCell({
       data-pop={pop}
       style={{
         '--span-lg': span,
-        // Siempre explícito: si no, heredaría el --span-xl de su sección
+        // Siempre explícito: el reparto ≥ 1280 px cae al de escritorio si no se indica
         '--span-xl': spanXl ?? span,
         '--rows-lg': rows,
         '--span-md': spanMd,

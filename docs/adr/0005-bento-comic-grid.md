@@ -55,3 +55,13 @@ A petición del autor, tras ver en Chrome Android que las viñetas "Control hora
 - **Fuera el parallax por inclinación:** se eliminan `src/lib/deviceTilt.js`, `useDeviceTilt`, `MotionPermission` (y su texto i18n `motion.enable`) y los tokens `--parallax-scroll` y `--parallax-tilt`. El sensor escribía `--gx`/`--gy` en `<html>` en cada fotograma, también con el móvil quieto.
 - **Entradas ligadas al scroll, en móvil y escritorio:** cada viñeta declara `view-timeline: --cell`; sus planos entran con ella (`layer-in`: opacidad 0 → 1, `scale` 0.85 → 1, `entry 0–80 %`) y los splats y goteos crecen en `entry 0–100 %` de esa misma línea de tiempo. Todo termina antes de que la carta se pegue: con la carta quieta no se mueve nada.
 - **Se mantiene el puntero** (escritorio, `--px`/`--py`, ±`--parallax-pointer` × profundidad). El nombre `ParallaxLayer` se conserva: sigue siendo un plano de profundidad para el ratón.
+
+## Enmienda 4 · 2026-12-09 — bandas: un bento por sección
+
+A petición del autor, para dar aire entre secciones sin perder el bento.
+
+- **Antes:** un solo tablero de 12 columnas (`<main class="container">`). Cada sección era un `subgrid` separado de la siguiente solo por `--bento-gap` (14–20 px). Se leía como una pared continua.
+- **Ahora:** `BentoBoard` es una columna de **bandas** a todo el ancho separadas por `--section-space` (48 → 128 px). Cada `BentoSection` tiene **su propio grid** (12/2/1 columnas) sin `subgrid`, y un relleno lateral `--page-inline` que da el mismo ancho útil que el contenedor. No hay envoltorio extra: las viñetas siguen siendo hijas directas de la sección, así que el mazo móvil (`useCardStack`, sticky) no cambia.
+- **Escritorio (≥ 64em):** la banda se lee como una losa de concreto. Lleva `--band-pad-block` arriba y abajo, superficie `--band-surface` (apenas más clara que el tablero) y juntas de dilatación arriba y abajo: una línea de sombra y un filo de luz, con `--band-joint-dark` y `--band-joint-light`. Las tres son tokens; con `transparent` se quitan.
+- `BentoSection` pierde `span`/`spanXl`: ninguna sección los usaba. Las viñetas conservan `span`, `spanXl`, `rows` y `spanMd`.
+- Scroll vertical normal: no hay scroll horizontal ni secciones fijadas.

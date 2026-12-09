@@ -33,7 +33,7 @@
 .highlights {
   display: none;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--gap-m);
   align-self: stretch;
 }
 
@@ -48,7 +48,7 @@
 .highlightList {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--gap-s);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -63,7 +63,7 @@
 .highlight {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gap-xs);
   padding: var(--space-3) var(--space-4);
   border: var(--stroke-s) solid var(--fg);
   border-inline-start: var(--stroke-l) solid var(--pop);
@@ -86,17 +86,17 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--gap-s);
   margin: 0;
   padding: 0;
-  padding-block-start: var(--space-2);
+  padding-block-start: var(--gap-s);
   list-style: none;
 }
 
 .metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
+  gap: var(--gap-l);
   margin: 0;
 }
 

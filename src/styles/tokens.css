@@ -39,11 +39,11 @@
   --pop-purple-500: #7734c4; /* púrpura rgb(119 52 196) */
   --pop-purple-600: #6a2bb3;
   --pop-purple-700: #4a1784; /* extrusión de títulos púrpura */
-  /* Tablero: grises y marrón cuero para el degradado diagonal manchado */
-  --pop-stone-700: #46443f;
-  --pop-stone-900: #2b2927;
-  --pop-leather-500: #7a4b2c; /* marrón cuero */
-  --pop-leather-800: #432a1b;
+  /* Tablero: tinta violeta (casi negro con subtono púrpura) bajo una textura de concreto
+     neutra que el violeta tiñe (ADR-0006, enmienda 2) */
+  --pop-night-950: #121017;
+  --pop-night-900: #1d1826;
+  --pop-night-800: #2a2136;
   /* Glow púrpura (solo luz, nunca texto) */
   --pop-violet-500: #8b5cf6;
 
@@ -71,16 +71,23 @@
   --color-purple-neon: var(--pop-purple-300);
   --color-on-purple-neon: var(--pop-ink-950);
 
-  /* Tablero: degradado diagonal manchado entre grises y marrón cuero (ver base.css) */
+  /* Tablero: degradado diagonal tinta violeta + concreto procedural (ver base.css).
+     Las texturas son grises con alfa: toman el tono del violeta que tienen debajo.
+     Se generan con `npm run textures` (scripts/textures/concrete.mjs) */
+  --color-board: var(--pop-night-950);
   --board-gradient: linear-gradient(
     135deg,
-    /* Pocas paradas, valores cercanos y el cuero mezclado con el gris: transición sutil */
-    var(--pop-stone-900) 0%,
-    color-mix(in srgb, var(--pop-stone-900) 55%, var(--pop-leather-800)) 38%,
-    color-mix(in srgb, var(--pop-stone-700) 65%, var(--pop-leather-500)) 70%,
-    color-mix(in srgb, var(--pop-stone-900) 70%, var(--pop-leather-800)) 100%
+    /* Pocas paradas y valores cercanos: transición sutil, más luz hacia el centro */
+    var(--pop-night-950) 0%,
+    var(--pop-night-900) 38%,
+    color-mix(in srgb, var(--pop-night-800) 80%, var(--pop-night-900)) 70%,
+    var(--pop-night-950) 100%
   );
-  --texture-stain: url('../assets/textures/stain.svg');
+  --texture-concrete: url('../assets/textures/concrete.svg');
+  --texture-concrete-macro: url('../assets/textures/concrete-macro.svg');
+  /* Mosaicos de tamaños no múltiplos: el patrón combinado tarda mucho en repetirse */
+  --texture-concrete-size: 512px; /* MICRO_TILE */
+  --texture-macro-size: 1440px; /* MACRO_TILE de scripts/textures/concreteTexture.js */
 
   /* Papel sucio: fibra y motas de pulpa (alfa muy bajo) sobre un degradado diagonal suave.
      Valor completo de background; el grano lo pone .fx-grain encima. */
@@ -201,6 +208,23 @@
 
   --container-max: 1200px;
   --gutter: clamp(1.25rem, 5vw, 2.75rem); /* 20–44 px: deja ver el fondo a los lados */
+  /* Margen lateral de página: el gutter o, en pantallas anchas, lo que sobra del contenedor.
+     Lo usan las bandas del bento (relleno) y las piezas fijas alineadas con el contenido */
+  --page-inline: max(var(--gutter), calc((100% - var(--container-max)) / 2));
+  /* Respiración entre secciones (bandas): 48 px en móvil → 128 px en escritorio amplio */
+  --section-space: clamp(var(--space-7), 1rem + 5vw, var(--space-10));
+  /* Relleno vertical de cada banda en escritorio (≥ 64em) */
+  --band-pad-block: clamp(var(--space-6), 4vw, var(--space-8));
+  /* Hueco final del tablero, antes del footer: deja ver el </gishikoDev_> del fondo */
+  --board-end-space: clamp(14rem, 50svh, 34rem);
+
+  /* Ritmo interno de las viñetas (única regla de huecos de layout dentro de una celda):
+     xs icono + texto / etiqueta + valor · s tags, chips y grupos en línea ·
+     m pila por defecto (título → texto → acciones) · l entre bloques de una viñeta */
+  --gap-xs: var(--space-1);
+  --gap-s: var(--space-2);
+  --gap-m: var(--space-4);
+  --gap-l: var(--space-5);
   --header-h: 4rem;
 
   /* ---------- 5. Forma: esquinas rectas y cortes en punta ---------- */
@@ -247,7 +271,12 @@
 
   /* ---------- 8. FX ---------- */
   --benday-size: 16px;
-  --bento-gap: clamp(14px, 1.6vw, 20px); /* canal de tinta entre viñetas (14–20 px) */
+  --bento-gap: clamp(14px, 1.6vw, 20px); /* canal entre viñetas (14–20 px) */
+  /* Bandas (escritorio): losa de concreto apenas más clara que el tablero, con juntas de
+     dilatación arriba y abajo (línea de sombra + filo de luz). Anular con transparent */
+  --band-surface: rgb(255 255 255 / 0.025);
+  --band-joint-dark: rgb(0 0 0 / 0.55);
+  --band-joint-light: rgb(255 255 255 / 0.07);
   /* Grano de impresión: textura estática en mosaico (no feTurbulence en vivo) */
   --texture-grain: url('../assets/textures/grain.svg');
   --texture-grain-ink: url('../assets/textures/grain-ink.svg'); /* más denso, motas claras */

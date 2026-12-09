@@ -2,7 +2,7 @@
 
 > Fuente de verdad del código: `src/styles/tokens.css`. Si este documento y el CSS difieren, **se corrige el documento o el CSS en el mismo cambio**.
 > Responsable gishikoMichi: `design-systems-visual-language`. Skills: `design-systems`, `visual-design`, `motion-design`, `reduced-motion`, `accessibility`.
-> Dirección vigente: [ADR-0004](./adr/0004-popart-monocromo-bungee.md) (letras cuadradas Bungee, formas) + [ADR-0006](./adr/0006-paleta-street-pop.md) (viñetas monocromas; rojo `#ff2d34`, lima, naranja `#ff7607` y púrpura `#7734c4` solo como acento, con degradado radial; tablero gris + cuero manchado; glow púrpura). Muestra visual: `docs/specimens/tipografia-popart.html`.
+> Dirección vigente: [ADR-0004](./adr/0004-popart-monocromo-bungee.md) (letras cuadradas Bungee, formas) + [ADR-0006](./adr/0006-paleta-street-pop.md) (viñetas monocromas; rojo `#ff2d34`, lima, naranja `#ff7607` y púrpura `#7734c4` solo como acento, con degradado radial; tablero tinta violeta + concreto procedural (enm. 7); glow púrpura). Muestra visual: `docs/specimens/tipografia-popart.html`.
 
 ## 1. Arquitectura de tokens
 
@@ -39,6 +39,7 @@ Todos los **fondos son papel o tinta**. El color aparece **solo** en pinceladas,
 | `--pop-purple-450` / `-600`          | `#8240D0` / `#6A2BB3`             | Luz / subtono del degradado púrpura        |
 | `--pop-purple-700`                   | `#4A1784`                         | Extrusión púrpura                          |
 | `--pop-purple-200` / `-300` / `-400` | `#BB93F2` / `#A678EA` / `#9A5CE0` | Púrpura neón (sobre tinta)                 |
+| `--pop-night-950` / `-900` / `-800`  | `#121017` / `#1D1826` / `#2A2136` | Tinta violeta del tablero (ADR-0006, enm. 7) |
 
 ### 2.3 Semánticos y tonos
 
@@ -124,12 +125,20 @@ Accesibilidad: el texto es real y se lee una vez; la copia del `::after` usa tex
 ## 4. Espaciado, layout y forma
 
 - **Espaciado** (base 4 px): `--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-5` 24 · `-6` 32 · `-7` 48 · `-8` 64 · `-9` 96 · `-10` 128.
-- **Contenedor**: `--container-max: 1200px`, `--gutter: clamp(20px, 5vw, 44px)` (ampliado 2026-11-27 para que se perciba el fondo ShapeWaves).
+- **Contenedor**: `--container-max: 1200px`, `--gutter: clamp(20px, 5vw, 44px)` (ampliado 2026-11-27 para que se perciba el fondo ShapeWaves). `--page-inline` = `max(gutter, sobrante del contenedor)`: margen lateral de las bandas y de las piezas fijas alineadas con el contenido.
+- **Ritmo de página** (2026-12-09): `--section-space` (48 → 128 px) entre bandas; `--band-pad-block` (32 → 64 px) dentro de cada banda en escritorio; `--board-end-space` (hueco final para ver `</gishikoDev_>`).
+- **Ritmo interno de las viñetas** (2026-12-09), única regla para los huecos de layout dentro de una celda y del footer:
+  - `--gap-xs` (4 px): icono + texto, o etiqueta + valor de un mismo dato;
+  - `--gap-s` (8 px): tags, chips, listas de enlaces y grupos en línea;
+  - `--gap-m` (16 px): pila por defecto de una viñeta (título → texto → acciones), `.stack`;
+  - `--gap-l` (24 px): entre bloques de una viñeta y en la pila de las viñetas de presentación (Hero, intro de Serviços, CTA de Contato).
+  - El relleno interno de piezas (Tag, Button, Toast, pastillas de Process/Contact) y la sangría de las listas con filete (`--space-3`) se quedan en su componente con `--space-*`.
+  - **Excepciones a propósito** (no siguen la regla): ContactFab (FAB) y BackToTop, DevTag, CardSwap (px a medida), CautionTape, rellenos con `--torn-strip` del Hero, `em` de GraffitiTitle, `.sr-only`, márgenes negativos del footer y de la cinta, menú móvil del header y `.belowDrip` (espacio para el goteo). En el footer, los huecos entre filas (`--space-7`) son de nivel de región.
 - **Breakpoints** (media queries en `em`): 600 px (37.5em), 1024 px (64em), 1440 px (90em).
 - **Forma**: viñetas y botones con esquinas **rectas** (`--radius-none`); la "punta" se consigue con cortes diagonales (`--cut: 12px`), nunca con radios. Única excepción (enmienda a ADR-0004): las piezas troqueladas sueltas (`Tag`, `Sticker`, `Toast`, enlaces de contacto y botón "Trocar foto") usan `--radius-sticker` (3 px), como un sticker real. Prohibidos los radios moderados (8–16 px) en viñetas o botones.
 - **Contornos**: `--stroke-s` 2 · `--stroke-m` 3 · `--stroke-l` 5 px, siempre tinta (o papel en elementos sobre tinta).
 - **Sombras duras** sin blur: `--shadow-hard-s/m/l` (3/6/10 px tinta) y `--shadow-pop-accent` (6 px rojo).
-- **Bento de cómic** (ADR-0005): tablero de tinta de 12/2/1 columnas (≥ 64em / ≥ 37.5em / menos), canales `--bento-gap` (`clamp(14px, 1.6vw, 20px)`), relleno de viñeta `--cell-pad`. Cada sección usa `subgrid`; las viñetas declaran `span`/`rows` de escritorio y `spanMd` de tablet.
+- **Bento de cómic en bandas** (ADR-0005, enm. 4): el tablero es una columna de bandas a todo el ancho separadas por `--section-space`. Cada sección es una banda con **su propio bento** de 12/2/1 columnas (≥ 64em / ≥ 37.5em / menos), canales `--bento-gap` (`clamp(14px, 1.6vw, 20px)`) y relleno de viñeta `--cell-pad`. En escritorio la banda es una losa (`--band-surface`) con juntas de dilatación (`--band-joint-dark` / `--band-joint-light`). Las viñetas declaran `span`/`rows` de escritorio y `spanMd` de tablet.
 - **Tonos de viñeta**: `data-tone="paper" | "ink" | "accent"`. La de tinta lleva filete interior papel de 3 px; la roja usa texto papel y tramas de tinta. Sobre rojo la extrusión de `GraffitiTitle` pasa a tinta automáticamente. Máximo 2 viñetas rojas por pantalla.
 
 ## 5. Efectos (`src/styles/fx.css` + `components/fx/`)
@@ -198,7 +207,7 @@ Reglas: CSS Module por componente, semántica nativa, sin `div` clicables, props
   - Con `prefers-reduced-motion: reduce` no hay entradas ligadas al scroll ni mazo: queda la cascada (reducida a 0.01 ms) y la lista normal.
 - **`prefers-reduced-motion: reduce`** → duraciones a `0.01ms` y marquee detenido (global en `base.css`). Si una interacción necesita la preferencia en JS (F4), se añade un hook `useReducedMotion()` basado en `matchMedia`.
 
-**Fondo ShapeWaves (2026-11-27).** `components/fx/ShapeWaves`: canvas fijo detrás de todo (`z-index: -1`, `opacity: 0.18`, `aria-hidden`, sin eventos) con una rejilla de figuras que ondulan y dibujan `</gishikoDev_>` (antes `</>`, cambiado 2026-11-27). **Ajuste responsive**: siempre en **una sola línea**, nunca se corta. El tamaño de fuente se calcula midiendo el texto (`measureText`) para que ocupe como máximo 92 % del ancho y 70 % del alto de la ventana; en móvil el texto queda más pequeño en vez de partirse. Si las letras quedan con < 14 celdas de alto, la celda baja de 10 px hasta 5 px para que los trazos se lean; el texto no se desvanece en los bordes (solo las ondas). El motor admite `textLayouts` (varias distribuciones de líneas) pero la página no lo usa. responde al puntero con resplandor y ondas. **Excepción documentada** a "solo transform/opacity": se dibuja en canvas (no provoca layout ni repintado del DOM). Límites: ≤ 30 fps, DPR ≤ 1.5, pausa con la pestaña oculta, ~20 `fill()` por cuadro (figuras agrupadas por color/alfa). `prefers-reduced-motion`: un único cuadro estático, sin intro ni interacción. `forced-colors` e impresión: oculto. Al final del tablero, antes del footer, hay un hueco intencional (`clamp(14rem, 50svh, 34rem)`, reducido 2026-11-27) para que el texto de fondo se vea entero.
+**Fondo ShapeWaves (2026-11-27).** `components/fx/ShapeWaves`: canvas fijo detrás de todo (`z-index: -1`, `opacity: 0.18`, `aria-hidden`, sin eventos) con una rejilla de figuras que ondulan y dibujan `</gishikoDev_>` (antes `</>`, cambiado 2026-11-27). **Ajuste responsive**: siempre en **una sola línea**, nunca se corta. El tamaño de fuente se calcula midiendo el texto (`measureText`) para que ocupe como máximo 92 % del ancho y 70 % del alto de la ventana; en móvil el texto queda más pequeño en vez de partirse. Si las letras quedan con < 14 celdas de alto, la celda baja de 10 px hasta 5 px para que los trazos se lean; el texto no se desvanece en los bordes (solo las ondas). El motor admite `textLayouts` (varias distribuciones de líneas) pero la página no lo usa. responde al puntero con resplandor y ondas. **Excepción documentada** a "solo transform/opacity": se dibuja en canvas (no provoca layout ni repintado del DOM). Límites: ≤ 30 fps, DPR ≤ 1.5, pausa con la pestaña oculta, ~20 `fill()` por cuadro (figuras agrupadas por color/alfa). `prefers-reduced-motion`: un único cuadro estático, sin intro ni interacción. `forced-colors` e impresión: oculto. Al final del tablero, antes del footer, hay un hueco intencional (`--board-end-space`: `clamp(14rem, 50svh, 34rem)`, reducido 2026-11-27) para que el texto de fondo se vea entero.
 
 ## 8. Accesibilidad (contrato)
 

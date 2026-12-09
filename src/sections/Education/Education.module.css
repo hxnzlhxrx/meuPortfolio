@@ -1,7 +1,7 @@
 .timeline {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space-4) var(--space-5);
+  gap: var(--gap-m) var(--gap-l);
   width: 100%;
   margin: 0;
   padding: 0;
@@ -12,7 +12,7 @@
   display: grid;
   /* La trama de puntos usa el mismo color que el texto: halo de la viñeta */
   text-shadow: var(--text-halo);
-  gap: var(--space-1);
+  gap: var(--gap-xs);
   padding-inline-start: var(--space-3);
   border-inline-start: 5px solid var(--fg);
 }

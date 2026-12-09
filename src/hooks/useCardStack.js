@@ -16,8 +16,7 @@ export function useCardStack(ref) {
     const section = ref.current;
     if (!section) return undefined;
 
-    // Viñetas de la sección, aunque vayan dentro de envoltorios `display: contents`
-    // (el carril horizontal de Projetos)
+    // Viñetas de la sección, aunque vayan dentro de envoltorios
     const cards = [...section.querySelectorAll('[data-cell]')];
     cards.forEach((card, i) => card.style.setProperty('--stack-i', String(i)));
 

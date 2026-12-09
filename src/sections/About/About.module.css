@@ -1,7 +1,7 @@
 /* Fila completa: bio (columna ancha) + idiomas (columna estrecha) desde 1024 px */
 .layout {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--gap-l);
 }
 
 @media (min-width: 64em) {
@@ -12,7 +12,7 @@
 
   /* Los idiomas se alinean con el final de la bio, separados por un filete */
   .languages {
-    padding-inline-start: var(--space-6);
+    padding-inline-start: var(--gap-l);
     border-inline-start: var(--stroke-m) solid var(--glass-edge);
   }
 }
