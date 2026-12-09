@@ -72,6 +72,8 @@
     "fitLabel": "A good fit if:",
     "deliverables": "What’s included",
     "caseLink": "See the case study: {{title}}",
+    "includesTitle": "Built in from day one",
+    "proofLabel": "Results from the real case {{title}}",
     "items": {
       "web": {
         "title": "Websites and web platforms",
@@ -83,6 +85,20 @@
           "portal": "Portals and admin dashboards",
           "seo": "SEO and fast loading",
           "multilingual": "Multilingual"
+        },
+        "includes": {
+          "responsive": {
+            "title": "Looks right on any screen",
+            "text": "Designed mobile-first and tested on phones, tablets and desktops."
+          },
+          "fast": {
+            "title": "Fast and easy to find",
+            "text": "Optimized images, clean code and solid SEO foundations, so customers find you without waiting."
+          },
+          "accessible": {
+            "title": "Usable by everyone",
+            "text": "Keyboard navigation, readable contrast and screen-reader support, following WCAG."
+          }
         }
       },
       "mobile": {

@@ -9,6 +9,7 @@ import { GraffitiTitle } from '@/components/ui/GraffitiTitle/GraffitiTitle.jsx';
 import { Icon } from '@/components/ui/Icon/Icon.jsx';
 import { Tag } from '@/components/ui/Tag/Tag.jsx';
 import { contactChannels, whatsappHref } from '@/data/contact.js';
+import { projects } from '@/data/projects.js';
 import { audiences, projectMailto, services } from '@/data/services.js';
 import shared from '../bento.module.css';
 import skillStyles from '../Skills/Skills.module.css';
@@ -29,7 +30,9 @@ const TAG_COLOR = { ink: 'accent', purple: 'ink' };
  * Servicios: lo que Hansel construye para personas y empresas, escrito desde el resultado
  * para el cliente (no desde la tecnología). Viñeta de entrada con el público y la CTA
  * principal (email con plantilla), y una tarjeta por servicio con: beneficio, "ideal si…"
- * (el cliente se reconoce en su situación), entregables y un caso real como prueba.
+ * (el cliente se reconoce en su situación), entregables y un caso real como prueba. Las
+ * tarjetas anchas pueden añadir sus estándares de calidad (`includes`) y las métricas
+ * confirmadas del caso real (`proof`).
  */
 export function Services() {
   const { t } = useTranslation();
@@ -110,6 +113,9 @@ export function Services() {
       {services.map((service, i) => {
         const titleId = `serv-${service.id}`;
         const caseTitle = t(`projects.items.${service.caseStudy}.title`);
+        const caseProject = service.proof
+          ? projects.find((project) => project.id === service.caseStudy)
+          : null;
         return (
           <BentoCell
             key={service.id}
@@ -122,13 +128,20 @@ export function Services() {
             index={4 + i}
             aria-labelledby={titleId}
             decoration={
-              <ParallaxLayer depth={1}>
-                <Halftone
-                  variant={i % 2 === 0 ? 'dots' : 'lines'}
-                  corner={i % 2 === 0 ? 'top-right' : 'bottom-right'}
-                  size="45%"
-                />
-              </ParallaxLayer>
+              <>
+                <ParallaxLayer depth={1}>
+                  <Halftone
+                    variant={i % 2 === 0 ? 'dots' : 'lines'}
+                    corner={i % 2 === 0 ? 'top-right' : 'bottom-right'}
+                    size="45%"
+                  />
+                </ParallaxLayer>
+                {service.stripes && (
+                  <ParallaxLayer depth={0.6}>
+                    <Halftone variant="lines" corner="bottom-right" size="55%" />
+                  </ParallaxLayer>
+                )}
+              </>
             }
           >
             <div className={`${shared.stack} ${styles.card}`}>
@@ -160,10 +173,40 @@ export function Services() {
                   </li>
                 ))}
               </ul>
-              <a className={styles.caseLink} href={`#proj-${service.caseStudy}`}>
-                {t('services.caseLink', { title: caseTitle })}
-                <span aria-hidden="true"> →</span>
-              </a>
+              {service.includes && (
+                <section className={styles.includes} aria-labelledby={`${titleId}-inc`}>
+                  <h4 id={`${titleId}-inc`} className={shared.kind}>
+                    {t('services.includesTitle')}
+                  </h4>
+                  <ul className={styles.includeList}>
+                    {service.includes.map((id) => (
+                      <li key={id} className={styles.include}>
+                        <strong>{t(`services.items.${service.id}.includes.${id}.title`)}</strong>
+                        <span>{t(`services.items.${service.id}.includes.${id}.text`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <div className={styles.cardFoot}>
+                {caseProject && (
+                  <dl
+                    className={styles.proof}
+                    aria-label={t('services.proofLabel', { title: caseTitle })}
+                  >
+                    {caseProject.metrics.map((value, n) => (
+                      <div key={n} className={styles.proofItem}>
+                        <dt>{t(`projects.items.${caseProject.id}.metric${n + 1}`)}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <a className={styles.caseLink} href={`#proj-${service.caseStudy}`}>
+                  {t('services.caseLink', { title: caseTitle })}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </div>
             </div>
           </BentoCell>
         );

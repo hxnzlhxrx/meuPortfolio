@@ -4,9 +4,12 @@
  * locales (RNF-05); aquí solo hay IDs, colores de viñeta y la relación con los proyectos.
  *
  * `caseStudy` es el ID de un proyecto de `projects.js`: la tarjeta enlaza a su título
- * (`#proj-<id>`) como prueba real del servicio.
+ * (`#proj-<id>`) como prueba real del servicio. Opcionales, para las tarjetas anchas:
+ * `includes` (estándares de calidad de cada entrega, `services.items.<id>.includes.<key>`),
+ * `proof` (muestra las métricas confirmadas del caso real) y `stripes` (trama de líneas
+ * halftone extra en la esquina inferior derecha).
  *
- * @typedef {{ id: 'web' | 'mobile' | 'ux' | 'data', tone: string, pop: string, tags: string[], caseStudy: string }} Service
+ * @typedef {{ id: 'web' | 'mobile' | 'ux' | 'data', tone: string, pop: string, tags: string[], caseStudy: string, includes?: string[], proof?: boolean, stripes?: boolean }} Service
  */
 
 /** @type {Service[]} */
@@ -17,6 +20,10 @@ export const services = [
     pop: 'lime',
     tags: ['landing', 'corporate', 'portal', 'seo', 'multilingual'],
     caseStudy: 'dovela',
+    // Tarjeta de 7 columnas junto a la intro: estándares + métricas del caso para llenarla
+    includes: ['responsive', 'fast', 'accessible'],
+    proof: true,
+    stripes: true,
   },
   {
     id: 'mobile',

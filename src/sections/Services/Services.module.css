@@ -1,6 +1,6 @@
 /* Viñeta de entrada: la CTA no se estira a todo el ancho de la columna */
 .intro {
-  gap: var(--space-5);
+  gap: var(--gap-l);
 }
 
 /* Promesa principal: grande, en tinta sobre papel */
@@ -16,7 +16,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--gap-m);
 }
 
 /* Aclaración bajo la CTA (reduce la ansiedad de "escribir a un desconocido") */
@@ -55,11 +55,111 @@
   letter-spacing: 0.06em;
 }
 
+/* Estándares de cada entrega (tarjetas anchas): tres mini-bloques con muesca del color
+   protagonista arriba; en columnas cuando la tarjeta es ancha. En móvil se omiten para que
+   la carta del mazo no crezca (mismo criterio que los destacados de Projetos). */
+.includes {
+  display: none;
+  flex-direction: column;
+  gap: var(--gap-s);
+  align-self: stretch;
+}
+
+@media (min-width: 37.5em) {
+  .includes {
+    display: flex;
+  }
+}
+
+.includeList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 36rem) {
+  .includeList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.include {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--stroke-l) solid var(--pop);
+}
+
+.include strong {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  text-shadow: var(--text-halo);
+}
+
+.include span {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  text-shadow: var(--text-halo);
+}
+
+/* Pie de la tarjeta: métricas del caso (si las hay) y enlace al caso, siempre abajo */
+.cardFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-s);
+  margin-block-start: auto;
+}
+
+/* Métricas confirmadas del caso real: cifra grande corpórea + etiqueta */
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-l);
+  margin: 0;
+}
+
+/* Cifra primero, etiqueta debajo (el orden del DOM sigue siendo dt → dd) */
+.proofItem {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.proofItem dt {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: var(--text-halo);
+}
+
+.proofItem dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-m);
+  line-height: 1;
+  color: var(--pop);
+  -webkit-text-stroke: 0.05em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--color-ink);
+}
+
+/* Sobre tinta la sombra de tinta se pierde: sombra crema (como las métricas de Projetos) */
+[data-tone='ink'] .proofItem dd {
+  text-shadow: 3px 3px 0 var(--color-paper);
+}
+
 .caseLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-block-start: auto;
   font-weight: 800;
   color: var(--fg);
   text-shadow: var(--text-halo);

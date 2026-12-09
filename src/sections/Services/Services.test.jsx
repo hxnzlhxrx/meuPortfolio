@@ -39,6 +39,33 @@ describe('Services (oferta para clientes)', () => {
     }
   });
 
+  it('la tarjeta web suma sus estándares, las métricas del caso real y la trama de líneas', () => {
+    render(<Services />);
+    const [web] = screen.getAllByRole('article');
+
+    const includes = within(web).getByRole('region', { name: 'Incluido desde el primer día' });
+    expect(within(includes).getAllByRole('listitem')).toHaveLength(3);
+    expect(includes).toHaveTextContent('Se ve bien en cualquier pantalla');
+
+    const dovela = projects.find((project) => project.id === 'dovela');
+    const proof = web.querySelector('dl');
+    expect(proof).toHaveAttribute('aria-label', 'Métricas del caso real Dovela Seguros');
+    expect([...proof.querySelectorAll('dd')].map((dd) => dd.textContent)).toEqual(dovela.metrics);
+
+    // Puntos arriba a la derecha + líneas abajo a la derecha, ambas decorativas
+    const lines = web.querySelector('.fx-halftone-lines[data-corner="bottom-right"]');
+    expect(lines).toHaveAttribute('aria-hidden', 'true');
+    expect(web.querySelector('.fx-benday[data-corner="top-right"]')).not.toBeNull();
+  });
+
+  it('las tarjetas sin estándares ni caso destacado no cambian', () => {
+    render(<Services />);
+    for (const card of screen.getAllByRole('article').slice(1)) {
+      expect(card.querySelector('dl')).toBeNull();
+      expect(within(card).queryByRole('region')).toBeNull();
+    }
+  });
+
   it('la CTA abre un email con asunto y una guía para describir el proyecto', () => {
     render(<Services />);
     const href = screen.getByRole('link', { name: 'Cuéntame tu proyecto' }).getAttribute('href');
@@ -54,6 +81,7 @@ describe('Services (oferta para clientes)', () => {
       await act(() => i18n.changeLanguage(lng));
       const { container, unmount } = render(<Services />);
       expect(container.textContent).not.toMatch(/services\.|projects\.items/);
+      expect(container.querySelector('dl').getAttribute('aria-label')).not.toMatch(/services\./);
       unmount();
     }
   });

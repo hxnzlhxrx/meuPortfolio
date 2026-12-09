@@ -72,6 +72,8 @@
     "fitLabel": "Idéal si :",
     "deliverables": "Ce qui est inclus",
     "caseLink": "Voir le cas réel : {{title}}",
+    "includesTitle": "Inclus dès le premier jour",
+    "proofLabel": "Résultats du cas réel {{title}}",
     "items": {
       "web": {
         "title": "Sites et plateformes web",
@@ -83,6 +85,20 @@
           "portal": "Portails et back-offices",
           "seo": "SEO et chargement rapide",
           "multilingual": "Multilingue"
+        },
+        "includes": {
+          "responsive": {
+            "title": "Impeccable sur tous les écrans",
+            "text": "Conçu d’abord pour le mobile et testé sur téléphones, tablettes et ordinateurs."
+          },
+          "fast": {
+            "title": "Rapide et facile à trouver",
+            "text": "Images optimisées, code propre et de bonnes bases SEO : vos clients vous trouvent sans attendre."
+          },
+          "accessible": {
+            "title": "Accessible à tous",
+            "text": "Navigation au clavier, contraste lisible et compatibilité avec les lecteurs d’écran, selon les WCAG."
+          }
         }
       },
       "mobile": {
