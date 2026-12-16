@@ -2,7 +2,7 @@ import { PRELOADER_ID } from './preloaderMarkup.js';
 
 /* Salida de la pantalla de carga (preloaderMarkup.js + preloader.css). main.jsx la llama tras
    montar la app. Cuando la app pintó y sus fuentes están listas (como mucho READY_CAP ms) y el
-   agua terminó su fase de llenado visible (la primera de boot-rise, ~2.4 s: aunque la app
+   agua terminó su fase de llenado visible (la primera de boot-rise, ~3.8 s: aunque la app
    cargue antes, el llenado se ve entero), el agua llega al 100 %, las letras pasan al blanco
    de la firma y el logo vuela hasta el DevTag del header mientras el fondo se desvanece: el
    relevo deja la firma en su sitio. Con movimiento reducido: sin esperas, llenado instantáneo
@@ -11,7 +11,7 @@ import { PRELOADER_ID } from './preloaderMarkup.js';
    y html[data-boot], que mantiene en pausa las animaciones de entrada de la app. */
 
 export const READY_CAP = 2500;
-const FILL_MS = 520;
+const FILL_MS = 700;
 const SETTLE_MS = 160;
 const FLIGHT_MS = 680;
 const FADE_MS = 520;

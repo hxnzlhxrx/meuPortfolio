@@ -15,14 +15,14 @@ function boot({ withApp = true } = {}) {
   }
 }
 
-/** Animación CSS boot-rise (12 s, retardo 160 ms, fase de llenado hasta el 20 %) en `time` ms. */
+/** Animación CSS boot-rise (16 s, retardo 160 ms, fase de llenado hasta el 24 %) en `time` ms. */
 const riseAt = (time) => [
   {
     animationName: 'boot-rise',
     currentTime: time,
     effect: {
-      getComputedTiming: () => ({ delay: 160, duration: 12000 }),
-      getKeyframes: () => [{ computedOffset: 0 }, { computedOffset: 0.2 }, { computedOffset: 1 }],
+      getComputedTiming: () => ({ delay: 160, duration: 16000 }),
+      getKeyframes: () => [{ computedOffset: 0 }, { computedOffset: 0.24 }, { computedOffset: 1 }],
     },
   },
 ];
@@ -139,8 +139,8 @@ describe('finishPreloader', () => {
     const level = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     expect(fillPhaseLeft(level)).toBe(0);
     level.getAnimations = () => riseAt(1000);
-    expect(fillPhaseLeft(level)).toBe(160 + 2400 - 1000);
-    level.getAnimations = () => riseAt(5000);
+    expect(fillPhaseLeft(level)).toBe(160 + 3840 - 1000);
+    level.getAnimations = () => riseAt(6000);
     expect(fillPhaseLeft(level)).toBe(0);
   });
 
@@ -149,7 +149,7 @@ describe('finishPreloader', () => {
     const calls = fakeAnimations();
     const level = overlay().querySelector('[data-boot-level]');
     level.style.transform = 'matrix(1, 0, 0, 1, 0, 20)';
-    level.getAnimations = () => riseAt(2560 - 120);
+    level.getAnimations = () => riseAt(4000 - 120);
     const start = performance.now();
     let filledAt = 0;
     Element.prototype.animate = new Proxy(Element.prototype.animate, {
