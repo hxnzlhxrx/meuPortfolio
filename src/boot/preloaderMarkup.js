@@ -15,11 +15,11 @@ export const PRELOADER_ID = 'boot-preloader';
 
 const FRONT = { amplitude: 0.85, period: 14 };
 const BACK = { amplitude: 1.15, period: 21, lift: 0.9 };
-/** Nivel en reposo de la animación CSS (fracción llena): sube rápido y luego avanza despacio
- *  mientras carga; el 100 % solo llega cuando la app está lista. Con movimiento reducido,
- *  agua quieta a media altura. */
-const HOLD_FAST = 0.72;
-const HOLD_SLOW = 0.92;
+/** Niveles de la animación CSS (fracción llena): se llena hasta HOLD_FAST (fase visible) y
+ *  luego avanza despacio hasta HOLD_SLOW mientras carga; el 100 % solo llega cuando la app
+ *  está lista. Con movimiento reducido, agua quieta a media altura. */
+const HOLD_FAST = 0.85;
+const HOLD_SLOW = 0.94;
 const REST = 0.58;
 
 const BUBBLE_COUNT = 16;

@@ -1,15 +1,17 @@
 import { PRELOADER_ID } from './preloaderMarkup.js';
 
 /* Salida de la pantalla de carga (preloaderMarkup.js + preloader.css). main.jsx la llama tras
-   montar la app. Sin espera artificial: en cuanto la app pintó y sus fuentes están listas
-   (como mucho READY_CAP ms), el agua llega al 100 %, las letras pasan al blanco de la firma y
-   el logo vuela hasta el DevTag del header mientras el fondo se desvanece: el relevo deja la
-   firma en su sitio. Con movimiento reducido: llenado instantáneo y un fundido.
+   montar la app. Cuando la app pintó y sus fuentes están listas (como mucho READY_CAP ms) y el
+   agua terminó su fase de llenado visible (la primera de boot-rise, ~2.4 s: aunque la app
+   cargue antes, el llenado se ve entero), el agua llega al 100 %, las letras pasan al blanco
+   de la firma y el logo vuela hasta el DevTag del header mientras el fondo se desvanece: el
+   relevo deja la firma en su sitio. Con movimiento reducido: sin esperas, llenado instantáneo
+   y un fundido.
    Pase lo que pase (error, sin Web Animations, pestaña oculta) termina retirando la pantalla
    y html[data-boot], que mantiene en pausa las animaciones de entrada de la app. */
 
 export const READY_CAP = 2500;
-const FILL_MS = 380;
+const FILL_MS = 520;
 const SETTLE_MS = 160;
 const FLIGHT_MS = 680;
 const FADE_MS = 520;
@@ -43,6 +45,20 @@ function currentLevel(level, win) {
   return parts?.length === 6 && Number.isFinite(parts[5]) ? parts[5] : null;
 }
 
+/**
+ * ms que faltan para que la animación CSS del agua (boot-rise) termine su fase de llenado
+ * visible: retardo + la duración hasta su segundo fotograma clave. Se lee de la propia
+ * animación, así que basta con ajustar preloader.css.
+ */
+export function fillPhaseLeft(level) {
+  const rise = level.getAnimations?.().find((animation) => animation.animationName === 'boot-rise');
+  const timing = rise?.effect?.getComputedTiming?.();
+  const keyframe = rise?.effect?.getKeyframes?.()[1];
+  if (!rise || typeof rise.currentTime !== 'number' || !timing || !keyframe) return 0;
+  const end = timing.delay + timing.duration * keyframe.computedOffset;
+  return Math.max(0, end - rise.currentTime);
+}
+
 /** Transformación que lleva el logo (caja del anillo) sobre el anillo del DevTag del header. */
 function flightTo(logo, doc) {
   const target = doc.querySelector('header [data-devtag-link]');
@@ -71,7 +87,8 @@ async function playExit(overlay, doc, win) {
   if (!canAnimate) return;
   const reduce = win.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
-  // 1) Agua al 100 %, desde donde la dejó la animación CSS
+  // 1) Que se vea el llenado entero; después, agua al 100 % desde donde la dejó el CSS
+  if (!reduce) await wait(fillPhaseLeft(level));
   const full =
     win.getComputedStyle(logo).getPropertyValue('--boot-full').trim() ||
     logo.style.getPropertyValue('--boot-full').trim();

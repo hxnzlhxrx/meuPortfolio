@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { finishPreloader } from './finishPreloader.js';
+import { fillPhaseLeft, finishPreloader } from './finishPreloader.js';
 import { PRELOADER_ID, preloaderMarkup } from './preloaderMarkup.js';
 
 const html = document.documentElement;
@@ -14,6 +14,18 @@ function boot({ withApp = true } = {}) {
       '<header><a data-devtag-link href="#">&lt;/gishikoDev_&gt;</a></header>';
   }
 }
+
+/** Animación CSS boot-rise (12 s, retardo 160 ms, fase de llenado hasta el 20 %) en `time` ms. */
+const riseAt = (time) => [
+  {
+    animationName: 'boot-rise',
+    currentTime: time,
+    effect: {
+      getComputedTiming: () => ({ delay: 160, duration: 12000 }),
+      getKeyframes: () => [{ computedOffset: 0 }, { computedOffset: 0.2 }, { computedOffset: 1 }],
+    },
+  },
+];
 
 /** Web Animations falsas: apuntan cada llamada con el estado de la página en ese momento. */
 function fakeAnimations() {
@@ -121,6 +133,36 @@ describe('finishPreloader', () => {
 
     expect(overlay()).toBeNull();
     expect(html).not.toHaveAttribute('data-boot');
+  });
+
+  it('fillPhaseLeft: lo que falta de la fase de llenado visible del agua', () => {
+    const level = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    expect(fillPhaseLeft(level)).toBe(0);
+    level.getAnimations = () => riseAt(1000);
+    expect(fillPhaseLeft(level)).toBe(160 + 2400 - 1000);
+    level.getAnimations = () => riseAt(5000);
+    expect(fillPhaseLeft(level)).toBe(0);
+  });
+
+  it('aunque la app ya esté lista, espera a que el llenado se vea entero', async () => {
+    boot();
+    const calls = fakeAnimations();
+    const level = overlay().querySelector('[data-boot-level]');
+    level.style.transform = 'matrix(1, 0, 0, 1, 0, 20)';
+    level.getAnimations = () => riseAt(2560 - 120);
+    const start = performance.now();
+    let filledAt = 0;
+    Element.prototype.animate = new Proxy(Element.prototype.animate, {
+      apply(target, self, args) {
+        if (self === level) filledAt = performance.now();
+        return Reflect.apply(target, self, args);
+      },
+    });
+
+    await finishPreloader({ cap: 1000 });
+
+    expect(calls[0].element).toBe(level);
+    expect(filledAt - start).toBeGreaterThanOrEqual(110);
   });
 
   it('con movimiento reducido llena al instante y se funde, sin vuelo', async () => {

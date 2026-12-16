@@ -169,9 +169,11 @@ html[data-boot] #root *::after {
   stroke-linejoin: round;
 }
 
-/* Agua: sube deprisa, luego avanza despacio mientras carga (el 100 % lo pone el script) */
+/* Agua: se llena hasta el 85 % en 2.4 s (fase que finishPreloader espera siempre: el llenado
+   se ve entero aunque la app cargue antes) y luego avanza despacio mientras carga; el 100 %
+   lo pone el script */
 .boot__level {
-  animation: boot-rise 9s 160ms both;
+  animation: boot-rise 12s 160ms both;
 }
 
 .boot__wave--front {
@@ -239,9 +241,9 @@ html[data-boot] #root *::after {
 @keyframes boot-rise {
   0% {
     transform: translateY(var(--boot-empty));
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.3, 1);
   }
-  24% {
+  20% {
     transform: translateY(var(--boot-hold-fast));
     animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
   }
