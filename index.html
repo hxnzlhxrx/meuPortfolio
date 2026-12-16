@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-boot>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -112,8 +112,18 @@
         ]
       }
     </script>
+    <!-- Sin JavaScript no hay app que esperar: la pantalla de carga no se muestra -->
+    <noscript>
+      <style>
+        #boot-preloader {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <!-- Pantalla de carga "water fill": la inyecta vite.config.js (src/boot/) -->
+    <!-- preloader -->
     <noscript>
       Este portfólio precisa de JavaScript. Contato: hanzlhero@gmail.com · github.com/hxnzlhxrx
     </noscript>

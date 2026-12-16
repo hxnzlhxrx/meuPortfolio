@@ -26,7 +26,8 @@ portfolio-hanzlhero/
 ├─ legacy/                   # Portfolio HTML/CSS/JS original — solo referencia, se elimina en F5
 ├─ public/                   # Copiado tal cual a dist/ (favicon, og-image, robots.txt)
 ├─ src/
-│  ├─ main.jsx               # Entrada: estilos globales, fuentes, i18n, render
+│  ├─ main.jsx               # Entrada: estilos globales, fuentes, i18n, render, salida de la carga
+│  ├─ boot/                  # Pantalla de carga "water fill" (fuera de React; ver design_system §7)
 │  ├─ App.jsx                # Composición: SkipLink + Header + <main> secciones + Footer
 │  ├─ styles/
 │  │  ├─ tokens.css          # ÚNICA fuente de verdad de tokens
@@ -48,7 +49,8 @@ portfolio-hanzlhero/
 │  ├─ assets/img/            # Imágenes procesadas por Vite (hash en nombre)
 │  └─ test/setup.js          # jest-dom matchers
 ├─ index.html                # Shell HTML + metadatos SEO/OG
-├─ vite.config.js            # plugins, alias @ → src, config de Vitest
+├─ vite.config.js            # plugins (react, inlinePreloader), alias @ → src, config de Vitest
+├─ scripts/                  # Generadores: texturas del tablero, silueta del DevTag, plugin de la carga
 ├─ eslint.config.js · .prettierrc · .gitignore · package.json
 └─ README.md
 ```
@@ -60,11 +62,13 @@ El layout es un bento de cómic (ADR-0005): `App` monta `BentoBoard` (`<main>`) 
 ## 3. Flujo de la aplicación
 
 ```
-index.html ─► src/main.jsx
+index.html ─► pantalla de carga (HTML + <style> que inyecta inlinePreloader; se pinta sin JS)
+           ─► src/main.jsx
                 ├─ import fuentes (@fontsource)  ─► CSS @font-face con font-display: swap
                 ├─ import styles (tokens → base → utilities → fx)
                 ├─ import './i18n'               ─► detecta idioma, setea <html lang>
-                └─ createRoot(#root).render(<StrictMode><App/></StrictMode>)
+                ├─ createRoot(#root).render(<StrictMode><App/></StrictMode>)
+                └─ finishPreloader()             ─► llena el agua, vuela al DevTag y retira la carga
 App
  ├─ <SkipLink/>
  ├─ <Header/>  ─ nav (anclas) + botón globo → tarjeta con <LanguageSwitcher/>

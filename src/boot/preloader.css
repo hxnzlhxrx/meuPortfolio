@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Pantalla de carga "water fill" (preloaderMarkup.js). vite.config.js inyecta este archivo
+   minificado en un <style> de index.html: tiene que pintarse antes que el JavaScript y que los
+   estilos de la app, así que no usa tokens (llegan después). Colores: el tablero tinta violeta
+   (ADR-0006) y la paleta espectral del DevTag, la misma excepción documentada que la firma.
+
+   Rendimiento: el anillo y el halo giran con transform (compositor), no con una propiedad
+   registrada; el agua es un SVG pequeño. Solo transform y opacity.
+   Estados (finishPreloader.js): data-filled = agua al 100 % y letras blancas; data-leaving =
+   el fondo se desvanece y el logo vuela hasta el DevTag del header.
+   ========================================================================== */
+
+/* Mientras carga, las animaciones de entrada de la app esperan: arrancan cuando se levanta el
+   telón, no ocultas debajo. */
+html[data-boot] #root *,
+html[data-boot] #root *::before,
+html[data-boot] #root *::after {
+  animation-play-state: paused !important;
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* Red de seguridad sin JavaScript (o si falla): se retira solo a los 10 s */
+  animation: boot-fallback 400ms ease 10s forwards;
+}
+
+.boot[data-leaving] {
+  pointer-events: none;
+}
+
+/* Tablero tinta violeta con una luz al centro y trama de puntos de cómic */
+.boot__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgb(248 250 252 / 0.045) 1px, transparent 1.6px) 0 0 / 8px 8px,
+    radial-gradient(ellipse 70% 55% at 50% 48%, #2a2136 0%, #1d1826 45%, #121017 100%);
+}
+
+/* La firma ampliada: --u = 1 px del DevTag, hasta 3.8 px (≈ 545 px de ancho en escritorio) y
+   como mucho el 84 % del ancho de la pantalla (móvil) */
+.boot__logo {
+  --u: min(3.8px, calc(84vw / var(--boot-w)));
+  position: relative;
+  width: calc(var(--boot-w) * var(--u));
+  height: calc(var(--boot-h) * var(--u));
+  animation: boot-logo-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+/* Degradado cónico del DevTag; gira entero (transform) en vez de animar su ángulo */
+.boot__spin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--boot-w) * var(--u) * 1.05);
+  aspect-ratio: 1;
+  background: conic-gradient(
+    #2563eb 0deg,
+    #06b6d4 46deg,
+    #8b5cf6 92deg,
+    #d946ef 138deg,
+    #f43f5e 184deg,
+    #f59e0b 230deg,
+    #84cc16 274deg,
+    #10b981 318deg,
+    #2563eb 360deg
+  );
+  transform: translate(-50%, -50%);
+  animation: boot-spin 12s linear infinite;
+}
+
+/* Anillo: el trazo de 1.5 px del DevTag, 1.5 px dentro de la caja (borde transparente +
+   relleno visible, recortados con máscara), en píldora exacta */
+.boot__ring {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: calc(1.5 * var(--u)) solid transparent;
+  padding: calc(1.5 * var(--u));
+  border-radius: calc(var(--boot-h) * var(--u) / 2);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0) padding-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0) padding-box;
+  mask-composite: exclude;
+}
+
+/* Halo desenfocado detrás (el ::before del DevTag), algo más presente en la pantalla de carga */
+.boot__halo {
+  position: absolute;
+  inset: calc(-1.5 * var(--u)) calc(-2.5 * var(--u));
+  overflow: hidden;
+  border-radius: calc(16 * var(--u));
+  opacity: 0.3;
+  filter: blur(calc(10 * var(--u)));
+}
+
+.boot__halo .boot__spin {
+  opacity: 0.55;
+  animation-duration: 16s;
+}
+
+/* Ondas concéntricas del DevTag vistas por su franja en píldora: una gota al llenarse */
+.boot__ripples {
+  position: absolute;
+  top: 50%;
+  right: calc(9.5 * var(--u));
+  left: calc(9.5 * var(--u));
+  height: calc(24 * var(--u));
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+  transform: translateY(-50%);
+}
+
+.boot__ripples::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(88 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 calc(8 * var(--u)),
+    rgb(96 165 250 / 0.74) calc(8.2 * var(--u)) calc(9.4 * var(--u)),
+    transparent calc(9.8 * var(--u)) calc(16 * var(--u)),
+    rgb(192 132 252 / 0.66) calc(16.2 * var(--u)) calc(17.35 * var(--u)),
+    transparent calc(17.75 * var(--u)) calc(24 * var(--u)),
+    rgb(52 211 153 / 0.62) calc(24.2 * var(--u)) calc(25.3 * var(--u)),
+    transparent calc(25.7 * var(--u)) calc(32 * var(--u)),
+    rgb(251 191 36 / 0.58) calc(32.2 * var(--u)) calc(33.25 * var(--u)),
+    transparent calc(33.65 * var(--u))
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.52);
+}
+
+.boot[data-filled] .boot__ripples::before {
+  animation: boot-ripple 1.2s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+/* Letras */
+.boot__letters {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Vacías: vidrio apenas lleno y filete claro */
+.boot__glass {
+  fill: rgb(248 250 252 / 0.07);
+}
+
+.boot__outline {
+  fill: none;
+  stroke: rgb(248 250 252 / 0.5);
+  stroke-width: 0.38;
+  stroke-linejoin: round;
+}
+
+/* Agua: sube deprisa, luego avanza despacio mientras carga (el 100 % lo pone el script) */
+.boot__level {
+  animation: boot-rise 9s 160ms both;
+}
+
+.boot__wave--front {
+  fill: url(#boot-water);
+}
+
+.boot__wave--back {
+  fill: url(#boot-water-back);
+  opacity: 0.85;
+}
+
+.boot__crest {
+  fill: none;
+  stroke: rgb(236 254 255 / 0.8);
+  stroke-width: 0.32;
+  stroke-linecap: round;
+}
+
+.boot__drift--front {
+  animation: boot-drift-front 1.9s linear infinite;
+}
+
+.boot__drift--back {
+  transform: translateX(calc(var(--boot-back) * -1));
+  animation: boot-drift-back 3.1s linear infinite;
+}
+
+.boot__bubble {
+  fill: rgb(236 254 255 / 0.6);
+  opacity: 0;
+  animation: boot-bubble var(--d) linear var(--delay) infinite;
+}
+
+/* Lleno: las letras pasan al blanco de la firma para el relevo con el header */
+.boot__solid {
+  fill: #f8fafc;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.boot[data-filled] .boot__solid {
+  opacity: 1;
+}
+
+@keyframes boot-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes boot-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes boot-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+@keyframes boot-rise {
+  0% {
+    transform: translateY(var(--boot-empty));
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  24% {
+    transform: translateY(var(--boot-hold-fast));
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  100% {
+    transform: translateY(var(--boot-hold-slow));
+  }
+}
+
+@keyframes boot-drift-front {
+  to {
+    transform: translateX(calc(var(--boot-front) * -1));
+  }
+}
+
+@keyframes boot-drift-back {
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes boot-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(var(--sway), calc(var(--rise) / 2));
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, var(--rise));
+  }
+}
+
+@keyframes boot-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.52);
+  }
+  30% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.52);
+  }
+}
+
+/* Movimiento reducido: agua quieta a media altura, sin olas, giro ni burbujas. La salida es un
+   fundido (finishPreloader.js). La red de seguridad de .boot se mantiene. */
+@media (prefers-reduced-motion: reduce) {
+  .boot__logo,
+  .boot__spin,
+  .boot__level,
+  .boot__drift--front,
+  .boot__drift--back,
+  .boot__ripples::before {
+    animation: none;
+  }
+  .boot__level {
+    transform: translateY(var(--boot-rest));
+  }
+  .boot__bubble {
+    display: none;
+  }
+}
+
+@media (forced-colors: active), print {
+  .boot {
+    display: none;
+  }
+}

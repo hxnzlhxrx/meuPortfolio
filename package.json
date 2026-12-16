@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "textures": "node scripts/textures/generate.js",
+    "logo:silhouette": "python -B scripts/logo/devtag_silhouette.py",
     "test": "vitest run",
     "test:watch": "vitest"
   },
